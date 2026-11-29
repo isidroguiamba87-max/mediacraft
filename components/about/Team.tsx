@@ -1,25 +1,53 @@
 import { useTranslations } from "next-intl";
+import { ChevronRight } from "lucide-react";
 import { TeamDeck } from "./TeamDeck";
 
+const navyCard = "rounded-[1.25rem] bg-[#17223a] px-6 py-7 text-white sm:px-8 sm:py-8";
+const capsTitle = "font-body text-sm font-extrabold tracking-wide uppercase sm:text-base";
+const body = "mt-1 font-body text-sm leading-relaxed text-justify text-white/90 hyphens-auto sm:text-[15px]";
+
 /**
- * "A nossa equipa" (2026-11-19 mock-up): a full-width navy band carrying
- * the uppercase white title, then the portrait deck on white.
+ * "Equipa e relações" (client design 2026-11-29): a navy title bar, a navy
+ * "A nossa equipa" card, the portrait deck inside a white card with a red
+ * glowing edge, then a navy card with "Com quem trabalhamos" and the
+ * "Vamos conversar…" call to action (→ #contacto).
  */
 export function Team() {
   const t = useTranslations("team");
 
   return (
-    <section>
-      <div className="bg-brand-navy">
-        <div className="mx-auto max-w-container px-6 py-5 sm:py-6 lg:px-10">
-          <h2 className="font-body text-2xl leading-none font-bold tracking-wide text-white uppercase sm:text-4xl">
-            {t("title")}
+    <section className="bg-white">
+      <div className="mx-auto flex max-w-container flex-col gap-5 px-6 py-6 sm:gap-6 sm:py-8 lg:px-10">
+        <div className="rounded-[1.25rem] bg-[#17223a] px-6 py-5 sm:px-8 sm:py-6">
+          <h2 className="text-white">
+            <span className="block font-body text-2xl leading-none font-bold tracking-wide uppercase sm:text-4xl">
+              {t("sectionTitle")}
+            </span>
           </h2>
         </div>
-      </div>
 
-      <div className="mx-auto max-w-container px-6 pb-2 sm:pb-2 lg:px-10">
-        <TeamDeck />
+        <div className={navyCard}>
+          <p className={capsTitle}>{t("introTitle")}</p>
+          <p className={body}>{t("introText")}</p>
+        </div>
+
+        <div className="rounded-[1.5rem] border-2 border-brand-red/40 bg-white px-4 py-6 shadow-[0_0_18px_rgba(191,38,46,0.35)] sm:px-8 sm:py-8">
+          <TeamDeck />
+        </div>
+
+        <div className={navyCard}>
+          <p className={capsTitle}>{t("partnersTitle")}</p>
+          <p className={body}>{t("partnersText")}</p>
+          <p className={`mt-6 ${capsTitle}`}>{t("ctaTitle")}</p>
+          <p className={body}>{t("ctaText")}</p>
+          <a
+            href="#contacto"
+            className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-brand-red px-5 py-2 font-body text-sm font-bold tracking-wide text-white uppercase transition-colors hover:bg-brand-red-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-base"
+          >
+            {t("ctaButton")}
+            <ChevronRight aria-hidden className="h-5 w-5" strokeWidth={3} />
+          </a>
+        </div>
       </div>
     </section>
   );

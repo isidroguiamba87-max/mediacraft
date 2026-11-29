@@ -22,7 +22,7 @@ export function Nav({ className }: { className?: string }) {
   const activeKey = section ? sectionNav[section] : pathname === "/" ? "home" : null;
 
   return (
-    <nav className={cn("flex items-center gap-2", className)}>
+    <nav className={cn("flex items-center gap-3", className)}>
       {mainNav.map((item) => {
         const active = activeKey === item.key;
         return (
@@ -30,8 +30,12 @@ export function Nav({ className }: { className?: string }) {
             key={item.key}
             href={item.href}
             className={cn(
-              "rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
-              active ? "bg-brand-red text-white" : "text-ink hover:text-brand-red",
+              // Client design 2026-11-29: every link is a pill — navy outline,
+              // the active one filled red.
+              "rounded-full border px-5 py-1.5 font-body text-sm font-bold transition-colors lg:px-6 lg:text-[15px]",
+              active
+                ? "border-brand-red bg-brand-red text-white"
+                : "border-brand-navy text-brand-navy hover:border-brand-red hover:text-brand-red",
             )}
             aria-current={active ? "true" : undefined}
           >

@@ -45,12 +45,12 @@
     "pillars": [
       "Comunicação",
       "Reputação",
-      "Eventos"
+      "Eventos Corporativos"
     ],
     "pillarDescriptions": [
-      "A MediaCraft Mozambique é uma empresa moçambicana de referência em comunicação estratégica, gestão de reputação e eventos corporativos. Ajudamos marcas, instituições e organizações a navegar desafios, impulsionar o crescimento e fortalecer conexões estratégicas.",
-      "A MediaCraft Mozambique é uma empresa moçambicana de referência em comunicação estratégica, gestão de reputação e eventos corporativos. Ajudamos marcas, instituições e organizações a navegar desafios, impulsionar o crescimento e fortalecer conexões estratégicas.",
-      "Transformamos ideias em experiências únicas, através da concepção, planeamento, organização e produção de eventos corporativos, institucionais e de grande dimensão. Da estratégia à execução, asseguramos cada detalhe com criatividade, rigor e excelência, proporcionando experiências que aproximam pessoas, fortalecem marcas e geram oportunidades."
+      "Apoiamos empresas e instituições na definição das suas mensagens e na comunicação com os públicos que precisam de alcançar. Integramos estratégia, relações públicas, assessoria de imprensa e produção de conteúdos para dar clareza ao posicionamento e continuidade à presença institucional.",
+      "Apoiamos empresas, instituições e líderes na construção, gestão e protecção da sua reputação. Combinamos posicionamento, comunicação estratégica, relações com os media e relacionamento com públicos relevantes para reforçar a confiança, consolidar credibilidade e acompanhar temas sensíveis.",
+      "Concebemos e realizamos conferências, fóruns e eventos que aproximam instituições, empresas e decisores. Da definição do conceito à produção e ao acompanhamento dos resultados, articulamos conteúdos, comunicação e execução para criar espaços de diálogo, relacionamento e desenvolvimento de negócios."
     ],
     "trust": "+70 parceiros · +5000 participantes · +15 países",
     "numbersEyebrow": "MediaCraft em números",
@@ -107,7 +107,13 @@
     "carousel": "Destaques",
     "goTo": "Mostrar painel {n}",
     "seeMore": "Ver mais",
-    "close": "Fechar"
+    "close": "Fechar",
+    "learnMore": "Saiba mais",
+    "banner": {
+      "title": "Comunicação estratégica. Reputação. Eventos corporativos.",
+      "text": "Combinamos aconselhamento, criatividade e capacidade de execução para ajudar empresas e instituições a comunicar, envolver os seus públicos e concretizar iniciativas em Moçambique.",
+      "cta": "Conheça a Media Craft"
+    }
   },
   "stats": {
     "title": "O nosso alcance",
@@ -135,24 +141,24 @@
     "title": "Estratégia, execução e impacto.",
     "items": {
       "communication": {
-        "title": "Comunicação Estratégica & Institucional",
-        "description": "Posicionamento institucional, comunicação corporativa e do sector público, gestão de marca e reputação, relacionamento com stakeholders e construção de narrativas estratégicas."
+        "title": "Comunicação Estratégica e Institucional",
+        "description": "Apoiamos a definição do posicionamento, das mensagens e das relações que sustentam a presença de uma organização. Desenvolvemos estratégias de comunicação, assessoria de imprensa, gestão de marca e reputação, com atenção ao contexto institucional, às prioridades do negócio e às expectativas dos públicos."
       },
       "programs": {
-        "title": "Implementação de Projectos & Programas",
-        "description": "Concepção, coordenação e execução de programas institucionais, de desenvolvimento e multissetoriais, do planeamento à entrega."
+        "title": "Implementação de Projectos e Programas",
+        "description": "Coordenamos projectos e programas institucionais, empresariais e de desenvolvimento. Organizamos equipas, recursos, parceiros e processos de acompanhamento para assegurar coerência entre os objectivos definidos, a execução no terreno e as entregas acordadas."
       },
       "content": {
-        "title": "Conteúdo, Media & Produção",
-        "description": "Concepção editorial, formatos televisivos, produção audiovisual, conteúdos estratégicos e produção executiva."
+        "title": "Conteúdos, Media e Produção",
+        "description": "Desenvolvemos conceitos editoriais, programas televisivos, conteúdos institucionais e produções audiovisuais. Da pesquisa e do guião à produção executiva e à distribuição, transformamos informação e conhecimento em conteúdos adequados aos públicos, aos canais e aos objectivos de cada projecto."
       },
       "events": {
-        "title": "Conferências, Eventos & Plataformas de Diálogo",
-        "description": "Concepção e realização de conferências executivas, fóruns empresariais, eventos institucionais, exposições e plataformas de diálogo e relacionamento de alto nível."
+        "title": "Conferências, Eventos e Plataformas de Diálogo",
+        "description": "Concebemos e realizamos conferências executivas, fóruns empresariais, encontros institucionais e exposições. Articulamos agenda, participantes, comunicação e produção para reunir os interlocutores relevantes e dar continuidade às relações e aos temas que cada iniciativa procura desenvolver."
       },
       "campaigns": {
-        "title": "Campanhas & Engajamento Público",
-        "description": "Campanhas de informação pública, envolvimento comunitário, mobilização e acções de activação territorial a nível nacional e local."
+        "title": "Campanhas e Envolvimento Público",
+        "description": "Concebemos e implementamos campanhas de informação, sensibilização e mobilização. Combinamos conteúdos, canais de comunicação, activações e trabalho no terreno para aproximar iniciativas dos seus públicos e promover conhecimento, participação e envolvimento."
       }
     },
     "next": "Seguinte",
@@ -184,30 +190,30 @@
     "signatureRole": "Fundadoras da MediaCraft Moçambique",
     "mission": {
       "title": "Missão",
-      "text": "Apoiamos marcas, instituições e organizações na construção de estratégias de comunicação eficazes, narrativas autênticas e soluções inovadoras que impulsionam o seu posicionamento e crescimento. Através da consultoria estratégica, gestão de reputação e criação de experiências transformadoras, fortalecemos identidades, ampliamos influências e promovemos um desenvolvimento sustentável, gerando valor económico, social e cultural."
+      "text": "Ajudar empresas e instituições a comunicar com clareza, construir confiança e concretizar iniciativas, através de aconselhamento estratégico, conteúdos e execução coordenada."
     },
     "vision": {
       "title": "Visão",
-      "text": "Ser referência incontornável em comunicação estratégica, desenvolvimento de conteúdos impactantes e organização de eventos memoráveis em Moçambique e no continente africano, criando narrativas poderosas, fortalecendo reputações e impulsionando conexões estratégicas que geram valor sustentável."
+      "text": "Ser uma referência em comunicação estratégica e implementação em Moçambique, reconhecida pelo conhecimento do contexto, pela qualidade do trabalho e pela confiança das relações que constrói."
     },
     "values": {
       "title": "Os nossos valores",
       "items": {
         "boldness": {
           "title": "Ousadia",
-          "description": "Inovamos e desafiamos o convencional para gerar soluções disruptivas."
+          "description": "Propomos abordagens criativas e assumimos desafios com preparação e responsabilidade."
         },
         "inclusion": {
           "title": "Inclusão",
-          "description": "Promovemos diversidade de ideias e perspectivas, garantindo abordagens estratégicas abrangentes."
+          "description": "Consideramos diferentes perspectivas e promovemos a participação dos públicos relevantes."
         },
         "curiosity": {
           "title": "Curiosidade",
-          "description": "Investimos no conhecimento contínuo, antecipando tendências e criando soluções pioneiras."
+          "description": "Procuramos compreender os temas, os contextos e as pessoas antes de definir uma resposta."
         },
         "empathy": {
           "title": "Empatia",
-          "description": "Compreendemos as necessidades dos clientes e stakeholders para criar valor e relações duradouras."
+          "description": "Escutamos os nossos clientes e os seus públicos para desenvolver soluções adequadas às suas necessidades."
         }
       }
     },
@@ -225,16 +231,45 @@
         }
       ],
       "paragraphs": [
-        "Tudo começou com duas mulheres, Linda do Niassa, e Vanessa da Zambézia, unidas por uma paixão em comum: a comunicação. Vindas de origens distintas, percorreram caminhos diferentes, enfrentaram os desafios e as exigências do mundo corporativo, moldando-se nas experiências que só a prática permite, até que um dia compreenderam que a narrativa do seu país precisava ser contada por vozes que lhe pertencem.",
-        "Foi essa consciência que levou a deixar para trás a segurança dos empregos tradicionais para construir algo maior do que elas próprias. Assim nasceu a Criattus Mozambique e, mais tarde, impulsionadas pelos mesmos valores e por uma visão ainda mais abrangente do poder transformador da comunicação, deram vida à MediaCraft Moçambique.",
-        "Mas não fundaram apenas empresas. Criaram pontes entre o passado e o futuro, entre a tradição e a inovação, entre o que somos e o que podemos ser. Viram na comunicação um acto de identidade e resistência, e na construção de reputações, uma forma de retribuir à sociedade: com valores, propósito e legado.",
-        "Num cenário onde, por tanto tempo, as narrativas foram importadas e desconectadas da realidade local, Linda e Vanessa escolheram enraizar. Trouxeram para o centro da comunicação moçambicana um compromisso inabalável com a diversidade, criando espaços onde diferentes vozes, ideias e perspectivas se encontram e se fortalecem para inspirar criatividade, inovação e impacto real.",
-        "Na MediaCraft Moçambique, a comunicação vai além do serviço: é uma missão. É uma forma de honrar histórias, de amplificar vozes que merecem ser ouvidas, de transformar diálogos em movimentos e eventos em marcos com significado. Porque comunicar não é apenas informar, é construir memória, afirmar identidade e abrir caminhos para um futuro onde a narrativa africana, contada por quem a vive, ocupa o lugar que sempre lhe pertenceu.",
-        "Linda e Vanessa deram o primeiro passo. Hoje, a MediaCraft Moçambique continua a amplificar essa voz, através da comunicação estratégica, relações públicas, gestão reputacional, branding, curadoria de eventos corporativos e produção de conteúdos criativos, que transformam ideias em narrativas autênticas para conectar marcas, empresas e instituições às suas audiências. Construímos estratégias que consolidam presenças, histórias que inspiram e experiências que deixam marca."
+        "Naturais das províncias do Niassa e da Zambézia, respectivamente, Linda Fernando e Vanessa Cadir encontraram na comunicação um propósito comum. As suas trajectórias profissionais, construídas em contextos distintos e marcadas pelas exigências do mundo corporativo, permitiram-lhes desenvolver uma visão própria sobre o papel da comunicação na sociedade e a importância de valorizar as narrativas produzidas a partir da realidade local.",
+        "A decisão de empreender surgiu dessa visão e da vontade de construir um projecto com identidade própria. Antes da Media Craft Mozambique, as fundadoras estiveram ligadas à criação da Criattus Mozambique, experiência que constituiu uma etapa importante no desenvolvimento do seu percurso empresarial. Mais tarde, impulsionadas por uma visão mais abrangente do potencial da comunicação, avançaram para um projecto com novas áreas de actuação e maior capacidade de intervenção.",
+        "A valorização das histórias moçambicanas e africanas, a representatividade e a diversidade de perspectivas fazem parte desta visão. Num contexto em que muitas narrativas são construídas a partir de referências externas, a Media Craft procura contribuir para uma comunicação mais próxima das realidades locais, criando oportunidades para que diferentes vozes, ideias e experiências tenham espaço e expressão.",
+        "Actualmente, a sua actuação abrange a comunicação estratégica, relações públicas, gestão reputacional, branding, curadoria e produção de eventos corporativos e produção de conteúdos criativos. Através destas áreas, a empresa desenvolve estratégias e experiências que ajudam marcas, empresas e instituições a consolidar o seu posicionamento, fortalecer relações com as suas audiências e comunicar com maior consistência e autenticidade."
       ],
       "readMore": "Ver mais",
-      "readLess": "Ver menos"
-    }
+      "readLess": "Ver menos",
+      "summary": [
+        "A Media Craft Mozambique nasceu da experiência de Linda Fernando e Vanessa Cadir em comunicação, media, relações institucionais e gestão de projectos.",
+        "Com percursos distintos e uma visão partilhada, as fundadoras reuniram competências para desenvolver uma empresa capaz de combinar pensamento estratégico, produção de conteúdos e execução no terreno.",
+        "Esse percurso foi-se consolidando através do trabalho com instituições públicas, empresas, organizações internacionais e plataformas sectoriais. Hoje, a Media Craft aplica essa experiência à comunicação empresarial e institucional, à gestão de reputação e à criação de iniciativas que aproximam diferentes actores em torno de objectivos comuns."
+      ],
+      "knowMore": "Saber mais",
+      "showLess": "Ver menos"
+    },
+    "introTitle": "Conhecimento de Moçambique. Visão internacional. Capacidade de execução.",
+    "introParagraphs": [
+      "A MediaCraft Mozambique é uma empresa moçambicana de comunicação estratégica e implementação. Trabalhamos com empresas, instituições públicas, organizações de desenvolvimento e entidades sectoriais na construção de reputação, no relacionamento com os seus públicos e na concretização de iniciativas.",
+      "Reunimos competências em aconselhamento estratégico, relações públicas, conteúdos, produção audiovisual, conferências, campanhas e gestão de projectos. Esta combinação permite-nos acompanhar cada mandato desde a definição dos objectivos até à execução e à avaliação do trabalho realizado.",
+      "O nosso conhecimento do contexto moçambicano e a experiência de articulação com interlocutores nacionais e internacionais ajudam-nos a compreender prioridades, identificar os participantes relevantes e desenvolver abordagens adequadas a cada desafio."
+    ],
+    "approach": [
+      {
+        "title": "Compreendemos o contexto",
+        "text": "Analisamos os objectivos, o ambiente institucional e os interesses dos públicos envolvidos para orientar as decisões de comunicação e execução."
+      },
+      {
+        "title": "Ligamos estratégia e implementação",
+        "text": "Acompanhamos o trabalho desde a definição da abordagem até à entrega, mantendo alinhamento entre mensagens, responsabilidades e acções."
+      },
+      {
+        "title": "Reunimos as competências necessárias",
+        "text": "Articulamos equipas, especialistas, instituições e parceiros em função das exigências de cada projecto."
+      },
+      {
+        "title": "Trabalhamos com rigor",
+        "text": "Definimos responsabilidades, acompanhamos prazos e revemos conteúdos e entregas, com atenção à qualidade e à confiança que nos é depositada."
+      }
+    ]
   },
   "team": {
     "eyebrow": "Pessoas",
@@ -276,7 +311,15 @@
     },
     "deckHint": "Arrastar · Scroll · Setas",
     "bioClose": "Fechar",
-    "readMore": "Ler apresentação"
+    "readMore": "Ler apresentação",
+    "sectionTitle": "Equipa e relações",
+    "introTitle": "A nossa equipa",
+    "introText": "Reunimos profissionais de comunicação, relações institucionais, jornalismo, produção, design e gestão de projectos. Trabalhamos de forma integrada, combinando orientação estratégica, capacidade criativa e acompanhamento operacional.",
+    "partnersTitle": "Com quem trabalhamos",
+    "partnersText": "Empresas, instituições públicas, organizações internacionais e entidades sectoriais com quem desenvolvemos projectos de comunicação, reputação, conteúdos e plataformas de diálogo.",
+    "ctaTitle": "Vamos conversar sobre o seu próximo projecto.",
+    "ctaText": "Partilhe connosco os seus objectivos. A nossa equipa está disponível para compreender o desafio e desenvolver uma abordagem que ligue estratégia, comunicação e execução.",
+    "ctaButton": "Fale connosco"
   },
   "events": {
     "title": "Todos os eventos",
@@ -296,7 +339,17 @@
     "free": "Gratuito",
     "soldOut": "Esgotado",
     "offline": "Não foi possível ligar à plataforma de eventos (Pulse) — a mostrar conteúdo de demonstração.",
-    "shelfNearest": "Mais próximos"
+    "shelfNearest": "Mais próximos",
+    "groupTitles": {
+      "events": "Eventos Corporativos e Institucionais",
+      "reputation": "Reputação e Posicionamento",
+      "communication": "Comunicação, Conteúdos e Produção"
+    },
+    "groupShort": {
+      "events": "Eventos",
+      "reputation": "Reputação",
+      "communication": "Comunicação"
+    }
   },
   "eventTabs": {
     "details": "Detalhes",
@@ -367,7 +420,8 @@
     "programPdfDownload": "Descarregar",
     "learnMore": "Saiba mais",
     "viewPrograms": "Ver programas",
-    "viewGallery": "Ver galeria"
+    "viewGallery": "Ver galeria",
+    "knowMore": "Saber mais"
   },
   "panel": {
     "back": "Voltar aos painéis",
@@ -482,7 +536,7 @@
     "pageTitle": "Contacto"
   },
   "footer": {
-    "tagline": "Comunicação estratégica e eventos corporativos. Conteúdos que transformam presença em influência.",
+    "tagline": "Comunicação, reputação e implementação. Raízes moçambicanas, visão continental e articulação internacional.",
     "nav": "Navegação",
     "platform": "Plataforma",
     "microsite": "Micro-site de evento",

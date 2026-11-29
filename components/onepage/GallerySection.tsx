@@ -30,7 +30,7 @@ export async function GallerySection() {
   });
 
   return (
-    <div className="mx-auto max-w-container px-6 pt-4 pb-8 sm:pt-6 sm:pb-12 lg:px-10">
+    <div className="mx-auto max-w-container px-6 pt-4 pb-6 sm:pt-6 sm:pb-8 lg:px-10">
       <div className="inline-block">
         <h2 className="text-brand-navy">
           <span className="font-body text-4xl font-bold uppercase sm:text-5xl">{t("title")}</span>

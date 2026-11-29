@@ -76,7 +76,9 @@ export async function saveEventOverrideAction(
         ? null
         : undefined;
 
-  const category: EventCategory = formData.get("category") === "comunicacao" ? "comunicacao" : "evento";
+  const categoryRaw = formData.get("category");
+  const category: EventCategory =
+    categoryRaw === "comunicacao" || categoryRaw === "reputacao" ? categoryRaw : "evento";
   const channels = String(formData.get("channels") ?? "").trim() || null;
 
   try {
@@ -89,6 +91,12 @@ export async function saveEventOverrideAction(
       return {
         error:
           "Falta correr a migração supabase/migrations/2026-11-19_event_category.sql no Supabase (SQL Editor) para poder escolher Eventos / Comunicação.",
+      };
+    }
+    if (/event_overrides_category_check/.test(msg)) {
+      return {
+        error:
+          "Falta correr a migração supabase/migrations/2026-11-29_event_category_reputation.sql no Supabase (SQL Editor) para poder escolher Reputação.",
       };
     }
     throw err;

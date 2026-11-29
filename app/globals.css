@@ -154,7 +154,7 @@ body {
 .orbit-hub {
   display: none;
   --wheel-cx: clamp(280px, 26.5vw, 420px);
-  --wheel-cy: 56%;
+  --wheel-cy: 51%;
   --wheel-r: clamp(176px, 15.4vw, 214px);
   --ring-r: clamp(72px, 6.3vw, 84px);
   --node-half: 5.75rem;
@@ -166,7 +166,7 @@ body {
   .orbit-section {
     /* tall enough that the whole wheel (±~260px around its centre) sits
        clear below the heading, whatever the viewport height */
-    min-height: max(100svh, 900px);
+    min-height: max(70svh, 700px);
   }
   .orbit-hub {
     display: block;

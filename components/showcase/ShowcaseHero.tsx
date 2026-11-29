@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { buttonVariants } from "@/components/ui/Button";
 import { usePageLoadSeed, pickStablePhoto } from "@/hooks/usePageLoadSeed";
 import { cn } from "@/lib/utils";
 import { pillarDetails } from "@/content/pillarDetails";
@@ -128,6 +127,8 @@ export function ShowcaseHero() {
   // "Ver mais" popup (2026-11-19) — holds the pillar that was on screen
   // when it was opened; the cycle stays paused while it's up.
   const [detailFor, setDetailFor] = useState<number | null>(null);
+  // ORDER[0] is "Eventos Corporativos" (display position 0)
+  const showBand = videoPhase === "done" && active === 0;
   const paused = hovered || focused || detailFor !== null || videoPhase !== "done" || !!reduceMotion;
   // Restarted on every change of `active` (auto or a dot click), so a jump
   // always gets a full 6 s before the next panel. Cleared on unmount.
@@ -183,8 +184,39 @@ export function ShowcaseHero() {
       onBlurCapture={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
       }}
-      className="flex min-h-[calc(100svh-5rem)] flex-col bg-paper px-6 pb-6 sm:px-10 sm:pb-10 lg:px-16 lg:pb-16"
+      className="flex min-h-[calc(100svh-5rem)] flex-col bg-paper px-6 pt-4 pb-6 sm:px-10 sm:pt-6 sm:pb-10 lg:px-16 lg:pb-16"
     >
+      {/* Intro band above the pillar card (client design 2026-11-29): the
+          three areas in one bold line, the one-sentence pitch and a
+          "Conheça a Media Craft" pill to the About section. Only once the
+          intro video is over (the video takes the whole area) and only
+          while "Eventos Corporativos" is the pillar on screen — it opens
+          and closes smoothly (grid-rows 0fr↔1fr) so the card below glides
+          instead of jumping. */}
+      <div
+        aria-hidden={!showBand}
+        className={cn(
+          "grid transition-[grid-template-rows,opacity] duration-700 ease-out motion-reduce:transition-none",
+          showBand ? "grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0",
+        )}
+      >
+      <div className="min-h-0 overflow-hidden">
+      <div className="mb-5 rounded-[1.5rem] bg-[#1f2340] px-6 py-6 text-center text-white sm:mb-7 sm:rounded-[2rem] sm:px-12 sm:py-7">
+        <p className="font-body text-sm font-bold tracking-wide uppercase sm:text-lg">{tHero("banner.title")}</p>
+        <p className="mx-auto mt-2 max-w-4xl font-body text-sm leading-snug font-light text-white/90 sm:text-lg">
+          {tHero("banner.text")}
+        </p>
+        <a
+          href="#sobre-nos"
+          tabIndex={showBand ? undefined : -1}
+          className="mt-5 inline-flex items-center rounded-full bg-white px-6 py-2 font-body text-sm font-bold tracking-wide text-brand-navy uppercase transition-colors hover:bg-white/90 sm:px-8 sm:text-base"
+        >
+          {tHero("banner.cta")}
+        </a>
+      </div>
+      </div>
+      </div>
+
       {/* The card itself: rounded corners + overflow-hidden clip the photo
        * underneath to match, white margin around it coming from the
        * section's own padding above (2026-11-11: "olhe as bordas
@@ -198,7 +230,7 @@ export function ShowcaseHero() {
        * direito": the header's own white background already is the top
        * margin, so the card starts right under it, flush, with the
        * white gutter only left/right/bottom). */}
-      <div className="relative flex flex-1 flex-col items-center justify-start overflow-hidden rounded-[2rem] bg-brand-navy px-6 pt-10 pb-16 text-center sm:justify-center sm:py-24">
+      <div className="relative flex flex-1 flex-col items-center justify-start overflow-hidden rounded-[1.5rem] bg-brand-navy px-6 pt-10 pb-12 text-center sm:justify-center sm:rounded-[2rem] sm:py-16">
       {/* The themed photo behind everything, with a flat dark wash over it
        * so white text stays legible regardless of what's in the photo
        * (2026-11-11: "esse aqui deve ser o novo visual da tela de início" —
@@ -236,20 +268,19 @@ export function ShowcaseHero() {
          * deve ficar" — the mockup's title is clean solid type, not a
          * grain texture). Stacked absolutely so the crossfade doesn't
          * reflow layout; hover still pauses the cycle, same as before. */}
-        <div className="relative flex h-[16vh] max-h-[190px] min-h-[100px] w-full max-w-[1300px] items-center justify-center sm:h-[24vh] sm:max-h-[270px] sm:min-h-[150px]">
+        <div className="relative flex h-[clamp(3rem,9vw,6rem)] w-full max-w-[1300px] items-center justify-center">
           <span className="sr-only">{pillars.join(", ")}</span>
           {pillars.map((word, i) => (
             <span
               key={word}
               aria-hidden={active !== i}
-              style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
               className={cn(
                 // Fluid size tied to the viewport width so the longest
                 // pillar ("COMMUNICATION", 13 caps) always fits on one line
                 // inside the card on phones — a fixed text-6xl overflowed
                 // both edges on mobile (2026-11-17). Caps at the old
                 // desktop size (text-8xl = 6rem).
-                "absolute px-2 text-[clamp(1.5rem,8vw,6rem)] leading-none font-extrabold tracking-tight whitespace-nowrap text-white uppercase transition-opacity duration-[800ms] ease-out",
+                "absolute px-2 font-body text-[clamp(1.5rem,5.6vw,4rem)] leading-none font-bold tracking-wide whitespace-nowrap text-white uppercase transition-opacity duration-[800ms] ease-out",
                 active === i ? "opacity-100" : "opacity-0",
               )}
             >
@@ -265,44 +296,36 @@ export function ShowcaseHero() {
          * search engines regardless of which pillar happened to be
          * animating in when the page was crawled. */}
         <h1
-          className="reveal-up mt-6 max-w-2xl text-lg leading-relaxed font-normal text-white/90 sm:text-xl"
-          style={{ animationDelay: "0.1s", fontFamily: "Arial, Helvetica, sans-serif" }}
+          className="reveal-up mt-6 max-w-4xl font-body text-base leading-snug font-light text-white sm:mt-10 sm:text-2xl"
+          style={{ animationDelay: "0.1s" }}
         >
           {pillarDescriptions[active]}
         </h1>
 
         <div
-          className="reveal-up mt-8 flex flex-wrap justify-center gap-4"
+          className="reveal-up mt-8 flex flex-wrap justify-center gap-4 sm:mt-14 sm:gap-6"
           style={{ animationDelay: "0.3s" }}
         >
-          <motion.span whileTap={{ scale: 0.95 }} className="inline-flex">
-            <a
-              // Always "Explorar eventos" (2026-11-19: only this and "Ver
-              // mais" — the per-panel "Saiba mais" was removed).
-              href="#eventos"
-              className={buttonVariants(
-                "ghost",
-                "lg",
-                "border-transparent bg-white text-brand-navy uppercase tracking-wide hover:bg-white/90",
-              )}
-            >
-              {tHero("secondaryCta")}
-            </a>
-          </motion.span>
-          {/* Full text for the pillar on screen, in a popup over its photo */}
+          {/* "Saiba mais" opens the full text for the pillar on screen in a
+              popup over its photo; "Explorar eventos" goes to the events
+              (client design 2026-11-29: two white pills, in that order). */}
           <motion.span whileTap={{ scale: 0.95 }} className="inline-flex">
             <button
               type="button"
               onClick={() => setDetailFor(active)}
               aria-haspopup="dialog"
-              className={buttonVariants(
-                "ghost",
-                "lg",
-                "border-white/80 bg-transparent text-white uppercase tracking-wide hover:bg-white/10",
-              )}
+              className="inline-flex items-center rounded-full bg-white px-6 py-2 font-body text-sm font-bold tracking-wide text-brand-navy uppercase transition-colors hover:bg-white/90 sm:px-8 sm:py-2.5 sm:text-base"
             >
-              {tHero("seeMore")}
+              {tHero("learnMore")}
             </button>
+          </motion.span>
+          <motion.span whileTap={{ scale: 0.95 }} className="inline-flex">
+            <a
+              href="#eventos"
+              className="inline-flex items-center rounded-full bg-white px-6 py-2 font-body text-sm font-bold tracking-wide text-brand-navy uppercase transition-colors hover:bg-white/90 sm:px-8 sm:py-2.5 sm:text-base"
+            >
+              {tHero("secondaryCta")}
+            </a>
           </motion.span>
         </div>
       </div>

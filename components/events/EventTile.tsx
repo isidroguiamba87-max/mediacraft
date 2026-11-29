@@ -13,11 +13,15 @@ export function EventTile({
   event,
   caption: captionOverride,
   tone = "red",
+  nameOnly = false,
 }: {
   event: PulseEvent;
   /** Replaces the "place | dates" line (Comunicação: its channels). */
   caption?: string | null;
-  tone?: "red" | "gold";
+  tone?: "red" | "gold" | "navy";
+  /** Reputação cards (client mock 2026-11-29): just the client's name,
+   * up to two lines, no "place | dates" line. */
+  nameOnly?: boolean;
 }) {
   const locale = useLocale();
   const t = useTranslations("events");
@@ -44,11 +48,15 @@ export function EventTile({
           />
         )}
       </div>
-      <div className="px-5 pt-3 pb-4 sm:px-5">
-        <h3 className={`truncate font-body text-lg leading-tight font-bold tracking-tight uppercase sm:text-xl ${tone === "gold" ? "text-[#D4962B]" : "text-brand-red"}`}>
+      <div className={nameOnly ? "flex min-h-[4.75rem] items-center px-4 py-3 sm:px-5" : "px-5 pt-3 pb-4 sm:px-5"}>
+        <h3
+          className={`${nameOnly ? "line-clamp-2 sm:text-lg" : "truncate sm:text-xl"} font-body text-lg leading-tight font-bold tracking-tight uppercase ${
+            tone === "gold" ? "text-[#D4962B]" : tone === "navy" ? "text-brand-navy" : "text-brand-red"
+          }`}
+        >
           {event.title}
         </h3>
-        {caption && (
+        {caption && !nameOnly && (
           <p className="mt-1.5 truncate font-body text-[13px] text-slate sm:text-sm">{caption}</p>
         )}
         <span className="sr-only">{t("card.viewDetails")}</span>

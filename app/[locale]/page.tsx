@@ -99,11 +99,13 @@ export default async function HomePage({
     event,
     year: startTime(event).getFullYear(),
     channels: placements.get(event.id)?.channels ?? null,
-    isCommunication: placements.get(event.id)?.category === "comunicacao",
+    category: placements.get(event.id)?.category ?? "evento",
   }));
-  // Eventos vs Comunicação is set per event in the admin ("Visual do Evento").
-  const ordered = all.filter((e) => !e.isCommunication);
-  const communication = all.filter((e) => e.isCommunication);
+  // Eventos vs Reputação vs Comunicação is set per event in the admin
+  // ("Visual do Evento") — three permanently stacked sections (2026-11-29).
+  const ordered = all.filter((e) => e.category === "evento");
+  const reputation = all.filter((e) => e.category === "reputacao");
+  const communication = all.filter((e) => e.category === "comunicacao");
   const thisYear = new Date().getFullYear();
   const yearsFor = (list: { year: number }[]) =>
     [...new Set([thisYear, thisYear - 1, thisYear - 2, thisYear - 3, ...list.map((e) => e.year)])].sort(
@@ -140,14 +142,18 @@ export default async function HomePage({
         <HomeEventsGrid
           events={ordered}
           years={years}
+          reputation={reputation}
+          reputationYears={yearsFor(reputation)}
           communication={communication}
           communicationYears={yearsFor(communication)}
         />
       </Anchor>
 
       <Anchor id="sobre-nos">
-        {/* Client mock 2026-11-19: "Sobre nós" + Missão/Visão/Valores sit on
-            the event group photo under a deep navy veil. */}
+        {/* Client mocks 2026-11-29: the intro is a navy card on white; then
+            Missão/Visão/Valores sit on the event group photo under a deep
+            navy veil, with their own white "Sobre nós" heading. */}
+        <Intro />
         <div className="relative isolate overflow-hidden bg-[#1f2340]">
           <Image
             src="/images/about/intro-evento.png"
@@ -158,7 +164,6 @@ export default async function HomePage({
             className="-z-10 scale-110 object-cover"
           />
           <span aria-hidden className="absolute inset-0 -z-10 bg-[#1f2340]/[0.88]" />
-          <Intro />
           <MissionVision />
         </div>
         <History />
