@@ -3,28 +3,37 @@ import { useTranslations } from "next-intl";
 import { HistoryText } from "./HistoryText";
 
 /**
- * "A nossa história" (2026-11-11 mock-up): uppercase navy heading with the
- * long red rule, the red one-line subtitle, the whole narrative shown in
- * full (justified — no more "ler mais"), then a white rounded card closing
- * it out: quote + founders' sign-off on the left, their photo on the right.
+ * "A nossa história" (client design 2026-11-29): big uppercase navy heading
+ * with a light red rule, the red uppercase subtitle, the short summary in
+ * bold (full story behind a small "Saber mais" pill), then the quote card —
+ * navy on the left with the quote and the founders' sign-off in white,
+ * their photo on the right.
  */
 export function History() {
   const t = useTranslations("about");
   const th = useTranslations("about.history");
   const paragraphs = th.raw("paragraphs") as string[];
+  const summary = th.raw("summary") as string[];
 
   return (
-    <section id="historia" className="bg-white pt-8 pb-8 sm:pt-12 sm:pb-12">
+    <section id="historia" className="bg-white pt-6 pb-6 sm:pt-8 sm:pb-8">
       <div className="mx-auto max-w-container px-6 lg:px-10">
-        <h2 className="inline-block border-b-[1.5px] border-brand-red pr-16 pb-2 font-body text-3xl leading-none font-bold tracking-tight text-brand-navy uppercase sm:text-4xl">
-          {th("eyebrow")}
+        <h2 className="inline-block border-b-[1.5px] border-[color-mix(in_srgb,var(--brand-red)_55%,white)] pb-2 text-brand-navy">
+          <span className="font-body text-3xl leading-none font-bold tracking-tight uppercase sm:text-[2.75rem]">
+            {th("eyebrow")}
+          </span>
         </h2>
 
-        <p className="mt-5 font-body text-base font-bold text-brand-red sm:text-lg">
+        <p className="mt-5 font-body text-lg font-bold tracking-wide text-brand-red uppercase sm:text-xl">
           {th("title").replace(/\.$/, "")}
         </p>
 
-        <HistoryText paragraphs={paragraphs} readMore={th("readMore")} readLess={th("readLess")} />
+        <HistoryText
+          summary={summary}
+          paragraphs={paragraphs}
+          readMore={th("knowMore")}
+          readLess={th("showLess")}
+        />
 
         <QuoteCard quote={t("quote")} signatureRole={t("signatureRole")} />
       </div>
@@ -34,18 +43,18 @@ export function History() {
 
 function QuoteCard({ quote, signatureRole }: { quote: string; signatureRole: string }) {
   return (
-    <figure className="mt-6 grid overflow-hidden rounded-[1.5rem] border border-black/15 bg-white shadow-[2px_4px_10px_rgba(0,0,0,0.18)] sm:mt-8 md:grid-cols-[1fr_1.15fr]">
-      <div className="flex flex-col justify-center px-7 py-8 sm:px-10 sm:py-10">
-        <span aria-hidden className="font-display text-5xl leading-none text-brand-red">
+    <figure className="mt-6 grid overflow-hidden rounded-[2rem] bg-[#1f2340] shadow-[0_8px_22px_rgba(0,0,0,0.3)] sm:mt-8 md:grid-cols-[1fr_1.15fr]">
+      <div className="flex flex-col justify-center px-8 py-9 text-white sm:px-10 sm:py-10">
+        <span aria-hidden className="font-display text-6xl leading-[0.6] font-bold text-white">
           “
         </span>
-        <blockquote className="mt-1 font-body text-xl leading-snug text-brand-navy italic sm:text-2xl">
+        <blockquote className="mt-5 font-body text-2xl leading-snug font-light italic sm:text-[1.75rem]">
           {quote}
         </blockquote>
-        <figcaption className="mt-6">
-          <span aria-hidden className="mb-3 block h-0.5 w-8 bg-brand-red" />
-          <p className="font-body text-sm font-bold text-brand-navy">-Linda e Vanessa</p>
-          <p className="font-body text-sm text-brand-navy">{signatureRole}</p>
+        <figcaption className="mt-8">
+          <span aria-hidden className="mb-4 block h-px w-8 bg-white" />
+          <p className="font-body text-base font-bold">- Linda e Vanessa</p>
+          <p className="pl-2.5 font-body text-base font-light">{signatureRole}</p>
         </figcaption>
       </div>
 
@@ -56,7 +65,7 @@ function QuoteCard({ quote, signatureRole }: { quote: string; signatureRole: str
           fill
           sizes="(max-width: 768px) 100vw, 55vw"
           style={{ objectPosition: "50% 30%" }}
-          className="object-cover md:rounded-l-[1.5rem]"
+          className="object-cover"
         />
       </div>
     </figure>

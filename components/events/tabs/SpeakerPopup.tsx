@@ -72,18 +72,21 @@ export function SpeakerPopup({
         onClick={onClose}
         className="absolute inset-0 bg-brand-navy/55 backdrop-blur-[2px]"
       />
-      <div className="reveal-up relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[1.5rem] bg-white p-6 font-body shadow-[0_30px_80px_rgba(0,0,0,0.35)] sm:p-10">
+      <div className="reveal-up relative max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-[1.5rem] bg-white p-6 font-body shadow-[0_30px_80px_rgba(0,0,0,0.35)] sm:px-14 sm:py-12">
         {/* header like the event page: the event's logo with its name beside
             it on the left, the language flags + close on the right */}
         <div className="flex items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3">
             {logoUrl && (
               // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage image
-              <img src={logoUrl} alt="" className="h-10 w-auto max-w-[120px] shrink-0 object-contain sm:h-12" />
+              <img src={logoUrl} alt={eventTitle} className="h-14 w-auto max-w-[240px] shrink-0 object-contain sm:h-20 sm:max-w-[320px]" />
             )}
-            <span className="max-w-[16rem] text-xs leading-tight font-bold text-brand-navy uppercase sm:text-sm">
-              {eventTitle}
-            </span>
+            {/* the event's logo usually carries its name — text only without one */}
+            {!logoUrl && (
+              <span className="max-w-[16rem] text-xs leading-tight font-bold text-brand-navy uppercase sm:text-sm">
+                {eventTitle}
+              </span>
+            )}
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <LangSwitcher />
@@ -99,12 +102,12 @@ export function SpeakerPopup({
           </div>
         </div>
 
-        <p className="mt-6 inline-block border-b-[1.5px] border-brand-red pr-10 pb-1.5 text-lg font-bold tracking-wide text-brand-red uppercase sm:text-xl">
+        <p className="mt-6 inline-block border-b border-black/40 pr-14 pb-3 text-2xl font-extrabold tracking-wide text-brand-red uppercase sm:mt-10 sm:pr-16 sm:text-[2rem]">
           {t("speakerTitle")}
         </p>
 
-        <div className="mt-6 grid gap-6 sm:grid-cols-[minmax(0,15rem)_1fr] sm:items-center sm:gap-10">
-          <div className="mx-auto aspect-[4/5] w-48 overflow-hidden rounded-[1.25rem] bg-paper-2 shadow-[0_14px_34px_rgba(0,27,50,0.25)] sm:w-full">
+        <div className="mt-8 grid gap-8 sm:mt-14 sm:grid-cols-[minmax(0,25rem)_1fr] sm:items-center sm:gap-14">
+          <div className="mx-auto aspect-[8/9] w-56 overflow-hidden rounded-[1.5rem] bg-white shadow-[0_6px_18px_rgba(0,0,0,0.45)] sm:w-full">
             {speaker.photoUrl && (
               // eslint-disable-next-line @next/next/no-img-element -- remote Pulse media
               <img src={speaker.photoUrl} alt={speaker.name} className="h-full w-full object-cover object-top" />
@@ -113,19 +116,19 @@ export function SpeakerPopup({
 
           <div>
             <h3 id="speaker-popup-name" className="text-brand-red">
-              <span className="block font-body text-2xl leading-tight font-bold sm:text-3xl">{speaker.name}</span>
+              <span className="block font-body text-[1.75rem] leading-tight font-bold sm:text-[2.5rem]">{speaker.name}</span>
             </h3>
-            {role && <p className="mt-2 text-base leading-snug text-brand-navy">{role}</p>}
-            {company && <p className="mt-0.5 text-sm text-slate">{company}</p>}
+            {role && <p className="mt-3 text-lg leading-snug font-medium text-[#555] sm:text-[1.6rem]">{role}</p>}
+            {company && <p className="mt-1 text-base text-[#555] sm:text-xl">{company}</p>}
 
             {sessions.length > 0 && (
               <>
-                <span aria-hidden className="mt-5 block h-px w-full max-w-sm bg-brand-red" />
-                <ul className="mt-4 space-y-3">
+                <span aria-hidden className="mt-7 block h-[1.5px] w-full max-w-xl bg-brand-red sm:mt-12" />
+                <ul className="mt-6 space-y-5 sm:mt-10">
                   {sessions.map((s, i) => (
                     <li key={`${s.label}-${s.title}-${i}`}>
-                      <p className="font-bold text-brand-red">{s.label}:</p>
-                      <p className="text-base text-brand-navy">{s.title}</p>
+                      <p className="text-lg font-bold text-brand-red sm:text-[1.6rem]">{s.label}:</p>
+                      <p className="mt-1 text-lg leading-snug text-[#444] sm:text-[1.6rem]">{s.title}</p>
                     </li>
                   ))}
                 </ul>

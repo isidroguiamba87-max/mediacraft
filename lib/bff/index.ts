@@ -26,8 +26,14 @@ export interface EventOverride {
   programPdfUrl: string | null;
   programPdfUpdatedAt: string | null;
   qaEnabled: boolean;
-  category: "evento" | "comunicacao";
+  category: EventCategory;
   channels: string | null;
+}
+
+export type EventCategory = "evento" | "comunicacao" | "reputacao";
+
+function normalizeCategory(value: string | null | undefined): EventCategory {
+  return value === "comunicacao" || value === "reputacao" ? value : "evento";
 }
 
 export interface EventGalleryItem {
@@ -81,7 +87,7 @@ export async function getEventOverride(eventId: string): Promise<EventOverride |
       programPdfUrl: data.program_pdf_url ?? null,
       programPdfUpdatedAt: data.program_pdf_updated_at ?? null,
       qaEnabled: data.qa_enabled ?? false,
-      category: data.category === "comunicacao" ? "comunicacao" : "evento",
+      category: normalizeCategory(data.category),
       channels: data.channels ?? null,
     };
   } catch {
@@ -90,13 +96,13 @@ export async function getEventOverride(eventId: string): Promise<EventOverride |
 }
 
 export interface EventPlacement {
-  category: "evento" | "comunicacao";
+  category: EventCategory;
   channels: string | null;
 }
 
-/** Eventos vs Comunicação for a whole list (one query) — set by the admin
- * in "Visual do Evento". Events with no override row (or a database that
- * hasn't run the category migration) are simply "evento". */
+/** Eventos vs Reputação vs Comunicação for a whole list (one query) — set
+ * by the admin in "Visual do Evento". Events with no override row (or a
+ * database that hasn't run the category migration) are simply "evento". */
 export async function getEventPlacements(eventIds: string[]): Promise<Map<string, EventPlacement>> {
   if (!isSupabaseConfigured || eventIds.length === 0) return new Map();
   try {
@@ -107,7 +113,7 @@ export async function getEventPlacements(eventIds: string[]): Promise<Map<string
       (data ?? []).map((row) => [
         row.event_id as string,
         {
-          category: row.category === "comunicacao" ? "comunicacao" : "evento",
+          category: normalizeCategory(row.category),
           channels: (row.channels as string | null | undefined) ?? null,
         },
       ]),

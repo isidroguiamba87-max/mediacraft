@@ -45,12 +45,12 @@
     "pillars": [
       "Communication",
       "Réputation",
-      "Événements"
+      "Événements d'entreprise"
     ],
     "pillarDescriptions": [
       "MediaCraft Mozambique est une entreprise mozambicaine de référence en communication stratégique, gestion de la réputation et événements corporatifs. Nous aidons les marques, institutions et organisations à relever les défis, stimuler la croissance et renforcer les connexions stratégiques.",
       "MediaCraft Mozambique est une entreprise mozambicaine de référence en communication stratégique, gestion de la réputation et événements corporatifs. Nous aidons les marques, institutions et organisations à relever les défis, stimuler la croissance et renforcer les connexions stratégiques.",
-      "Nous transformons des idées en expériences uniques, à travers la conception, la planification, l'organisation et la production d'événements corporatifs, institutionnels et de grande envergure. De la stratégie à l'exécution, nous assurons chaque détail avec créativité, rigueur et excellence, en offrant des expériences qui rapprochent les personnes, renforcent les marques et créent des opportunités."
+      "Nous concevons et réalisons des conférences, forums et événements qui rapprochent institutions, entreprises et décideurs. De la définition du concept à la production et au suivi des résultats, nous articulons contenus, communication et exécution pour créer des espaces de dialogue, de relation et de développement des affaires."
     ],
     "trust": "+70 partenaires · +5000 participants · +15 pays",
     "numbersEyebrow": "MediaCraft en chiffres",
@@ -107,7 +107,13 @@
     "carousel": "Points forts",
     "goTo": "Afficher le panneau {n}",
     "seeMore": "Voir plus",
-    "close": "Fermer"
+    "close": "Fermer",
+    "learnMore": "En savoir plus",
+    "banner": {
+      "title": "Communication stratégique. Réputation. Événements d'entreprise.",
+      "text": "Nous associons conseil, créativité et capacité d'exécution pour aider les entreprises et les institutions à communiquer, mobiliser leurs publics et concrétiser leurs initiatives au Mozambique.",
+      "cta": "Découvrir Media Craft"
+    }
   },
   "stats": {
     "title": "Notre portée",
@@ -184,30 +190,30 @@
     "signatureRole": "Fondatrices de MediaCraft Mozambique",
     "mission": {
       "title": "Mission",
-      "text": "Nous accompagnons les marques, institutions et organisations dans la construction de stratégies de communication efficaces, de récits authentiques et de solutions innovantes qui renforcent leur positionnement et leur croissance. Par le conseil stratégique, la gestion de la réputation et la création d'expériences transformatrices, nous renforçons les identités, élargissons l'influence et promouvons un développement durable, générant de la valeur économique, sociale et culturelle."
+      "text": "Aider les entreprises et les institutions à communiquer avec clarté, à instaurer la confiance et à concrétiser leurs initiatives, grâce au conseil stratégique, aux contenus et à une exécution coordonnée."
     },
     "vision": {
       "title": "Vision",
-      "text": "Être une référence incontournable en communication stratégique, en contenus percutants et en événements mémorables au Mozambique et sur le continent africain — en créant des récits puissants, en renforçant les réputations et en stimulant des connexions stratégiques génératrices de valeur durable."
+      "text": "Être une référence en communication stratégique et en mise en œuvre au Mozambique, reconnue pour sa connaissance du contexte, la qualité de son travail et la confiance des relations qu’elle construit."
     },
     "values": {
       "title": "Nos valeurs",
       "items": {
         "boldness": {
           "title": "Audace",
-          "description": "Nous innovons et défions les conventions pour créer des solutions de rupture."
+          "description": "Nous proposons des approches créatives et relevons les défis avec préparation et responsabilité."
         },
         "inclusion": {
           "title": "Inclusion",
-          "description": "Nous favorisons la diversité des idées et des perspectives, garantissant des approches stratégiques globales."
+          "description": "Nous prenons en compte différentes perspectives et favorisons la participation des publics concernés."
         },
         "curiosity": {
           "title": "Curiosité",
-          "description": "Nous investissons dans l'apprentissage continu, anticipant les tendances et créant des solutions pionnières."
+          "description": "Nous cherchons à comprendre les sujets, les contextes et les personnes avant de définir une réponse."
         },
         "empathy": {
           "title": "Empathie",
-          "description": "Nous comprenons les besoins des clients et des parties prenantes pour créer de la valeur et des relations durables."
+          "description": "Nous écoutons nos clients et leurs publics pour développer des solutions adaptées à leurs besoins."
         }
       }
     },
@@ -233,8 +239,39 @@
         "Linda et Vanessa ont fait le premier pas. Aujourd’hui, MediaCraft Mozambique continue d’amplifier cette voix à travers la communication stratégique, les relations publiques, la gestion de la réputation, le branding, la curation d’événements corporatifs et la production de contenus créatifs, transformant des idées en récits authentiques qui connectent marques, entreprises et institutions à leurs publics. Nous construisons des stratégies qui consolident des présences, des histoires qui inspirent et des expériences qui marquent."
       ],
       "readMore": "Voir plus",
-      "readLess": "Voir moins"
-    }
+      "readLess": "Voir moins",
+      "summary": [
+        "Media Craft Mozambique est née de l'expérience de Linda Fernando et Vanessa Cadir en communication, médias, relations institutionnelles et gestion de projets.",
+        "Avec des parcours différents et une vision commune, les fondatrices ont réuni leurs compétences pour créer une entreprise capable d'allier réflexion stratégique, production de contenus et exécution sur le terrain.",
+        "Ce parcours s'est consolidé à travers le travail avec des institutions publiques, des entreprises, des organisations internationales et des plateformes sectorielles. Aujourd'hui, Media Craft met cette expérience au service de la communication d'entreprise et institutionnelle, de la gestion de la réputation et d'initiatives qui rassemblent différents acteurs autour d'objectifs communs."
+      ],
+      "knowMore": "En savoir plus",
+      "showLess": "Voir moins"
+    },
+    "introTitle": "Connaissance du Mozambique. Vision internationale. Capacité d’exécution.",
+    "introParagraphs": [
+      "MediaCraft Mozambique est une entreprise mozambicaine de communication stratégique et de mise en œuvre. Nous travaillons avec des entreprises, des institutions publiques, des organisations de développement et des organismes sectoriels pour bâtir leur réputation, renforcer la relation avec leurs publics et concrétiser leurs initiatives.",
+      "Nous réunissons des compétences en conseil stratégique, relations publiques, contenus, production audiovisuelle, conférences, campagnes et gestion de projets. Cette combinaison nous permet d’accompagner chaque mandat, de la définition des objectifs jusqu’à l’exécution et à l’évaluation du travail réalisé.",
+      "Notre connaissance du contexte mozambicain et notre expérience auprès d’interlocuteurs nationaux et internationaux nous aident à comprendre les priorités, à identifier les acteurs pertinents et à développer des approches adaptées à chaque défi."
+    ],
+    "approach": [
+      {
+        "title": "Nous comprenons le contexte",
+        "text": "Nous analysons les objectifs, l’environnement institutionnel et les intérêts des publics concernés pour orienter les décisions de communication et d’exécution."
+      },
+      {
+        "title": "Nous relions stratégie et mise en œuvre",
+        "text": "Nous suivons le travail de la définition de l’approche jusqu’à la livraison, en gardant messages, responsabilités et actions alignés."
+      },
+      {
+        "title": "Nous réunissons les compétences nécessaires",
+        "text": "Nous coordonnons équipes, experts, institutions et partenaires selon les exigences de chaque projet."
+      },
+      {
+        "title": "Nous travaillons avec rigueur",
+        "text": "Nous définissons les responsabilités, suivons les délais et révisons contenus et livrables, avec attention à la qualité et à la confiance qui nous est accordée."
+      }
+    ]
   },
   "team": {
     "eyebrow": "Équipe",
@@ -276,7 +313,15 @@
     },
     "deckHint": "Glisser · Défiler · Flèches",
     "bioClose": "Fermer",
-    "readMore": "Lire la présentation"
+    "readMore": "Lire la présentation",
+    "sectionTitle": "Équipe et relations",
+    "introTitle": "Notre équipe",
+    "introText": "Nous réunissons des professionnels de la communication, des relations institutionnelles, du journalisme, de la production, du design et de la gestion de projets. Nous travaillons de manière intégrée, en combinant orientation stratégique, capacité créative et suivi opérationnel.",
+    "partnersTitle": "Avec qui nous travaillons",
+    "partnersText": "Entreprises, institutions publiques, organisations internationales et organismes sectoriels avec lesquels nous développons des projets de communication, de réputation, de contenus et de plateformes de dialogue.",
+    "ctaTitle": "Parlons de votre prochain projet.",
+    "ctaText": "Partagez avec nous vos objectifs. Notre équipe est disponible pour comprendre le défi et développer une approche qui relie stratégie, communication et exécution.",
+    "ctaButton": "Contactez-nous"
   },
   "events": {
     "title": "Tous les événements",
@@ -296,7 +341,17 @@
     "free": "Gratuit",
     "soldOut": "Épuisé",
     "offline": "Impossible de contacter la plateforme d'événements (Pulse) — affichage d'un contenu de démonstration.",
-    "shelfNearest": "Les plus proches"
+    "shelfNearest": "Les plus proches",
+    "groupTitles": {
+      "events": "Événements Corporatifs et Institutionnels",
+      "reputation": "Réputation et Positionnement",
+      "communication": "Communication, Contenus et Production"
+    },
+    "groupShort": {
+      "events": "Événements",
+      "reputation": "Réputation",
+      "communication": "Communication"
+    }
   },
   "eventTabs": {
     "details": "Détails",
@@ -367,7 +422,8 @@
     "programPdfDownload": "Télécharger",
     "learnMore": "En savoir plus",
     "viewPrograms": "Voir les programmes",
-    "viewGallery": "Voir la galerie"
+    "viewGallery": "Voir la galerie",
+    "knowMore": "En savoir plus"
   },
   "panel": {
     "back": "Retour aux panneaux",

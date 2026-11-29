@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, Download, Play } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
+import { GalleryMarquee } from "./GalleryMarquee";
 import { PillDropdown } from "@/components/ui/PillDropdown";
 import { youtubeEmbedUrl, youtubeThumbnailUrl } from "@/lib/utils";
 import type { EventGalleryItem } from "@/lib/bff";
@@ -36,6 +37,7 @@ export function GalleryGrid({
   leading,
   sectionOrder,
   hideFilter = false,
+  layout = "mosaic",
 }: {
   items: EventGalleryItem[];
   documentsSlot?: React.ReactNode;
@@ -45,6 +47,9 @@ export function GalleryGrid({
   /** Section names in the order the event defines them (its Pulse agenda
    * sections); tags not in the list follow, in first-seen order. */
   sectionOrder?: string[];
+  /** "marquee" = the slow sideways strip used inside events (2026-11-29);
+   * "mosaic" = the stacked grid (home Galeria). */
+  layout?: "mosaic" | "marquee";
   /** No dropdown — the album page already splits photos by moment. */
   hideFilter?: boolean;
 }) {
@@ -132,6 +137,8 @@ export function GalleryGrid({
       ) : tab === "photos" ? (
         shownPhotos.length === 0 ? (
           <p className="text-sm text-slate">{t("galleryEmpty")}</p>
+        ) : layout === "marquee" ? (
+          <GalleryMarquee photos={shownPhotos} onOpen={setOpenPhotoIndex} slow={openPhotoIndex !== null} />
         ) : (
           <div className="grid auto-rows-[150px] grid-cols-2 gap-3 sm:auto-rows-[190px] sm:gap-4 lg:grid-flow-row-dense lg:auto-rows-[165px] lg:grid-cols-[2fr_1fr_2.2fr_2fr] xl:auto-rows-[180px]">
             {shownPhotos.map((item, i) => {

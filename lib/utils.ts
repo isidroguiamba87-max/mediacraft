@@ -264,6 +264,21 @@ export function youtubeThumbnailUrl(url: string): string | null {
  * event override, the same way `--brand-red-deep` relates to
  * `--brand-red` in styles/tokens.css. Returns the input unchanged if it
  * isn't a valid 6-digit hex. */
+/** Navy or white — whichever reads better on the given "#rrggbb" fill
+ * (relative luminance; light accents like the yellow of a Reputação event
+ * get navy text). Anything unparseable → white. */
+export function inkOn(hex: string): string {
+  const match = /^#([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!match) return "#ffffff";
+  const num = parseInt(match[1], 16);
+  const lin = (v: number) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  };
+  const L = 0.2126 * lin((num >> 16) & 0xff) + 0.7152 * lin((num >> 8) & 0xff) + 0.0722 * lin(num & 0xff);
+  return L > 0.45 ? "#001b32" : "#ffffff";
+}
+
 export function darkenHex(hex: string, amount = 0.18): string {
   const match = /^#([0-9a-f]{6})$/i.exec(hex.trim());
   if (!match) return hex;

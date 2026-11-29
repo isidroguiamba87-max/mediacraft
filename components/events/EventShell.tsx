@@ -21,6 +21,7 @@ import { Link } from "@/config/i18n";
 import { CommunicationChoice, EventHero, EventTopBar, type CommunicationHero } from "./EventHero";
 import { requestSessionFocus } from "@/lib/events/liveSession";
 import { EventFooter } from "./EventFooter";
+import { ReputationHero } from "./ReputationHero";
 import { NetworkingPrompt } from "@/components/networking/NetworkingPrompt";
 import type { EventTabKey } from "@/lib/events/tabs";
 import type { PulseEventDetail } from "@/lib/pulse/types";
@@ -66,7 +67,7 @@ function TabPill({
       className={cn(
         "flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-[13px] font-medium whitespace-nowrap shadow-sm transition-colors",
         isActive
-          ? "border-brand-red bg-brand-red text-white"
+          ? "border-brand-red bg-brand-red text-[color:var(--accent-ink,#fff)]"
           : "border-line bg-paper text-ink hover:border-brand-red hover:text-brand-red",
       )}
     >
@@ -94,6 +95,7 @@ export function EventShell({
   logoUrl = null,
   tagline = null,
   communication = null,
+  reputation = null,
 }: {
   event: PulseEventDetail;
   sections: EventSectionDef[];
@@ -104,6 +106,9 @@ export function EventShell({
   /** Set when the admin marked this event as Comunicação — its first
    * screen then shows dates | channels, the description and "Saiba mais". */
   communication?: CommunicationHero | null;
+  /** Set when the admin marked this event as Reputação — its first screen
+   * is then ReputationHero (logo + name bars, the case on a white card). */
+  reputation?: { paragraphs: string[] } | null;
 }) {
   const contentRef = useRef<HTMLDivElement>(null);
   const choiceRef = useRef<HTMLDivElement>(null);
@@ -152,6 +157,26 @@ export function EventShell({
         {t("backToEvents")}
       </Link>
       <EventTopBar logoUrl={logoUrl} title={event.title} />
+      {reputation ? (
+        <ReputationHero
+          event={event}
+          logoUrl={logoUrl}
+          paragraphs={reputation.paragraphs}
+          onMoreClick={() => {
+            const details = sections.findIndex((s) => s.key === "details");
+            if (details >= 0) goTo(details);
+            contentRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }}
+          onGalleryClick={
+            galleryIndex >= 0
+              ? () => {
+                  goTo(galleryIndex);
+                  contentRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+              : null
+          }
+        />
+      ) : (
       <EventHero
         event={event}
         tagline={tagline}
@@ -187,6 +212,7 @@ export function EventShell({
             : null
         }
       />
+      )}
 
       {communication && (
         <div ref={choiceRef} className="scroll-mt-[4.5rem]">

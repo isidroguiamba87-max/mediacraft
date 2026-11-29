@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getEvent } from "@/lib/pulse/endpoints";
 import { getActiveRatingForm, getEventOverride } from "@/lib/bff";
 import { buildPanels, buildSpeakerDirectory, speakerSlug } from "@/lib/pulse/panels";
-import { stripHtml, htmlParagraphs, darkenHex, formatDateRange, formatEventLocation, scheduleDateRange } from "@/lib/utils";
+import { stripHtml, htmlParagraphs, darkenHex, inkOn, formatDateRange, formatEventLocation, scheduleDateRange } from "@/lib/utils";
 import type { Locale } from "@/config/i18n";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema, eventSchema } from "@/lib/schema";
@@ -84,7 +84,12 @@ export default async function EventPage({ params, searchParams }: EventPageProps
     override?.accentColor || override?.overlayColor
       ? ({
           ...(override.accentColor
-            ? { "--brand-red": override.accentColor, "--brand-red-deep": darkenHex(override.accentColor) }
+            ? {
+                "--brand-red": override.accentColor,
+                "--brand-red-deep": darkenHex(override.accentColor),
+                // text on the accent (navy on a light accent like yellow)
+                "--accent-ink": inkOn(override.accentColor),
+              }
             : {}),
           // the shadow over the event's cover (EventHero), set in the admin
           // "#rrggbbaa" or "#a,#b" for a left→right gradient
@@ -231,6 +236,9 @@ export default async function EventPage({ params, searchParams }: EventPageProps
         initialKey={initialKey}
         logoUrl={override?.logoUrl ?? null}
         tagline={override?.tagline ?? null}
+        reputation={
+          override?.category === "reputacao" ? { paragraphs: htmlParagraphs(event.details ?? "") } : null
+        }
         communication={
           override?.category === "comunicacao"
             ? { channels: override.channels, paragraphs: htmlParagraphs(event.details ?? "") }

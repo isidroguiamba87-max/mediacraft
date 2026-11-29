@@ -199,7 +199,7 @@ export function ServicesOrbit() {
 
       {/* =================== lg: wheel + logo hub =================== */}
       <div className="orbit-hub absolute inset-0">
-        <div className="absolute top-14 left-14 z-30">{heading}</div>
+        <div className="absolute top-10 left-14 z-30">{heading}</div>
 
         <div
           className="orbit-wheel absolute inset-0"

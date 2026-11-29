@@ -23,6 +23,7 @@ export async function Gallery({ eventId, isMaterialPublic }: { eventId: string; 
     <GalleryGrid
       items={items}
       sectionOrder={sectionOrder}
+      layout="marquee"
       documentsSlot={
         <Library eventId={eventId} initialMaterials={materials} initialLocked={locked} isPublic={isMaterialPublic} />
       }

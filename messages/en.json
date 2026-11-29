@@ -45,12 +45,12 @@
     "pillars": [
       "Communication",
       "Reputation",
-      "Events"
+      "Corporate Events"
     ],
     "pillarDescriptions": [
       "MediaCraft Mozambique is a leading Mozambican company in strategic communication, reputation management and corporate events. We help brands, institutions and organizations navigate challenges, drive growth and strengthen strategic connections.",
       "MediaCraft Mozambique is a leading Mozambican company in strategic communication, reputation management and corporate events. We help brands, institutions and organizations navigate challenges, drive growth and strengthen strategic connections.",
-      "We turn ideas into unique experiences, through the concept, planning, organisation and production of corporate, institutional and large-scale events. From strategy to execution, we take care of every detail with creativity, rigour and excellence, delivering experiences that bring people together, strengthen brands and create opportunities."
+      "We conceive and deliver conferences, forums and events that bring institutions, companies and decision-makers together. From defining the concept to production and following up on results, we combine content, communication and execution to create spaces for dialogue, relationships and business development."
     ],
     "trust": "+70 partners · +5000 attendees · +15 countries",
     "numbersEyebrow": "MediaCraft in numbers",
@@ -107,7 +107,13 @@
     "carousel": "Highlights",
     "goTo": "Show panel {n}",
     "seeMore": "See more",
-    "close": "Close"
+    "close": "Close",
+    "learnMore": "Learn more",
+    "banner": {
+      "title": "Strategic communication. Reputation. Corporate events.",
+      "text": "We combine advice, creativity and delivery capacity to help companies and institutions communicate, engage their audiences and bring initiatives to life in Mozambique.",
+      "cta": "Meet Media Craft"
+    }
   },
   "stats": {
     "title": "Our reach",
@@ -184,30 +190,30 @@
     "signatureRole": "Founders of MediaCraft Mozambique",
     "mission": {
       "title": "Mission",
-      "text": "We support brands, institutions and organizations in building effective communication strategies, authentic narratives and innovative solutions that drive their positioning and growth. Through strategic consulting, reputation management and transformative experiences, we strengthen identities, expand influence and promote sustainable development, generating economic, social and cultural value."
+      "text": "To help companies and institutions communicate clearly, build trust and deliver initiatives, through strategic advisory, content and coordinated execution."
     },
     "vision": {
       "title": "Vision",
-      "text": "To be an undisputed reference in strategic communication, impactful content and memorable events in Mozambique and across Africa — creating powerful narratives, strengthening reputations and driving strategic connections that generate lasting value."
+      "text": "To be a reference in strategic communication and implementation in Mozambique, recognised for our knowledge of the context, the quality of our work and the trust of the relationships we build."
     },
     "values": {
       "title": "Our values",
       "items": {
         "boldness": {
           "title": "Boldness",
-          "description": "We innovate and challenge convention to create disruptive solutions."
+          "description": "We propose creative approaches and take on challenges with preparation and responsibility."
         },
         "inclusion": {
           "title": "Inclusion",
-          "description": "We foster diversity of ideas and perspectives, ensuring comprehensive strategic approaches."
+          "description": "We consider different perspectives and encourage the participation of the relevant audiences."
         },
         "curiosity": {
           "title": "Curiosity",
-          "description": "We invest in continuous learning, anticipating trends and creating pioneering solutions."
+          "description": "We seek to understand the issues, the contexts and the people before shaping a response."
         },
         "empathy": {
           "title": "Empathy",
-          "description": "We understand the needs of clients and stakeholders to create value and lasting relationships."
+          "description": "We listen to our clients and their audiences to develop solutions suited to their needs."
         }
       }
     },
@@ -233,8 +239,39 @@
         "Linda and Vanessa took the first step. Today, MediaCraft Mozambique continues to amplify that voice through strategic communication, public relations, reputation management, branding, corporate event curation and creative content production — turning ideas into authentic narratives that connect brands, companies and institutions with their audiences. We build strategies that consolidate presence, stories that inspire and experiences that leave a mark."
       ],
       "readMore": "Read more",
-      "readLess": "Read less"
-    }
+      "readLess": "Read less",
+      "summary": [
+        "Media Craft Mozambique grew out of the experience of Linda Fernando and Vanessa Cadir in communication, media, institutional relations and project management.",
+        "With different backgrounds and a shared vision, the founders brought their skills together to build a company able to combine strategic thinking, content production and on-the-ground delivery.",
+        "That path took shape through work with public institutions, companies, international organisations and sector platforms. Today, Media Craft applies that experience to corporate and institutional communication, reputation management and initiatives that bring different stakeholders together around common goals."
+      ],
+      "knowMore": "Learn more",
+      "showLess": "Show less"
+    },
+    "introTitle": "Knowledge of Mozambique. International vision. Capacity to deliver.",
+    "introParagraphs": [
+      "MediaCraft Mozambique is a Mozambican strategic communication and implementation company. We work with companies, public institutions, development organisations and sector bodies on building reputation, engaging their audiences and bringing initiatives to life.",
+      "We bring together expertise in strategic advisory, public relations, content, audiovisual production, conferences, campaigns and project management. This combination allows us to support each mandate from setting the objectives through to delivery and the evaluation of the work done.",
+      "Our knowledge of the Mozambican context and our experience working with national and international stakeholders help us understand priorities, identify the right participants and develop approaches suited to each challenge."
+    ],
+    "approach": [
+      {
+        "title": "We understand the context",
+        "text": "We analyse the objectives, the institutional environment and the interests of the audiences involved to guide communication and delivery decisions."
+      },
+      {
+        "title": "We connect strategy and implementation",
+        "text": "We follow the work from defining the approach through to delivery, keeping messages, responsibilities and actions aligned."
+      },
+      {
+        "title": "We bring together the right expertise",
+        "text": "We coordinate teams, specialists, institutions and partners according to the demands of each project."
+      },
+      {
+        "title": "We work with rigour",
+        "text": "We set responsibilities, track deadlines and review content and deliverables, with care for quality and for the trust placed in us."
+      }
+    ]
   },
   "team": {
     "eyebrow": "People",
@@ -276,7 +313,15 @@
     },
     "deckHint": "Drag · Scroll · Arrows",
     "bioClose": "Close",
-    "readMore": "Read bio"
+    "readMore": "Read bio",
+    "sectionTitle": "Team and relationships",
+    "introTitle": "Our team",
+    "introText": "We bring together professionals in communication, institutional relations, journalism, production, design and project management. We work in an integrated way, combining strategic direction, creative capacity and hands-on operational follow-through.",
+    "partnersTitle": "Who we work with",
+    "partnersText": "Companies, public institutions, international organisations and sector bodies with whom we develop communication, reputation, content and dialogue-platform projects.",
+    "ctaTitle": "Let's talk about your next project.",
+    "ctaText": "Share your objectives with us. Our team is ready to understand the challenge and develop an approach that connects strategy, communication and execution.",
+    "ctaButton": "Get in touch"
   },
   "events": {
     "title": "All events",
@@ -296,7 +341,17 @@
     "free": "Free",
     "soldOut": "Sold out",
     "offline": "Couldn't reach the events platform (Pulse) — showing demo content instead.",
-    "shelfNearest": "Coming up next"
+    "shelfNearest": "Coming up next",
+    "groupTitles": {
+      "events": "Corporate & Institutional Events",
+      "reputation": "Reputation & Positioning",
+      "communication": "Communication, Content & Production"
+    },
+    "groupShort": {
+      "events": "Events",
+      "reputation": "Reputation",
+      "communication": "Communication"
+    }
   },
   "eventTabs": {
     "details": "Details",
@@ -367,7 +422,8 @@
     "programPdfDownload": "Download",
     "learnMore": "Learn more",
     "viewPrograms": "View programmes",
-    "viewGallery": "View gallery"
+    "viewGallery": "View gallery",
+    "knowMore": "Learn more"
   },
   "panel": {
     "back": "Back to panels",

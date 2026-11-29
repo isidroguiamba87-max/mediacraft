@@ -18,14 +18,19 @@ export interface AdminEventOverride {
   programPdfUrl: string | null;
   programPdfUpdatedAt: string | null;
   qaEnabled: boolean;
-  /** Which home-page section lists it: "Eventos" (default) or "Comunicação". */
+  /** Which home-page section lists it: "Eventos" (default), "Reputação" or
+   * "Comunicação". */
   category: EventCategory;
   /** Comunicação only: where it aired, e.g. "TVM, YouTube, Redes Sociais". */
   channels: string | null;
   updatedAt: string;
 }
 
-export type EventCategory = "evento" | "comunicacao";
+export type EventCategory = "evento" | "comunicacao" | "reputacao";
+
+function normalizeCategory(value: string | null | undefined): EventCategory {
+  return value === "comunicacao" || value === "reputacao" ? value : "evento";
+}
 
 interface EventOverrideRow {
   event_id: string;
@@ -60,7 +65,7 @@ function mapRow(row: EventOverrideRow): AdminEventOverride {
     programPdfUrl: row.program_pdf_url ?? null,
     programPdfUpdatedAt: row.program_pdf_updated_at ?? null,
     qaEnabled: row.qa_enabled ?? false,
-    category: row.category === "comunicacao" ? "comunicacao" : "evento",
+    category: normalizeCategory(row.category),
     channels: row.channels ?? null,
     updatedAt: row.updated_at,
   };

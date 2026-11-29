@@ -127,6 +127,7 @@ export function EventVisualForm({
           {(
             [
               ["evento", "Eventos"],
+              ["reputacao", "Reputação"],
               ["comunicacao", "Comunicação"],
             ] as const
           ).map(([value, label]) => (

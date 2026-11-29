@@ -9,11 +9,6 @@ import { cn, initials } from "@/lib/utils";
 import { LinkedinIcon, WhatsappIcon } from "@/components/ui/SocialIcons";
 import { Modal } from "@/components/ui/Modal";
 
-/** Preview length (chars) shown inline before a "read more" is needed —
- * short enough that a long bio (Linda, Vanessa) never pushes the portrait
- * ribbon far down the page and reads as if it were blocking it. */
-const BIO_PREVIEW_LENGTH = 180;
-
 const COUNT = team.length;
 const START = Math.floor(COUNT / 2);
 const SPAN = 2; // portraits shown each side of the centred one
@@ -87,15 +82,10 @@ export function TeamDeck() {
   const hasBio = t.has(`${member.id}.bio`);
   const bio = hasBio ? t(`${member.id}.bio`) : "";
   const bioParagraphs = hasBio ? bio.split("\n\n") : [];
-  const firstParagraph = bioParagraphs[0] ?? "";
-  const needsExpand = hasBio && (bioParagraphs.length > 1 || firstParagraph.length > BIO_PREVIEW_LENGTH);
-  const preview = needsExpand
-    ? `${firstParagraph.slice(0, BIO_PREVIEW_LENGTH).trimEnd()}…`
-    : firstParagraph;
 
   return (
     <div
-      className="team-deck relative overflow-hidden pt-8 pb-0 sm:pt-12"
+      className="relative overflow-hidden"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -111,12 +101,6 @@ export function TeamDeck() {
             </p>
 
             {hasBio && (
-              <div className="mt-5 space-y-3 text-sm leading-relaxed text-slate">
-                <p>{preview}</p>
-              </div>
-            )}
-
-            {needsExpand && (
               <button
                 type="button"
                 onClick={() => setBioOpen(true)}
@@ -126,7 +110,7 @@ export function TeamDeck() {
               </button>
             )}
 
-            <ContactRow member={member} className="mt-4 justify-start" />
+            <ContactRow member={member} className="mt-3 justify-start" />
           </div>
         </div>
 
@@ -158,7 +142,7 @@ export function TeamDeck() {
             // Tall enough for the centred card (w-56 → 299px / w-72 → 384px
             // tall) plus its red outline (2px + 2px offset) and drop shadow,
             // which the overflow-hidden wrapper used to clip (2026-11-23).
-            className="relative mx-auto h-[352px] cursor-grab touch-pan-y select-none outline-none focus-visible:ring-2 focus-visible:ring-brand-red active:cursor-grabbing sm:h-[456px]"
+            className="relative mx-auto h-[300px] cursor-grab touch-pan-y select-none outline-none focus-visible:ring-2 focus-visible:ring-brand-red active:cursor-grabbing sm:h-[360px]"
           >
             {team.map((m, i) => {
               let off = mod(i - active);
@@ -199,7 +183,7 @@ export function TeamDeck() {
                     pointerEvents: shown ? "auto" : "none",
                   }}
                   className={cn(
-                    "absolute top-1/2 left-1/2 w-56 sm:w-72",
+                    "absolute top-1/2 left-1/2 w-48 sm:w-60",
                     !reduce &&
                       "transition-[transform,opacity] duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
                     shown && !isActive && "cursor-pointer",
@@ -209,33 +193,38 @@ export function TeamDeck() {
                       overlay on a bottom scrim; the centred card gets a red
                       ring, side cards just fade back (2026-11-19 mock-up). */}
                   <div
+                    onClick={() => {
+                      if (isActive && hasBio) setBioOpen(true);
+                    }}
                     className={cn(
-                      "relative aspect-[3/4] overflow-hidden rounded-2xl bg-[#d9dbe0] transition-[box-shadow,outline-color] duration-500",
+                      "overflow-hidden rounded-2xl border bg-white transition-shadow duration-500",
                       isActive
-                        ? "outline outline-2 outline-offset-2 outline-brand-red shadow-[0_10px_26px_rgba(0,0,0,0.35)]"
+                        ? "border-black/15 shadow-[0_14px_30px_rgba(0,0,0,0.35)]"
                         : isHovered
-                          ? "outline outline-2 outline-offset-2 outline-white/70 shadow-[0_8px_20px_rgba(0,0,0,0.25)]"
-                          : "shadow-[0_6px_16px_rgba(0,0,0,0.15)]",
+                          ? "border-black/10 shadow-[0_8px_20px_rgba(0,0,0,0.2)]"
+                          : "border-black/10 shadow-[0_6px_16px_rgba(0,0,0,0.12)]",
+                      isActive && hasBio && "cursor-pointer",
                     )}
                   >
-                    {m.photo ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={m.photo}
-                        alt={isActive || isHovered ? m.name : ""}
-                        className="absolute inset-0 h-full w-full object-cover object-top"
-                      />
-                    ) : (
-                      <div className="absolute inset-0 grid place-items-center bg-brand-navy">
-                        <span className="font-display text-5xl text-white/85">{initials(m.name)}</span>
-                      </div>
-                    )}
-                    <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-3 text-left sm:p-4">
-                      <b className="block truncate font-body text-lg leading-tight font-semibold text-white sm:text-xl">
+                    <div className="relative aspect-square bg-[#d9dbe0]">
+                      {m.photo ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={m.photo}
+                          alt={isActive || isHovered ? m.name : ""}
+                          className="absolute inset-0 h-full w-full object-cover object-top"
+                        />
+                      ) : (
+                        <div className="absolute inset-0 grid place-items-center bg-brand-navy">
+                          <span className="font-display text-5xl text-white/85">{initials(m.name)}</span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="px-3 py-2 text-center sm:py-2.5">
+                      <b className="block truncate font-body text-base leading-tight font-medium text-brand-red sm:text-xl">
                         {m.name}
                       </b>
-                      <small className="mt-0.5 block truncate font-body text-xs text-white/80 sm:text-sm">
+                      <small className="mt-0.5 block truncate font-body text-[11px] text-slate sm:text-xs">
                         {t(`${m.id}.role`)}
                       </small>
                     </div>
