@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getEvent } from "@/lib/pulse/endpoints";
 import { getEventOverride } from "@/lib/bff";
-import { isValidPanelToken } from "@/lib/supabase/panelRoom";
+import { getRoomByToken } from "@/lib/supabase/panelRoom";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { darkenHex } from "@/lib/utils";
 import { EventTopBar } from "@/components/events/EventHero";
@@ -28,8 +28,8 @@ export default async function PanelRoomPage({
   setRequestLocale(locale);
   if (!isSupabaseConfigured) notFound();
 
-  const ok = await isValidPanelToken(eventId, token).catch(() => false);
-  if (!ok) notFound();
+  const room = await getRoomByToken(eventId, token).catch(() => null);
+  if (!room) notFound();
 
   const [{ event }, override, t] = await Promise.all([
     getEvent(eventId),
@@ -71,10 +71,11 @@ export default async function PanelRoomPage({
             <h1 className="mt-3 text-white">
               <span className="block font-body text-3xl leading-tight font-bold uppercase sm:text-5xl">{event.title}</span>
             </h1>
-            {override?.tagline && (
-              <p className="mx-auto mt-3 max-w-3xl font-body text-sm font-bold uppercase sm:text-base">
-                {override.tagline}
-              </p>
+            <p className="mx-auto mt-4 max-w-3xl font-body text-base font-bold uppercase sm:text-lg">
+              {room.title}
+            </p>
+            {room.scope === "session" && room.sessionLabel && (
+              <p className="mx-auto mt-1 max-w-3xl font-body text-sm opacity-90 sm:text-base">{room.sessionLabel}</p>
             )}
           </div>
         </div>
