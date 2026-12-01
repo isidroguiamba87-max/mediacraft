@@ -1,18 +1,45 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { getEvent } from "@/lib/pulse/endpoints";
-import { getActiveRatingForm, getEventOverride } from "@/lib/bff";
-import { buildPanels, buildSpeakerDirectory, speakerSlug } from "@/lib/pulse/panels";
-import { stripHtml, htmlParagraphs, darkenHex, inkOn, formatDateRange, formatEventLocation, scheduleDateRange } from "@/lib/utils";
+import { getEvent, getEventMaterials } from "@/lib/pulse/endpoints";
+import {
+  getActiveRatingForm,
+  getEventGallery,
+  getEventOverride,
+} from "@/lib/bff";
+import {
+  buildPanels,
+  buildSpeakerDirectory,
+  speakerSlug,
+} from "@/lib/pulse/panels";
+import {
+  stripHtml,
+  htmlParagraphs,
+  darkenHex,
+  inkOn,
+  formatDateRange,
+  formatEventLocation,
+  scheduleDateRange,
+} from "@/lib/utils";
 import type { Locale } from "@/config/i18n";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema, eventSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { EventShell, type EventSectionDef } from "@/components/events/EventShell";
-import { PanelPosters, type PosterPanel } from "@/components/events/tabs/PanelPosters";
+import {
+  EventShell,
+  type EventSectionDef,
+} from "@/components/events/EventShell";
+import { cleanOrganizerHtml } from "@/components/ui/SafeHtml";
+import {
+  PanelPosters,
+  type PosterPanel,
+} from "@/components/events/tabs/PanelPosters";
 import { formatEventDays } from "@/lib/events/dates";
-import { EVENT_TAB_DISPLAY_ORDER, EVENT_TAB_KEYS, type EventTabKey } from "@/lib/events/tabs";
+import {
+  EVENT_TAB_DISPLAY_ORDER,
+  EVENT_TAB_KEYS,
+  type EventTabKey,
+} from "@/lib/events/tabs";
 import { RatingPopup } from "@/components/events/RatingPopup";
 import { EventDetails } from "@/components/events/tabs/EventDetails";
 import { Live } from "@/components/events/tabs/Live";
@@ -26,7 +53,9 @@ interface EventPageProps {
   searchParams: Promise<{ tab?: string }>;
 }
 
-export async function generateMetadata({ params }: EventPageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: EventPageProps): Promise<Metadata> {
   const { locale, eventId } = await params;
   const { event } = await getEvent(eventId);
   return buildMetadata({
@@ -38,7 +67,10 @@ export async function generateMetadata({ params }: EventPageProps): Promise<Meta
   });
 }
 
-export default async function EventPage({ params, searchParams }: EventPageProps) {
+export default async function EventPage({
+  params,
+  searchParams,
+}: EventPageProps) {
   const { locale, eventId } = await params;
   const { tab } = await searchParams;
   setRequestLocale(locale);
@@ -46,40 +78,84 @@ export default async function EventPage({ params, searchParams }: EventPageProps
   const { event } = await getEvent(eventId);
   if (!event) notFound();
 
-  const [ratingForm, override, tNav, tSpeakers, tTabs] = await Promise.all([
+  const [
+    ratingForm,
+    override,
+    tNav,
+    tSpeakers,
+    tTabs,
+    galleryItems,
+    materials,
+  ] = await Promise.all([
     getActiveRatingForm(event.id),
     getEventOverride(event.id),
     getTranslations({ locale, namespace: "nav" }),
     getTranslations({ locale, namespace: "speakersDirectory" }),
     getTranslations({ locale, namespace: "eventTabs" }),
+    getEventGallery(event.id),
+    getEventMaterials(event.id),
   ]);
 
   // Sections that only make sense with real data behind them stay hidden
   // until that data exists: "Ao Vivo" needs a live link (Pulse or admin).
-  const speakerDirectory = buildSpeakerDirectory(event.speakers, event.sections);
+  const speakerDirectory = buildSpeakerDirectory(
+    event.speakers,
+    event.sections,
+  );
   // No speakers at all → no "Oradores"/"Painéis" section (nothing to show).
   const hiddenTabs: EventTabKey[] = [
     ...(speakerDirectory.length > 0 ? [] : (["speakers"] as const)),
-    ...(event.location.eventLink || override?.liveInfo?.joinUrl ? [] : (["live"] as const)),
+    ...(event.location.eventLink || override?.liveInfo?.joinUrl
+      ? []
+      : (["live"] as const)),
     // Comunicação already shows the description on its first screen
     // (client 2026-11-19: "remova essa página de detalhes").
     ...(override?.category === "comunicacao" ? (["details"] as const) : []),
+    // A section with nothing to show isn't offered at all (client
+    // 2026-12-01: "se não tiver informação… não coloque essa tela").
+    ...(stripHtml(event.details ?? "").trim() ? [] : (["details"] as const)),
+    ...(event.tickets.length > 0 ? [] : (["tickets"] as const)),
+    ...(event.sections.some((sec) => sec.sessions.length > 0) ||
+    override?.programPdfUrl
+      ? []
+      : (["program"] as const)),
+    ...(galleryItems.length > 0 ||
+    materials.materials.length > 0 ||
+    materials.locked
+      ? []
+      : (["gallery"] as const)),
+    ...((event.partnershipSections ?? []).some(
+      (sec) => sec.partnerships.length > 0,
+    ) ||
+    event.organizedBy?.name ||
+    event.organizedBy?.mail ||
+    event.organizedBy?.phone
+      ? []
+      : (["organizer"] as const)),
   ];
-  const visibleKeys = EVENT_TAB_DISPLAY_ORDER.filter((key) => !hiddenTabs.includes(key));
+  // Reputação (client 2026-12-01): only the gallery under the first screen —
+  // the description opens in a popup from "Saber mais" (EventDetailsModal).
+  const isReputation = override?.category === "reputacao";
+  const visibleKeys = isReputation
+    ? (["gallery"] as EventTabKey[]).filter((key) => !hiddenTabs.includes(key))
+    : EVENT_TAB_DISPLAY_ORDER.filter((key) => !hiddenTabs.includes(key));
 
   // `?tab=` only picks which slide EventShell opens on (e.g. the "Voltar"
   // link from a panel's own detail page) — there's no more continuous
   // URL-syncing while flipping through slides, since that's all client
   // state now (see EventShell).
   const initialKey: EventTabKey | undefined =
-    EVENT_TAB_KEYS.includes(tab as EventTabKey) && visibleKeys.includes(tab as EventTabKey)
+    EVENT_TAB_KEYS.includes(tab as EventTabKey) &&
+    visibleKeys.includes(tab as EventTabKey)
       ? (tab as EventTabKey)
       : undefined;
 
   // Visual override is presentation-only — a layer the admin panel sets
   // in Supabase, applied here on top of what Pulse returns. Pulse itself
   // is never written to; with no override this is a no-op either way.
-  const displayEvent = override?.coverImageUrl ? { ...event, coverUrl: override.coverImageUrl } : event;
+  const displayEvent = override?.coverImageUrl
+    ? { ...event, coverUrl: override.coverImageUrl }
+    : event;
   const accentStyle =
     override?.accentColor || override?.overlayColor
       ? ({
@@ -103,7 +179,10 @@ export default async function EventPage({ params, searchParams }: EventPageProps
         } as React.CSSProperties)
       : undefined;
 
-  function sectionNode(event: NonNullable<Awaited<ReturnType<typeof getEvent>>["event"]>, key: EventTabKey): React.ReactNode {
+  function sectionNode(
+    event: NonNullable<Awaited<ReturnType<typeof getEvent>>["event"]>,
+    key: EventTabKey,
+  ): React.ReactNode {
     switch (key) {
       case "details":
         return <EventDetails event={event} />;
@@ -131,7 +210,9 @@ export default async function EventPage({ params, searchParams }: EventPageProps
       case "speakers": {
         // "Painéis & Sessões" as posters (2026-11-13): one slide per panel
         // with speakers, plus "Outros oradores" for anyone on no session.
-        const withSpeakers = buildPanels(event.sections).filter((p) => p.speakers.length > 0);
+        const withSpeakers = buildPanels(event.sections).filter(
+          (p) => p.speakers.length > 0,
+        );
         const posterPanels: PosterPanel[] = withSpeakers.map((p, i) => ({
           key: p.key,
           label: tSpeakers("panelLabel", { n: i + 1 }),
@@ -145,7 +226,9 @@ export default async function EventPage({ params, searchParams }: EventPageProps
             photoUrl: sp.photoUrl,
           })),
         }));
-        const unassigned = speakerDirectory.filter((sp) => sp.sessions.length === 0);
+        const unassigned = speakerDirectory.filter(
+          (sp) => sp.sessions.length === 0,
+        );
         if (unassigned.length > 0) {
           posterPanels.push({
             key: "__others",
@@ -179,22 +262,31 @@ export default async function EventPage({ params, searchParams }: EventPageProps
                   ? formatDateRange(range.start, range.end, locale)
                   : null
             }
-            venueLabel={event.location?.name ? formatEventLocation(event.location) : null}
+            venueLabel={
+              event.location?.name ? formatEventLocation(event.location) : null
+            }
             panels={posterPanels}
             partners={(event.partnershipSections ?? []).flatMap((s) =>
               s.partnerships
                 .filter((p) => p.logoUrl)
-                .map((p) => ({ name: p.name, logoUrl: p.logoUrl, link: p.link })),
+                .map((p) => ({
+                  name: p.name,
+                  logoUrl: p.logoUrl,
+                  link: p.link,
+                })),
             )}
           />
         );
       }
       case "gallery":
-        return <Gallery eventId={event.id} isMaterialPublic={event.isMaterialPublic} />;
-      case "organizer":
         return (
-          <Organizer event={event} />
+          <Gallery
+            eventId={event.id}
+            isMaterialPublic={event.isMaterialPublic}
+          />
         );
+      case "organizer":
+        return <Organizer event={event} />;
       case "tickets":
         return (
           <Tickets
@@ -228,8 +320,21 @@ export default async function EventPage({ params, searchParams }: EventPageProps
           { name: event.title, path: `/eventos/${eventId}` },
         ])}
       />
-      <JsonLd data={eventSchema(event, eventId, locale as Locale, stripHtml(event.details, 500))} />
-      {ratingForm && <RatingPopup eventId={event.id} form={ratingForm} coverUrl={displayEvent.coverUrl} />}
+      <JsonLd
+        data={eventSchema(
+          event,
+          eventId,
+          locale as Locale,
+          stripHtml(event.details, 500),
+        )}
+      />
+      {ratingForm && (
+        <RatingPopup
+          eventId={event.id}
+          form={ratingForm}
+          coverUrl={displayEvent.coverUrl}
+        />
+      )}
       <EventShell
         event={displayEvent}
         sections={sections}
@@ -237,11 +342,21 @@ export default async function EventPage({ params, searchParams }: EventPageProps
         logoUrl={override?.logoUrl ?? null}
         tagline={override?.tagline ?? null}
         reputation={
-          override?.category === "reputacao" ? { paragraphs: htmlParagraphs(event.details ?? "") } : null
+          isReputation
+            ? {
+                paragraphs: htmlParagraphs(event.details ?? ""),
+                detailsHtml: event.details
+                  ? cleanOrganizerHtml(event.details)
+                  : null,
+              }
+            : null
         }
         communication={
           override?.category === "comunicacao"
-            ? { channels: override.channels, paragraphs: htmlParagraphs(event.details ?? "") }
+            ? {
+                channels: override.channels,
+                paragraphs: htmlParagraphs(event.details ?? ""),
+              }
             : null
         }
       />
