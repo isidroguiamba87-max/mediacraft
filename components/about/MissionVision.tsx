@@ -23,15 +23,9 @@ function CardHeading({ icon: Icon, children }: { icon: LucideIcon; children: Rea
  */
 export function MissionVision() {
   const t = useTranslations("about");
-  const tNav = useTranslations("nav");
-
   return (
     <section className="pt-8 pb-8 sm:pt-10 sm:pb-10">
       <div className="mx-auto flex max-w-container flex-col gap-6 px-6 sm:gap-8 lg:px-10">
-        {/* Client design 2026-11-29: its own white "Sobre nós" on the photo */}
-        <h2 className="self-start border-b-[1.5px] border-white/80 pr-6 pb-2 font-body text-3xl leading-none font-bold tracking-tight text-white uppercase sm:text-4xl">
-          {tNav("about")}
-        </h2>
         {(["mission", "vision"] as const).map((id) => (
           <article key={id} className={cardClass}>
             <CardHeading icon={id === "mission" ? Target : Eye}>{t(`${id}.title`)}</CardHeading>
