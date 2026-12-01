@@ -58,7 +58,7 @@ function buildCsp(nonce: string): string {
     `default-src 'self'`,
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://translate.google.com https://translate.googleapis.com`,
     `style-src 'self' 'unsafe-inline' https://www.gstatic.com`,
-    `img-src 'self' data: blob: https://*.supabase.co https://minio.devpulsemz.cloud https://img.youtube.com https://images.unsplash.com https://www.gstatic.com https://translate.google.com https://translate.googleapis.com https://www.google.com`,
+    `img-src 'self' data: blob: https://*.supabase.co https://minio.dev.pulse.co.mz https://img.youtube.com https://images.unsplash.com https://www.gstatic.com https://translate.google.com https://translate.googleapis.com https://www.google.com`,
     `font-src 'self' data:`,
     `connect-src ${connectSrc.join(" ")}`,
     `frame-src https://www.youtube.com https://www.google.com https://maps.google.com https://translate.google.com`,

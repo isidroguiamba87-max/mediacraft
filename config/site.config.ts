@@ -73,4 +73,8 @@ export const pulseConfig = {
   apiUrl: process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000/api/v1",
   /** Domain MediaCraft's events are scoped under via the embed routes. */
   domain: process.env.NEXT_PUBLIC_MEDIACRAFT_DOMAIN ?? "mediacraft.co.mz",
+  /** Pulse moved from devpulsemz.cloud to dev.pulse.co.mz (2026-12-01), but
+   * its API still hands out image links on the old MinIO host, which now
+   * 404s. Every Pulse response has these hosts swapped before use. */
+  mediaHostRewrites: [["https://minio.devpulsemz.cloud/", "https://minio.dev.pulse.co.mz/"]] as [string, string][],
 } as const;

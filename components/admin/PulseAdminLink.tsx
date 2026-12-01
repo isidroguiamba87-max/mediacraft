@@ -1,6 +1,6 @@
 import { Activity } from "lucide-react";
 
-const PULSE_ADMIN_URL = "https://admin.devpulsemz.cloud/login";
+const PULSE_ADMIN_URL = "https://admin.dev.pulse.co.mz/login";
 
 /** Floating shortcut into the real Pulse back office (2026-10-09, "deve ter
  * um botão flutuante que fica em toda a plataforma") — this app's own admin

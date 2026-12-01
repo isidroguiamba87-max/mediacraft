@@ -98,6 +98,8 @@ export async function getEventOverride(eventId: string): Promise<EventOverride |
 export interface EventPlacement {
   category: EventCategory;
   channels: string | null;
+  /** Cover uploaded in "Visual do Evento" (Supabase Storage) — wins over Pulse's. */
+  coverImageUrl: string | null;
 }
 
 /** Eventos vs Reputação vs Comunicação for a whole list (one query) — set
@@ -115,6 +117,7 @@ export async function getEventPlacements(eventIds: string[]): Promise<Map<string
         {
           category: normalizeCategory(row.category),
           channels: (row.channels as string | null | undefined) ?? null,
+          coverImageUrl: (row.cover_image_url as string | null | undefined) ?? null,
         },
       ]),
     );
