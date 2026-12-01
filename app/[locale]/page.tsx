@@ -155,7 +155,7 @@ export default async function HomePage({
       <Anchor id="sobre-nos">
         {/* Client mocks 2026-11-29: the intro is a navy card on white; then
             Missão/Visão/Valores sit on the event group photo under a deep
-            navy veil, with their own white "Sobre nós" heading. */}
+            navy veil — under the one "Sobre nós" heading (2026-12-01). */}
         <Intro />
         <div className="relative isolate overflow-hidden bg-[#1f2340]">
           <Image
