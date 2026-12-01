@@ -13,7 +13,7 @@ export function AdminSidebar() {
     <aside className="hidden w-64 shrink-0 flex-col border-r border-line bg-paper lg:flex print:hidden">
       <div className="flex h-20 items-center px-6">
         <Link href="/admin" className="rounded-lg bg-brand-navy px-3 py-2">
-          <Image src="/logo/logo.png" alt="MediaCraft" width={3914} height={1138} className="h-6 w-auto" />
+          <Image src="/logo/logo.png" alt="Media Craft" width={3914} height={1138} className="h-6 w-auto" />
         </Link>
       </div>
 

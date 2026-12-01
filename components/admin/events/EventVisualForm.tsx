@@ -204,7 +204,7 @@ export function EventVisualForm({
       <div className="rounded-brand border border-line bg-paper p-5">
         <h2 className="font-display text-lg text-brand-navy">Logótipo e tema</h2>
         <p className="mt-1 text-sm text-slate">
-          O logótipo aparece na barra de cima da página do evento (no lugar do da MediaCraft). O tema aparece por
+          O logótipo aparece na barra de cima da página do evento (no lugar do da Media Craft). O tema aparece por
           baixo do nome do evento, na primeira tela.
         </p>
 
@@ -451,7 +451,7 @@ export function EventVisualForm({
         <h2 className="font-display text-lg text-brand-navy">Jogo de cores</h2>
         <p className="mt-1 text-sm text-slate">
           Troca o vermelho de destaque do site só na página deste evento (botões, ícones, estados activos).
-          Deixa em branco para usar a cor padrão da MediaCraft.
+          Deixa em branco para usar a cor padrão da Media Craft.
         </p>
 
         <div className="mt-4 flex items-center gap-3">

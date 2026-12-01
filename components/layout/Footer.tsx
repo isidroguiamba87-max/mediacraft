@@ -31,7 +31,7 @@ export function Footer() {
           <div className="col-span-2 lg:col-span-1">
             <Image
               src="/logo/logo.png"
-              alt="MediaCraft"
+              alt="Media Craft"
               width={3914}
               height={1138}
               className="h-9 w-auto sm:h-10"
