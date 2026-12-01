@@ -263,7 +263,7 @@ export function ServicesOrbit() {
             <span aria-hidden className="thread-star-ring" />
             <Image
               src="/logo/logo-navy.png"
-              alt="MediaCraft"
+              alt="Media Craft"
               width={3914}
               height={1138}
               sizes="90px"

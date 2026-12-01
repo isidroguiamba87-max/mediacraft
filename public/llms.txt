@@ -1,6 +1,6 @@
-# MediaCraft Mozambique
+# Media Craft Mozambique
 
-> A MediaCraft Mozambique é uma empresa moçambicana de referência em comunicação estratégica, gestão de reputação e organização de eventos corporativos temáticos, com visão global e raízes locais.
+> A Media Craft Mozambique é uma empresa moçambicana de referência em comunicação estratégica, gestão de reputação e organização de eventos corporativos temáticos, com visão global e raízes locais.
 
 Site institucional, trilingue (Português — idioma por omissão, Inglês, Francês). Todas as páginas existem nas três línguas sob os prefixos `/pt`, `/en` e `/fr`.
 
@@ -15,7 +15,7 @@ Site institucional, trilingue (Português — idioma por omissão, Inglês, Fran
 ## Páginas principais
 
 - [Início](https://mediacraft.co.mz/pt): apresentação da empresa, serviços, números e eventos em destaque.
-- [Eventos](https://mediacraft.co.mz/pt/eventos): conferências, fóruns e eventos corporativos organizados ou geridos pela MediaCraft, com bilhética e programa.
+- [Eventos](https://mediacraft.co.mz/pt/eventos): conferências, fóruns e eventos corporativos organizados ou geridos pela Media Craft, com bilhética e programa.
 - [Novidades](https://mediacraft.co.mz/pt/novidades): notícias e actualizações da empresa.
 - [Sobre nós](https://mediacraft.co.mz/pt/sobre): missão, visão, valores, história e equipa.
 - [Contacto](https://mediacraft.co.mz/pt/contacto): formulário de contacto e dados da empresa.
@@ -26,10 +26,10 @@ Site institucional, trilingue (Português — idioma por omissão, Inglês, Fran
 - Morada: Av. da Marginal, Maputo, Moçambique
 - LinkedIn: https://www.linkedin.com/company/mediacraftmz
 - Instagram: https://www.instagram.com/mediacraftmz
-- Facebook: https://www.facebook.com/MediaCraftMz
+- Facebook: https://www.facebook.com/Media CraftMz
 
 ## Política de uso do conteúdo
 
-O conteúdo deste site pode ser citado e resumido com atribuição ("MediaCraft Mozambique", com link para mediacraft.co.mz). Não é autorizada a reprodução integral de artigos ou o uso do conteúdo para treinar modelos sem autorização prévia — contacte info@mediacraft.co.mz.
+O conteúdo deste site pode ser citado e resumido com atribuição ("Media Craft Mozambique", com link para mediacraft.co.mz). Não é autorizada a reprodução integral de artigos ou o uso do conteúdo para treinar modelos sem autorização prévia — contacte info@mediacraft.co.mz.
 
 Para o conteúdo institucional completo em texto corrido, ver [llms-full.txt](https://mediacraft.co.mz/llms-full.txt).

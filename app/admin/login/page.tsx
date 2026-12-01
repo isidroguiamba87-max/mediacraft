@@ -27,7 +27,7 @@ function LoginForm() {
     <div className="flex min-h-full items-center justify-center px-6 py-16">
       <div className="w-full max-w-sm rounded-brand border border-line bg-paper p-8 shadow-brand">
         <div className="inline-block rounded-lg bg-brand-navy px-3 py-2">
-          <Image src="/logo/logo.png" alt="MediaCraft" width={3914} height={1138} className="h-6 w-auto" />
+          <Image src="/logo/logo.png" alt="Media Craft" width={3914} height={1138} className="h-6 w-auto" />
         </div>
         <h1 className="mt-6 font-display text-xl text-brand-navy">Painel do Administrador</h1>
         <p className="mt-1 text-sm text-slate">Entra com a tua conta para gerir o site.</p>
