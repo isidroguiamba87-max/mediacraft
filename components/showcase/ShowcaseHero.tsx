@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { usePageLoadSeed, pickStablePhoto } from "@/hooks/usePageLoadSeed";
 import { cn } from "@/lib/utils";
 import { pillarDetails } from "@/content/pillarDetails";
@@ -139,6 +140,10 @@ export function ShowcaseHero() {
   }, [paused, active, pillars.length]);
 
   const closeDetail = () => setDetailFor(null);
+  // Arrows on both sides of the card (client 2026-12-01: "botões no lado
+  // esquerdo e direito… fazer passar esses temas") — wrap around; the
+  // auto-advance timer restarts from the new panel (effect above).
+  const step = (dir: 1 | -1) => setActive((v) => (v + dir + pillars.length) % pillars.length);
 
   // Autoplay (muted) on mount — tried ourselves rather than relying only
   // on the `autoPlay` attribute, so a browser that blocks it still falls
@@ -230,7 +235,7 @@ export function ShowcaseHero() {
        * direito": the header's own white background already is the top
        * margin, so the card starts right under it, flush, with the
        * white gutter only left/right/bottom). */}
-      <div className="relative flex flex-1 flex-col items-center justify-start overflow-hidden rounded-[1.5rem] bg-brand-navy px-6 pt-10 pb-12 text-center sm:justify-center sm:rounded-[2rem] sm:py-16">
+      <div className="relative flex flex-1 flex-col items-center justify-start overflow-hidden rounded-[1.5rem] bg-brand-navy px-12 pt-10 pb-12 text-center sm:justify-center sm:px-24 sm:rounded-[2rem] sm:py-16">
       {/* The themed photo behind everything, with a flat dark wash over it
        * so white text stays legible regardless of what's in the photo
        * (2026-11-11: "esse aqui deve ser o novo visual da tela de início" —
@@ -329,6 +334,26 @@ export function ShowcaseHero() {
           </motion.span>
         </div>
       </div>
+
+      {pillars.length > 1 &&
+        ([-1, 1] as const).map((dir) => (
+          <button
+            key={dir}
+            type="button"
+            onClick={() => step(dir)}
+            aria-label={tHero(dir < 0 ? "previous" : "next")}
+            className={cn(
+              "absolute top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-white ring-1 ring-white/40 backdrop-blur-sm transition-colors hover:bg-white hover:text-brand-navy focus-visible:bg-white focus-visible:text-brand-navy focus-visible:outline-none sm:h-14 sm:w-14",
+              dir < 0 ? "left-2 sm:left-6" : "right-2 sm:right-6",
+            )}
+          >
+            {dir < 0 ? (
+              <ChevronLeft aria-hidden className="h-5 w-5 sm:h-7 sm:w-7" strokeWidth={2.5} />
+            ) : (
+              <ChevronRight aria-hidden className="h-5 w-5 sm:h-7 sm:w-7" strokeWidth={2.5} />
+            )}
+          </button>
+        ))}
 
       {detailFor !== null && pillarDetails[ORDER[detailFor]] && (
         <PillarDetailModal
