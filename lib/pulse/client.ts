@@ -44,7 +44,9 @@ async function rawFetch(
 async function unwrap<T>(res: Response): Promise<T> {
   let envelope: PulseEnvelope<T> | undefined;
   try {
-    envelope = (await res.json()) as PulseEnvelope<T>;
+    let text = await res.text();
+    for (const [from, to] of pulseConfig.mediaHostRewrites) text = text.split(from).join(to);
+    envelope = JSON.parse(text) as PulseEnvelope<T>;
   } catch {
     // No JSON body (e.g. network-level failure surfaced as a bad response).
   }

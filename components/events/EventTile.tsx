@@ -2,6 +2,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/config/i18n";
 import { formatEventLocation } from "@/lib/utils";
 import type { PulseEvent } from "@/lib/pulse/types";
+import { CoverImage } from "@/components/ui/CoverImage";
 
 /**
  * Events-grid card: photo on top (navy block when the event has no cover),
@@ -39,8 +40,7 @@ export function EventTile({
     >
       <div className="relative aspect-[9/5] overflow-hidden bg-brand-navy">
         {event.coverUrl && (
-          // eslint-disable-next-line @next/next/no-img-element -- remote Pulse media, host not finalized yet
-          <img
+          <CoverImage
             src={event.coverUrl}
             alt=""
             loading="lazy"

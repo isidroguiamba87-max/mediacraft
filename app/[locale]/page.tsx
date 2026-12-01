@@ -96,7 +96,10 @@ export default async function HomePage({
   const { events } = await getPublicEvents({});
   const placements = await getEventPlacements(events.map((e) => e.id));
   const all = byRecent(events).map((event) => ({
-    event,
+    // the admin's cover (Supabase) wins, same as on the event page
+    event: placements.get(event.id)?.coverImageUrl
+      ? { ...event, coverUrl: placements.get(event.id)!.coverImageUrl! }
+      : event,
     year: startTime(event).getFullYear(),
     channels: placements.get(event.id)?.channels ?? null,
     category: placements.get(event.id)?.category ?? "evento",
