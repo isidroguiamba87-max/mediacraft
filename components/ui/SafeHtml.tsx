@@ -20,11 +20,17 @@ const ALLOWED_TAGS = [
  * `AgendaSession.description`, `OrganizedBy.description`,
  * `Partnership.caption` — anywhere Pulse hands us organizer free text.
  */
-export function SafeHtml({ html, className }: { html: string; className?: string }) {
-  const clean = sanitizeHtml(html, {
+/** The same sanitising, for HTML handed to a Client Component (which
+ * renders it as-is) — keeps sanitize-html out of the browser bundle. */
+export function cleanOrganizerHtml(html: string): string {
+  return sanitizeHtml(html, {
     allowedTags: ALLOWED_TAGS,
     allowedAttributes: { a: ["href", "target", "rel"], img: ["src", "alt"] },
   });
+}
+
+export function SafeHtml({ html, className }: { html: string; className?: string }) {
+  const clean = cleanOrganizerHtml(html);
   return (
     <div
       className={cn(
