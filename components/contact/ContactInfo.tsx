@@ -55,7 +55,7 @@ export function ContactInfo() {
   ];
 
   return (
-    <div className="flex flex-col rounded-[1.75rem] bg-[#74181b] font-body px-7 pt-9 pb-6 text-white sm:px-12">
+    <div className="flex flex-col rounded-[1.75rem] bg-[#17223a] font-body px-7 pt-9 pb-6 text-white sm:px-12">
       <div className="space-y-5 text-[15px] leading-snug sm:text-base">
         <p>{t("intro1")}</p>
         <p>{t("intro2")}</p>
@@ -86,7 +86,7 @@ export function ContactInfo() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={label}
-            className="grid h-11 w-11 place-items-center rounded-md bg-white text-[#74181b] transition-opacity hover:opacity-85"
+            className="grid h-11 w-11 place-items-center rounded-md bg-white text-[#17223a] transition-opacity hover:opacity-85"
           >
             <Icon size={26} />
           </a>

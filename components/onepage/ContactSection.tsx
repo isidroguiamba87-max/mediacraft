@@ -14,19 +14,14 @@ export async function ContactSection() {
 
   return (
     <div>
-      {/* Client design 2026-11-19: the title sits in a full-width navy band */}
-      <div className="bg-[#17223a]">
-        <div className="mx-auto max-w-container px-6 py-6 sm:py-8 lg:px-10">
-          <h2 className="text-white">
-            <span className="font-body text-4xl font-bold uppercase sm:text-5xl">
-              {t("pageTitle")}
-            </span>
-          </h2>
-        </div>
-      </div>
-
       <div className="mx-auto max-w-container px-6 pt-6 pb-4 sm:pt-8 sm:pb-6 lg:px-10">
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,0.68fr)_minmax(0,1fr)]">
+        {/* Client design 2026-12-02: the title in a rounded navy bar, as wide
+            as the cards below it */}
+        <h2 className="rounded-2xl bg-[#17223a] px-7 py-3 text-white sm:px-12 sm:py-4">
+          <span className="block font-body text-3xl leading-tight font-bold uppercase sm:text-4xl">{t("pageTitle")}</span>
+        </h2>
+
+        <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1fr)]">
           <ContactInfo />
           <ContactForm />
         </div>

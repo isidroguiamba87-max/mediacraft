@@ -3,6 +3,7 @@ import { Toaster } from "sonner";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { SupabaseNotConfigured } from "@/components/admin/SupabaseNotConfigured";
+import { countUnreadContactMessages } from "@/lib/supabase/contactMessages";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { PulseAdminLink } from "@/components/admin/PulseAdminLink";
@@ -37,11 +38,13 @@ export default async function ProtectedLayout({ children }: { children: React.Re
     redirect("/admin/mfa");
   }
 
+  const unread = await countUnreadContactMessages();
+
   return (
     <div className="flex min-h-full">
-      <AdminSidebar />
+      <AdminSidebar unread={unread} />
       <div className="flex min-w-0 flex-1 flex-col">
-        <AdminHeader email={user.email ?? ""} />
+        <AdminHeader email={user.email ?? ""} unread={unread} />
         <main className="flex-1 px-6 py-8 lg:px-10">{children}</main>
       </div>
       <PulseAdminLink />

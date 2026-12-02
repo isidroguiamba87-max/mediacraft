@@ -32,21 +32,24 @@ export const siteConfig = {
 
 /** Main navigation, in order. `key` maps to messages/*.json -> nav.<key>. */
 export const mainNav = [
-  // One-page site (2026-11-11): every link is an anchor on the home page.
+  // One-page site (2026-11-11): anchors on the home page, except Serviços,
+  // which has its own page (client design 2026-12-02).
   // `section` = the element id the scroll-spy watches / the link targets.
   { key: "home", href: "/", section: "inicio" },
   { key: "about", href: "/#sobre-nos", section: "sobre-nos" },
+  { key: "services", href: "/servicos", section: "o-que-fazemos" },
+  { key: "events", href: "/#eventos", section: "eventos" },
   { key: "gallery", href: "/#galeria", section: "galeria" },
   { key: "contact", href: "/#contacto", section: "contacto" },
 ] as const;
 
 /** Which nav link lights up while each home-page section is in view
- * (sections not listed — e.g. #impacto, #eventos — keep "home" lit). */
+ * (sections not listed keep "home" lit). */
 export const sectionNav: Record<string, (typeof mainNav)[number]["key"]> = {
   inicio: "home",
   impacto: "home",
-  "o-que-fazemos": "home",
-  eventos: "home",
+  "o-que-fazemos": "services",
+  eventos: "events",
   "sobre-nos": "about",
   equipa: "about",
   galeria: "gallery",

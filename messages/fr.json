@@ -1,5 +1,9 @@
 {
   "meta": {
+    "services": {
+      "title": "Services — Media Craft",
+      "description": "Conférences et événements, contenus et médias, campagnes, communication stratégique et mise en œuvre de projets au Mozambique."
+    },
     "home": {
       "title": "Media Craft Mozambique — Communication Stratégique & Événements",
       "description": "Media Craft Mozambique est une entreprise mozambicaine de référence en communication stratégique, gestion de la réputation et événements corporatifs."
@@ -34,6 +38,7 @@
     "home": "Accueil",
     "events": "Événements",
     "about": "À propos",
+    "services": "Services",
     "contact": "Contact",
     "cta": "Contactez-nous",
     "pulse": "Entrer (Pulse)",
@@ -139,6 +144,7 @@
     }
   },
   "services": {
+    "swipeMore": "Glissez pour plus",
     "eyebrow": "Que faisons-nous ?",
     "title": "Stratégie, exécution, impact.",
     "items": {

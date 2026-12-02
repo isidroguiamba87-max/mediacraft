@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { contactSchema } from "@/lib/validation/contact";
+import { addContactMessage } from "@/lib/supabase/contactMessages";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 
-// Contact form endpoint. Validates the payload and returns success, but
-// doesn't deliver it anywhere yet — wire this up to an email provider
-// (e.g. Resend, SES) or a Pulse/CRM endpoint once one is chosen.
+// Contact form endpoint: validates and stores the message in
+// `contact_messages`, read in the admin panel under "Mensagens".
 export async function POST(req: Request) {
   const ip = clientIp(req);
   const limited = rateLimit(`contact:${ip}`, { limit: 5, windowMs: 10 * 60 * 1000 });
@@ -29,8 +29,14 @@ export async function POST(req: Request) {
 
   const { name, email, phone, subject, message } = parsed.data;
 
-  // Placeholder until a real delivery channel (email/CRM) is wired in.
-  console.log("[contact] new message:", { name, email, phone: phone || null, subject: subject || null, message });
+  try {
+    await addContactMessage({ name, email, phone: phone || null, subject: subject || null, message });
+  } catch (err) {
+    // Never log the message itself (personal data) — only why it failed.
+    const { code, message: reason } = (err ?? {}) as { code?: string; message?: string };
+    console.error("[contact] could not store message:", code ?? reason);
+    return NextResponse.json({ error: "could not store message" }, { status: 500 });
+  }
 
   return NextResponse.json({ ok: true });
 }
