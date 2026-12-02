@@ -1,26 +1,26 @@
 import { listGallery } from "@/lib/supabase/gallery";
 import { getEvent, getPublicEvents } from "@/lib/pulse/endpoints";
+import { eventMomentGroups } from "@/lib/pulse/moments";
 import { UploadForms } from "@/components/admin/gallery/UploadForms";
 import { GalleryItemCard } from "@/components/admin/gallery/GalleryItemCard";
 
 export default async function AdminGalleryPage() {
   const [items, { events }] = await Promise.all([listGallery(), getPublicEvents({ status: "all" })]);
   const eventTitle = new Map(events.map((e) => [e.id, e.title]));
-  // Each event's own sections (its Pulse agenda sections, set up when the
-  // event is created) — offered as the photo's "Secção" so the public
-  // /galeria and the event's Gallery tab can filter by them consistently.
+  // Every moment (session) of each event's Pulse programme, by day — offered
+  // as the photo's "Momento"; the public galleries use the same names.
   const details = await Promise.all(events.map((e) => getEvent(e.id)));
   const uploadEvents = events.map((e, i) => ({
     id: e.id,
     title: e.title,
-    sections: [...new Set((details[i].event?.sections ?? []).map((s) => s.title.trim()).filter(Boolean))],
+    moments: eventMomentGroups(details[i].event?.sections ?? []),
   }));
 
   return (
     <div>
       <h1 className="font-display text-2xl text-brand-navy">Galeria</h1>
       <p className="mt-1 text-sm text-slate">
-        Imagens e vídeos dos eventos. Cada evento é um álbum na Galeria do site: a foto com a ⭐ é a capa do álbum, e dentro dele as fotos ficam organizadas por momento (o campo &ldquo;Dia/sessão&rdquo;).
+        Imagens e vídeos dos eventos. Cada evento é um álbum na Galeria do site: a foto com a ⭐ é a capa do álbum, e dentro dele as fotos ficam organizadas por momento (o campo &ldquo;Momento&rdquo;, que vem do programa no Pulse).
       </p>
 
       <div className="mt-6">
@@ -49,7 +49,12 @@ export default async function AdminGalleryPage() {
                 </div>
                 <div className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
                   {albumItems.map((item) => (
-                    <GalleryItemCard key={item.id} item={item} eventTitle={eventTitle.get(item.eventId) ?? item.eventId} />
+                    <GalleryItemCard
+                      key={item.id}
+                      item={item}
+                      eventTitle={eventTitle.get(item.eventId) ?? item.eventId}
+                      moments={uploadEvents.find((e) => e.id === item.eventId)?.moments ?? []}
+                    />
                   ))}
                 </div>
               </section>
