@@ -20,11 +20,13 @@ export type EventTabKey = (typeof EVENT_TAB_KEYS)[number];
  * Perguntas, Organizador, Galeria, Programa, Ao Vivo..."). "Novidades" was
  * removed from the whole site on 2026-11-13 at the client's request. */
 export const EVENT_TAB_DISPLAY_ORDER: EventTabKey[] = [
+  // client 2026-12-02: the panels come right after the cover
+  "speakers",
   "details",
   "tickets",
   "organizer",
-  "gallery",
   "program",
-  "speakers",
   "live",
+  // client 2026-12-02: the gallery is always the last screen
+  "gallery",
 ];

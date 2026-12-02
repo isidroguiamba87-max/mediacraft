@@ -279,12 +279,7 @@ export default async function EventPage({
         );
       }
       case "gallery":
-        return (
-          <Gallery
-            eventId={event.id}
-            isMaterialPublic={event.isMaterialPublic}
-          />
-        );
+        return <Gallery eventId={event.id} />;
       case "organizer":
         return <Organizer event={event} />;
       case "tickets":

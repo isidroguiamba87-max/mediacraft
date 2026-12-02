@@ -23,7 +23,7 @@ export async function Organizer({
   );
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-5">
       {partners.length > 0 ? (
         <PartnerCarousel partners={partners} />
       ) : (

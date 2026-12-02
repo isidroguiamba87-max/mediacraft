@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { CalendarDays, ChevronRight, MapPin, Ticket } from "lucide-react";
+import { CalendarDays, ChevronRight, Image as ImageIcon, MapPin, Ticket } from "lucide-react";
 import { Link } from "@/config/i18n";
 import { LangSwitcher } from "@/components/layout/LangSwitcher";
 import { formatDateRange, scheduleDateRange } from "@/lib/utils";
@@ -144,6 +144,7 @@ export function EventHero({
   tagline,
   onProgramClick,
   onTicketsClick,
+  onGalleryClick = null,
   onSessionClick = null,
   communication = null,
   onMoreClick,
@@ -160,6 +161,8 @@ export function EventHero({
   onProgramClick: (() => void) | null;
   /** null when the event has no tickets tab. */
   onTicketsClick: (() => void) | null;
+  /** null when the event has no gallery section. */
+  onGalleryClick?: (() => void) | null;
 }) {
   const locale = useLocale();
   const t = useTranslations("eventTabs");
@@ -279,6 +282,16 @@ export function EventHero({
             >
               {t("viewProgram")}
               <ChevronRight aria-hidden className="h-5 w-5" strokeWidth={3} />
+            </button>
+          )}
+          {onGalleryClick && (
+            <button
+              type="button"
+              onClick={onGalleryClick}
+              className="inline-flex items-center gap-2 rounded-full border-2 border-white px-6 py-2 font-body text-sm font-bold tracking-wide text-white uppercase transition-colors hover:bg-white hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-base"
+            >
+              <ImageIcon aria-hidden className="h-5 w-5" strokeWidth={2.2} />
+              {t("viewGallery")}
             </button>
           )}
           </div>

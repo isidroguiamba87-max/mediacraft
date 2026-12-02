@@ -377,15 +377,17 @@ export interface PulsePaymentResult {
  * query param is `qrCode` (not `ticketCode`), and there is NO
  * `/materials/:sessionId` sub-route — `participant/materials.routes.ts`
  * only registers `GET /`. Payload wrapper confirmed
- * (`material.controller.ts`: `payload: { materials }`); the per-item
- * field names themselves weren't traced down to the `FileInfo` Prisma
- * model, so these are still a placeholder. */
+ * (`material.controller.ts`: `payload: { materials }`). Item fields
+ * confirmed live 2026-12-02: there is no `title` — the document is named
+ * by `originalName` and its `session`; `url` can be "-" (no file yet). */
 export interface PulseMaterial {
   id: string;
   eventId: string;
-  title: string;
+  title?: string;
+  originalName?: string;
   type?: string;
   url: string;
+  session?: { id?: string; title: string; timeFrom?: string; timeTo?: string } | null;
 }
 
 /** Thrown by the Pulse client. Callers should branch on `code`, never on
