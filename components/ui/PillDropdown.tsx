@@ -54,7 +54,7 @@ export function PillDropdown({
   }, [open]);
 
   return (
-    <div ref={rootRef} className="relative inline-block">
+    <div ref={rootRef} className="relative inline-block max-w-full">
       <button
         type="button"
         aria-haspopup="true"
@@ -62,7 +62,7 @@ export function PillDropdown({
         aria-controls={listId}
         onClick={() => setOpen((o) => !o)}
         className={cn(
-          "inline-flex items-center justify-center rounded-full font-body font-bold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
+          "inline-flex max-w-full items-center justify-center rounded-full font-body font-bold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
           tone === "gold"
             ? "bg-[#D4962B] hover:bg-[#D4962B]/90 focus-visible:outline-[#D4962B]"
             : tone === "navy"
@@ -72,11 +72,11 @@ export function PillDropdown({
           size === "lg" ? "min-w-[8.5rem] gap-2 px-5 py-1.5 text-sm" : "gap-2 px-4 py-1.5 text-sm",
         )}
       >
-        {currentLabel}
+        <span className="min-w-0 truncate">{currentLabel}</span>
         <ChevronDown
           aria-hidden
           className={cn(
-            "transition-transform duration-200",
+            "shrink-0 transition-transform duration-200",
             "h-4 w-4",
             open && "rotate-180",
           )}
@@ -90,7 +90,7 @@ export function PillDropdown({
           role="radiogroup"
           aria-label={ariaLabel}
           className={cn(
-            "absolute top-[calc(100%+0.5rem)] z-30 w-[11rem] rounded-2xl bg-white px-4 py-3 shadow-[0_6px_18px_rgba(0,0,0,0.35)]",
+            "absolute top-[calc(100%+0.5rem)] z-30 max-h-[60svh] w-max max-w-[min(26rem,calc(100vw-3rem))] min-w-[11rem] overflow-y-auto overscroll-contain rounded-2xl bg-white px-4 py-3 shadow-[0_6px_18px_rgba(0,0,0,0.35)]",
             align === "right" ? "right-0" : "left-0",
           )}
         >
@@ -108,7 +108,7 @@ export function PillDropdown({
                 }}
                 className="flex w-full items-center justify-between gap-3 py-1 text-left font-body text-sm text-brand-navy hover:text-brand-red focus-visible:text-brand-red focus-visible:outline-none"
               >
-                <span className="truncate">{o.label}</span>
+                <span className="min-w-0 break-words">{o.label}</span>
                 <span
                   aria-hidden
                   className="grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full border border-brand-navy"
