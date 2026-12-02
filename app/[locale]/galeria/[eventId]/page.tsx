@@ -27,10 +27,8 @@ export async function generateMetadata({ params }: AlbumPageProps): Promise<Meta
 
 /**
  * One event's album (client 2026-11-20): the starred cover as the header,
- * then the photos split by moment — the "Dia/sessão" tag set in the admin,
- * in the order of the event's own agenda sections, untagged photos last as
- * "Outros momentos", videos at the end. Chips at the top jump to a moment;
- * each moment is its own mosaic with the usual photo viewer.
+ * then its photos under the same red dropdown as the gallery inside an
+ * event (client 2026-12-02) — every moment in programme order, then videos.
  */
 export default async function AlbumPage({ params }: AlbumPageProps) {
   const { locale, eventId } = await params;
@@ -40,22 +38,9 @@ export default async function AlbumPage({ params }: AlbumPageProps) {
 
   const t = await getTranslations("galeria");
   const photos = items.filter((i) => i.type === "image" && i.storageUrl);
-  const videos = items.filter((i) => i.type === "video");
   const cover = items.find((i) => i.isCover && i.storageUrl) ?? photos[photos.length - 1] ?? null;
 
   const sectionOrder = eventMomentOrder(event?.sections ?? []);
-  const tagged = [...new Set(photos.map((p) => p.dayOrSession?.trim()).filter((g): g is string => !!g))];
-  const momentNames = [
-    ...sectionOrder.filter((g) => tagged.includes(g)),
-    ...tagged.filter((g) => !sectionOrder.includes(g)),
-  ];
-  const moments = [
-    ...momentNames.map((name) => ({ name, items: photos.filter((p) => p.dayOrSession?.trim() === name) })),
-    ...(photos.some((p) => !p.dayOrSession?.trim())
-      ? [{ name: tagged.length > 0 ? t("otherMoments") : t("moments"), items: photos.filter((p) => !p.dayOrSession?.trim()) }]
-      : []),
-    ...(videos.length > 0 ? [{ name: t("videos"), items: videos }] : []),
-  ].map((m, i) => ({ ...m, id: `momento-${i + 1}` }));
 
   return (
     <div className="font-body">
@@ -83,38 +68,8 @@ export default async function AlbumPage({ params }: AlbumPageProps) {
         </div>
       </section>
 
-      {moments.length > 1 && (
-        <nav
-          aria-label={t("moments")}
-          className="sticky top-20 z-20 border-b border-line bg-white/95 backdrop-blur"
-        >
-          <ul className="mx-auto flex max-w-container gap-2 overflow-x-auto px-6 py-3 [scrollbar-width:none] lg:px-10 [&::-webkit-scrollbar]:hidden">
-            {moments.map((m) => (
-              <li key={m.id} className="shrink-0">
-                <a
-                  href={`#${m.id}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-brand-navy/20 px-4 py-1.5 text-sm font-semibold text-brand-navy transition-colors hover:border-brand-red hover:text-brand-red"
-                >
-                  {m.name}
-                  <span className="text-xs font-normal text-slate">{m.items.length}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
-
-      <div className="mx-auto flex max-w-container flex-col gap-10 px-6 py-8 sm:gap-12 sm:py-12 lg:px-10">
-        {moments.map((m) => (
-          <section key={m.id} id={m.id} className="scroll-mt-40">
-            <h2 className="inline-block border-b-2 border-brand-red pb-1 text-brand-navy">
-              <span className="text-xl font-bold uppercase sm:text-2xl">{m.name}</span>
-            </h2>
-            <div className="mt-4 sm:mt-6">
-              <GalleryGrid items={m.items} hideFilter />
-            </div>
-          </section>
-        ))}
+      <div className="mx-auto max-w-container px-6 py-8 sm:py-12 lg:px-10">
+        <GalleryGrid items={items} sectionOrder={sectionOrder} />
       </div>
     </div>
   );

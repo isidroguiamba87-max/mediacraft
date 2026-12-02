@@ -26,7 +26,10 @@ export async function Gallery({ eventId }: { eventId: string }) {
       sectionOrder={sectionOrder}
       layout="marquee"
       documentsSlot={
-        <Library eventId={eventId} initialMaterials={materials} initialLocked={locked} />
+        // no documents at all → no "Documentos" button
+        materials.length > 0 || locked ? (
+          <Library eventId={eventId} initialMaterials={materials} initialLocked={locked} />
+        ) : undefined
       }
     />
   );

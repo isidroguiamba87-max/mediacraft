@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { ChevronLeft, ChevronRight, Download, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, FileText, Play } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { GalleryMarquee } from "./GalleryMarquee";
 import { PillDropdown } from "@/components/ui/PillDropdown";
-import { youtubeEmbedUrl, youtubeThumbnailUrl } from "@/lib/utils";
+import { cn, youtubeEmbedUrl, youtubeThumbnailUrl } from "@/lib/utils";
 import type { EventGalleryItem } from "@/lib/bff";
 
 /** Mosaic rhythm from the gallery mock-up, on a 4-column track
@@ -36,7 +36,6 @@ export function GalleryGrid({
   documentsSlot,
   leading,
   sectionOrder,
-  hideFilter = false,
   layout = "mosaic",
 }: {
   items: EventGalleryItem[];
@@ -50,15 +49,14 @@ export function GalleryGrid({
   /** "marquee" = the slow sideways strip used inside events (2026-11-29);
    * "mosaic" = the stacked grid (home Galeria). */
   layout?: "mosaic" | "marquee";
-  /** No dropdown — the album page already splits photos by moment. */
-  hideFilter?: boolean;
 }) {
   const t = useTranslations("eventTabs");
   const photos = items.filter((i) => i.type === "image");
   const videos = items.filter((i) => i.type === "video");
   // One red dropdown drives the whole gallery: "Todos os dias" (every
   // photo), one entry per day/session tag the admin set on photos, then
-  // Vídeos / Documentos when there's anything to show there.
+  // Vídeos. Documentos has its own button beside it (client 2026-12-02), so
+  // it isn't missed inside the list.
   const tagged = [...new Set(photos.map((p) => p.dayOrSession?.trim()).filter((g): g is string => !!g))];
   const groups = sectionOrder
     ? [...sectionOrder.filter((g) => tagged.includes(g)), ...tagged.filter((g) => !sectionOrder.includes(g))]
@@ -74,7 +72,6 @@ export function GalleryGrid({
     { value: ALL, label: t("galleryAllDays") },
     ...groups.map((g) => ({ value: g, label: g })),
     ...(videos.length > 0 ? [{ value: VIDEOS, label: t("galleryVideos") }] : []),
-    ...(documentsSlot ? [{ value: DOCUMENTS, label: t("galleryDocuments") }] : []),
   ];
   const [openVideo, setOpenVideo] = useState<EventGalleryItem | null>(null);
   const [openPhotoIndex, setOpenPhotoIndex] = useState<number | null>(null);
@@ -113,7 +110,7 @@ export function GalleryGrid({
 
   return (
     <div>
-      {!hideFilter && (filterOptions.length > 1 || leading) && (
+      {(filterOptions.length > 1 || leading || documentsSlot) && (
         <div className="mb-5 flex flex-wrap items-center gap-3">
           {leading}
           {filterOptions.length > 1 && (
@@ -128,6 +125,25 @@ export function GalleryGrid({
             }}
             options={filterOptions}
           />
+          )}
+          {documentsSlot && (
+            <button
+              type="button"
+              aria-pressed={tab === "documents"}
+              onClick={() => {
+                setFilter(tab === "documents" && items.length > 0 ? ALL : DOCUMENTS);
+                setOpenPhotoIndex(null);
+              }}
+              className={cn(
+                "inline-flex items-center gap-2 rounded-full border-2 border-brand-red px-4 py-1 font-body text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red",
+                tab === "documents"
+                  ? "bg-brand-red text-[color:var(--accent-ink,#fff)]"
+                  : "bg-white text-brand-navy hover:bg-brand-red hover:text-[color:var(--accent-ink,#fff)]",
+              )}
+            >
+              <FileText aria-hidden className="h-4 w-4" strokeWidth={2.4} />
+              {t("galleryDocuments")}
+            </button>
           )}
         </div>
       )}
