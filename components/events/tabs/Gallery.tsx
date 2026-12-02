@@ -1,5 +1,6 @@
 import { getEventGallery } from "@/lib/bff";
 import { getEvent, getEventMaterials } from "@/lib/pulse/endpoints";
+import { eventMomentOrder } from "@/lib/pulse/moments";
 import { GalleryGrid } from "./GalleryGrid";
 import { Library } from "./Library";
 
@@ -17,7 +18,7 @@ export async function Gallery({ eventId }: { eventId: string }) {
     getEventMaterials(eventId),
     getEvent(eventId),
   ]);
-  const sectionOrder = (event?.sections ?? []).map((s) => s.title.trim()).filter(Boolean);
+  const sectionOrder = eventMomentOrder(event?.sections ?? []);
 
   return (
     <GalleryGrid

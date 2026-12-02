@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { ImagePicker } from "@/components/admin/shared/ImagePicker";
 import { uploadImagesAction, addVideoAction } from "@/app/admin/(protected)/galeria/actions";
 import { replaceFileField, replaceFileFields } from "@/lib/supabase/clientUpload";
+import type { MomentGroup } from "@/lib/pulse/moments";
 import { assertValidVideoUpload } from "@/lib/uploadValidation";
 
 const inputClass =
@@ -24,20 +25,20 @@ function SubmitButton({ label, pendingLabel, icon: Icon }: { label: string; pend
   );
 }
 
-type UploadEvent = { id: string; title: string; sections: string[] };
+type UploadEvent = { id: string; title: string; moments: MomentGroup[] };
 
 const OTHER = "__other";
 
-/** "Secção" for the photos/video: the chosen event's own sections (from its
- * Pulse programme) as a list, plus "Outra…" for a free-text one — or just
- * free text when the event has no sections. Submits as `dayOrSession`. */
-function SectionField({ id, sections }: { id: string; sections: string[] }) {
+/** "Momento" for the photos/video: every session of the chosen event's Pulse
+ * programme, grouped by day, plus "Outro…" for a free-text one — or just
+ * free text when the event has no programme. Submits as `dayOrSession`. */
+function MomentField({ id, moments }: { id: string; moments: MomentGroup[] }) {
   const [choice, setChoice] = useState("");
-  if (sections.length === 0) {
+  if (moments.length === 0) {
     return (
       <div>
         <label className={labelClass} htmlFor={id}>
-          Secção (opcional)
+          Momento (opcional)
         </label>
         <input id={id} name="dayOrSession" placeholder="ex.: Painel, Stands, Foto geral…" className={inputClass} />
       </div>
@@ -46,7 +47,7 @@ function SectionField({ id, sections }: { id: string; sections: string[] }) {
   return (
     <div>
       <label className={labelClass} htmlFor={id}>
-        Secção
+        Momento do evento
       </label>
       <select
         id={id}
@@ -55,20 +56,24 @@ function SectionField({ id, sections }: { id: string; sections: string[] }) {
         onChange={(e) => setChoice(e.target.value)}
         className={inputClass}
       >
-        <option value="">Sem secção</option>
-        {sections.map((s) => (
-          <option key={s} value={s}>
-            {s}
-          </option>
+        <option value="">Sem momento</option>
+        {moments.map((g, i) => (
+          <optgroup key={i} label={g.label}>
+            {g.moments.map((m) => (
+              <option key={m.value} value={m.value}>
+                {m.label}
+              </option>
+            ))}
+          </optgroup>
         ))}
-        <option value={OTHER}>Outra…</option>
+        <option value={OTHER}>Outro…</option>
       </select>
       {choice === OTHER && (
         <input
           name="dayOrSession"
           required
           autoFocus
-          placeholder="Nome da secção"
+          placeholder="Nome do momento"
           className={`mt-2 ${inputClass}`}
         />
       )}
@@ -79,7 +84,7 @@ function SectionField({ id, sections }: { id: string; sections: string[] }) {
 export function UploadForms({ events }: { events: UploadEvent[] }) {
   const [imgEvent, setImgEvent] = useState("");
   const [vidEvent, setVidEvent] = useState("");
-  const sectionsOf = (id: string) => events.find((e) => e.id === id)?.sections ?? [];
+  const momentsOf = (id: string) => events.find((e) => e.id === id)?.moments ?? [];
   const [tab, setTab] = useState<"images" | "video">("images");
   const imageFormRef = useRef<HTMLFormElement>(null);
   const videoFormRef = useRef<HTMLFormElement>(null);
@@ -145,7 +150,7 @@ export function UploadForms({ events }: { events: UploadEvent[] }) {
                 ))}
               </select>
             </div>
-            <SectionField key={imgEvent} id="img-day" sections={sectionsOf(imgEvent)} />
+            <MomentField key={imgEvent} id="img-day" moments={momentsOf(imgEvent)} />
           </div>
           <div>
             <label className={labelClass} htmlFor="img-caption">
@@ -201,7 +206,7 @@ export function UploadForms({ events }: { events: UploadEvent[] }) {
                 ))}
               </select>
             </div>
-            <SectionField key={vidEvent} id="vid-day" sections={sectionsOf(vidEvent)} />
+            <MomentField key={vidEvent} id="vid-day" moments={momentsOf(vidEvent)} />
           </div>
           <div>
             <label className={labelClass} htmlFor="vid-caption">

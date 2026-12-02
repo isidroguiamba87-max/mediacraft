@@ -8,14 +8,17 @@ import {
   setGalleryCoverAction,
   updateGalleryItemAction,
 } from "@/app/admin/(protected)/galeria/actions";
+import type { MomentGroup } from "@/lib/pulse/moments";
 import type { AdminGalleryItem } from "@/lib/supabase/gallery";
 
 export function GalleryItemCard({
   item,
   eventTitle,
+  moments,
 }: {
   item: AdminGalleryItem;
   eventTitle: string;
+  moments: MomentGroup[];
 }) {
   const [caption, setCaption] = useState(item.caption ?? "");
   const [dayOrSession, setDayOrSession] = useState(item.dayOrSession ?? "");
@@ -98,9 +101,20 @@ export function GalleryItemCard({
         <input
           value={dayOrSession}
           onChange={(e) => setDayOrSession(e.target.value)}
-          placeholder="Dia/sessão"
+          placeholder="Momento"
+          title="Escolhe um momento da lista ou escreve outro"
+          list={`moments-${item.id}`}
           className="h-9 w-full rounded-brand border border-line bg-paper px-3 text-xs outline-none focus-visible:border-brand-red"
         />
+        <datalist id={`moments-${item.id}`}>
+          {moments.flatMap((g) =>
+            g.moments.map((m) => (
+              <option key={m.value} value={m.value}>
+                {m.label}
+              </option>
+            )),
+          )}
+        </datalist>
         <input
           type="number"
           value={sortOrder}

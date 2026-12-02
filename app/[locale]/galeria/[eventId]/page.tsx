@@ -5,6 +5,7 @@ import { ArrowLeft, Images } from "lucide-react";
 import { Link } from "@/config/i18n";
 import { getAllGallery } from "@/lib/bff/gallery";
 import { getEvent } from "@/lib/pulse/endpoints";
+import { eventMomentOrder } from "@/lib/pulse/moments";
 import { GalleryGrid } from "@/components/events/tabs/GalleryGrid";
 
 interface AlbumPageProps {
@@ -42,7 +43,7 @@ export default async function AlbumPage({ params }: AlbumPageProps) {
   const videos = items.filter((i) => i.type === "video");
   const cover = items.find((i) => i.isCover && i.storageUrl) ?? photos[photos.length - 1] ?? null;
 
-  const sectionOrder = (event?.sections ?? []).map((s) => s.title.trim()).filter(Boolean);
+  const sectionOrder = eventMomentOrder(event?.sections ?? []);
   const tagged = [...new Set(photos.map((p) => p.dayOrSession?.trim()).filter((g): g is string => !!g))];
   const momentNames = [
     ...sectionOrder.filter((g) => tagged.includes(g)),
