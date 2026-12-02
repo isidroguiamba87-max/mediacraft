@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { FileText, Download, KeyRound, Lock } from "lucide-react";
+import { FileText, Download, Eye, KeyRound, Lock } from "lucide-react";
 import { getEventMaterials } from "@/lib/pulse/endpoints";
 import { Button } from "@/components/ui/Button";
 import type { PulseMaterial } from "@/lib/pulse/types";
@@ -27,44 +27,80 @@ function fileKind(type: string | undefined, name: string | undefined): string {
 
 /** Titled by its session (client 2026-12-02); the file's own name goes on
  * the second line, so two documents of one session stay apart. */
-function toDisplayItems(materials: PulseMaterial[]) {
+function toDisplayItems(materials: PulseMaterial[], eventId: string, qrCode: string) {
   return materials.map((m) => {
     const file = m.originalName ? cleanFileName(m.originalName) : "";
     const title = m.session?.title?.trim() || m.title?.trim() || file;
     const kind = fileKind(m.type, m.originalName);
+    // Pulse sends "-" while a file has no real address
+    const stored = /^https?:\/\//.test(m.url ?? "");
+    const fileName = (m.originalName ?? "documento").replace(/^\d{10,}-/, "");
+    const base = `/api/documents/${eventId}/${m.id}/${encodeURIComponent(fileName)}`;
+    const code = qrCode ? `qrCode=${encodeURIComponent(qrCode)}` : "";
+    const office = ["PowerPoint", "Word", "Excel"].includes(kind);
+    // PDFs and images open in the browser. Office files need Microsoft's
+    // viewer, which fetches the file itself — so never for code-locked
+    // files: the participant's ticket code must not leave the site.
+    const viewable =
+      kind === "PDF" || /^image\/(png|jpeg|webp)$/.test(m.type ?? "") || (office && !qrCode);
     return {
       id: m.id,
       name: title || kind,
       detail: [kind, file !== title ? file : ""].filter(Boolean).join(" · "),
-      // Pulse sends "-" while a file has no real address yet
-      href: /^https?:\/\//.test(m.url ?? "") ? m.url : null,
+      download: stored ? `${base}?${[code, "download=1"].filter(Boolean).join("&")}` : null,
+      view: stored && viewable ? `${base}${code && `?${code}`}` : null,
+      office,
     };
   });
 }
 
-function FileRow({ name, detail, href }: { name: string; detail: string; href: string | null }) {
+type DisplayItem = ReturnType<typeof toDisplayItems>[number];
+
+const actionClass =
+  "flex shrink-0 items-center gap-1.5 text-sm font-medium text-brand-navy hover:text-brand-red";
+
+/** Microsoft's viewer needs the file's full public address, known on click. */
+function openOffice(path: string) {
+  const src = encodeURIComponent(new URL(path, window.location.origin).href);
+  window.open(
+    `https://view.officeapps.live.com/op/view.aspx?src=${src}`,
+    "_blank",
+    "noopener,noreferrer",
+  );
+}
+
+function FileRow({ name, detail, view, download, office }: DisplayItem) {
   const t = useTranslations("eventTabs");
   return (
-    <li className="flex items-center gap-4 py-4 first:pt-0">
+    <li className="flex flex-wrap items-center gap-4 py-4 first:pt-0">
       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-brand bg-paper-2">
         <FileText size={18} className="text-brand-red" />
       </span>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-48 flex-1">
         <p className="text-sm font-medium text-ink">{name}</p>
         {detail && <p className="mt-0.5 text-xs break-words text-slate">{detail}</p>}
       </div>
-      {href ? (
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex shrink-0 items-center gap-1.5 text-sm font-medium text-brand-navy hover:text-brand-red"
-        >
-          <Download size={15} />
-          {t("libraryDownload")}
-        </a>
+      {download ? (
+        <div className="flex shrink-0 items-center gap-5">
+          {view &&
+            (office ? (
+              <button type="button" onClick={() => openOffice(view)} className={actionClass}>
+                <Eye size={15} />
+                {t("libraryView")}
+              </button>
+            ) : (
+              <a href={view} target="_blank" rel="noopener noreferrer" className={actionClass}>
+                <Eye size={15} />
+                {t("libraryView")}
+              </a>
+            ))}
+          <a href={download} download className={actionClass}>
+            <Download size={15} />
+            {t("libraryDownload")}
+          </a>
+        </div>
       ) : (
-        <span className="shrink-0 text-xs text-slate">{t("librarySoon")}</span>
+        <span className="shrink-0 text-xs text-slate">{t("libraryUnavailable")}</span>
       )}
     </li>
   );
@@ -98,6 +134,8 @@ export function Library({
   const [locked, setLocked] = useState(initialLocked);
   const [error, setError] = useState<string | null>(null);
   const [qrCode, setQrCode] = useState("");
+  /** The code that actually unlocked this list, not what is being typed. */
+  const [unlockedWith, setUnlockedWith] = useState("");
   const [busy, setBusy] = useState(false);
 
   async function onUnlock() {
@@ -108,13 +146,14 @@ export function Library({
       const result = await getEventMaterials(eventId, { qrCode: qrCode.trim() });
       setMaterials(result.materials);
       setLocked(result.locked);
+      if (!result.locked && !result.error) setUnlockedWith(qrCode.trim());
       setError(result.error);
     } finally {
       setBusy(false);
     }
   }
 
-  const items = toDisplayItems(materials);
+  const items = toDisplayItems(materials, eventId, unlockedWith);
 
   return (
     <div>
@@ -156,7 +195,7 @@ export function Library({
       ) : (
         <ul className="flex flex-col divide-y divide-line">
           {items.map((file) => (
-            <FileRow key={file.id} name={file.name} detail={file.detail} href={file.href} />
+            <FileRow key={file.id} {...file} />
           ))}
         </ul>
       )}
