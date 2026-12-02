@@ -7,9 +7,12 @@ const capsTitle = "font-body text-sm font-extrabold tracking-wide uppercase sm:t
 const body = "mt-1 font-body text-sm leading-relaxed text-justify text-white/90 hyphens-auto sm:text-[15px]";
 
 /**
- * "Equipa e relações" (client design 2026-11-29): a navy title bar, a navy
- * "A nossa equipa" card, the portrait deck inside a white card with a red
- * glowing edge, then a navy card with "Com quem trabalhamos" and the
+ * "A nossa equipa" (client design 2026-12-02): one navy card carries the
+ * heading (red rule underneath, same treatment as the other section
+ * titles) directly above the intro paragraph — replaces the earlier
+ * separate "Equipa e relações" title bar sitting on top of its own navy
+ * card. Then the portrait deck inside a white card with a red glowing
+ * edge, then a navy card with "Com quem trabalhamos" and the
  * "Vamos conversar…" call to action (→ #contacto).
  */
 export function Team() {
@@ -18,17 +21,13 @@ export function Team() {
   return (
     <section className="bg-white">
       <div className="mx-auto flex max-w-container flex-col gap-5 px-6 py-6 sm:gap-6 sm:py-8 lg:px-10">
-        <div className="rounded-[1.25rem] bg-[#17223a] px-6 py-5 sm:px-8 sm:py-6">
-          <h2 className="text-white">
+        <div className={navyCard}>
+          <h2 className="inline-block border-b-2 border-brand-red/60 pb-1 text-white">
             <span className="block font-body text-2xl leading-none font-bold tracking-wide uppercase sm:text-4xl">
-              {t("sectionTitle")}
+              {t("introTitle")}
             </span>
           </h2>
-        </div>
-
-        <div className={navyCard}>
-          <p className={capsTitle}>{t("introTitle")}</p>
-          <p className={body}>{t("introText")}</p>
+          <p className={`${body} mt-3`}>{t("introText")}</p>
         </div>
 
         <div className="rounded-[1.5rem] border-2 border-brand-red/40 bg-white px-4 py-6 shadow-[0_0_18px_rgba(191,38,46,0.35)] sm:px-8 sm:py-8">
