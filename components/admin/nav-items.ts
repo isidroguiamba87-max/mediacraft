@@ -2,6 +2,7 @@ import {
   Handshake,
   LayoutDashboard,
   Images,
+  Inbox,
   Star,
   MessagesSquare,
   Database,
@@ -20,6 +21,7 @@ import {
  * Networking funnel's metrics. */
 export const ADMIN_NAV_ITEMS = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/admin/mensagens", label: "Mensagens", icon: Inbox },
   { href: "/admin/galeria", label: "Galeria", icon: Images },
   { href: "/admin/avaliacao", label: "Avaliação", icon: Star },
   { href: "/admin/interacao", label: "Interação", icon: MessagesSquare },
@@ -28,3 +30,6 @@ export const ADMIN_NAV_ITEMS = [
   { href: "/admin/pulse", label: "Dados do Pulse", icon: Database },
   { href: "/admin/seguranca", label: "Segurança", icon: ShieldCheck },
 ] as const;
+
+/** The one menu entry that carries an unread count. */
+export const MESSAGES_HREF = "/admin/mensagens";

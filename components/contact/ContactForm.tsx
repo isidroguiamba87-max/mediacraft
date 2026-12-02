@@ -3,7 +3,7 @@
 import { useState, type SubmitEvent } from "react";
 import { useTranslations } from "next-intl";
 
-// Client design (2026-11-11): thin red-tinted borders, rounded corners,
+// Client design (2026-11-11): thin navy-tinted borders, rounded corners,
 // small grey placeholders; focus deepens the border to full brand red.
 const fieldClass =
   "w-full rounded-[10px] border border-brand-navy/40 bg-white px-3.5 text-sm text-ink outline-none transition-colors placeholder:text-slate/80 focus-visible:border-brand-red focus-visible:ring-2 focus-visible:ring-brand-red/15";
@@ -20,7 +20,7 @@ export function ContactForm() {
   function validate(data: FormData) {
     const next: typeof errors = {};
     if (!String(data.get("name") ?? "").trim()) next.name = t("errors.nameRequired");
-    if (!/^[^s@]+@[^s@]+.[^s@]+$/.test(String(data.get("email") ?? "").trim())) next.email = t("errors.emailInvalid");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.get("email") ?? "").trim())) next.email = t("errors.emailInvalid");
     if (String(data.get("message") ?? "").trim().length < 20) next.message = t("errors.messageMin");
     return next;
   }
@@ -71,7 +71,7 @@ export function ContactForm() {
       />
 
       <h2 className="text-brand-red">
-        <span className="font-body text-xl font-medium uppercase sm:text-2xl">{t("title")}</span>
+        <span className="font-body text-xl font-bold uppercase sm:text-2xl">{t("title")}</span>
       </h2>
       <p className="mt-1.5 font-body text-xs text-slate">{t("subtitle")}</p>
       <span aria-hidden className="mt-2.5 block h-px bg-brand-navy/40" />
@@ -132,7 +132,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-5 inline-flex items-center rounded-full bg-brand-red px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-red-deep disabled:opacity-60"
+        className="mt-5 inline-flex items-center rounded-xl bg-brand-red px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-red-deep disabled:opacity-60"
       >
         {status === "sending" ? t("sending") : t("submit")}
       </button>

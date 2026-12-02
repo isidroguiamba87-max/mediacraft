@@ -29,8 +29,8 @@ function Flag({ locale, size }: { locale: Locale; size: number }) {
   );
 }
 
-/** Language dropdown: the current language's round flag + a chevron in a
- * small circle (client screenshot, 2026-11-13), opening a menu of the three
+/** Language dropdown: the current language's round flag + a chevron in
+ * a navy-outlined pill (client design, 2026-12-02), opening a menu of the three
  * languages (flag + name). Keeps the current path when switching. */
 export function LangSwitcher() {
   const t = useTranslations("common");
@@ -55,14 +55,14 @@ export function LangSwitcher() {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={t("langSwitcher")}
-        className="flex h-10 items-center gap-1.5 rounded-full border border-line bg-white py-1 pr-1.5 pl-1.5 text-ink shadow-sm hover:bg-paper-2"
+        className="flex h-10 items-center gap-1.5 rounded-full border border-brand-navy bg-white py-1 pr-2 pl-1 text-ink shadow-sm hover:bg-paper-2"
       >
         <Flag locale={locale} size={28} />
         <span className="sr-only">{localeLabels[locale]}</span>
-        <span className="grid h-6 w-6 place-items-center rounded-full border border-brand-navy/70">
+        <span className="grid h-6 w-5 place-items-center">
           <ChevronDown
-            size={14}
-            strokeWidth={2.5}
+            size={18}
+            strokeWidth={3}
             className={cn("transition-transform", open && "rotate-180")}
           />
         </span>

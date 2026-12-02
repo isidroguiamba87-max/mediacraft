@@ -362,6 +362,28 @@ create policy "admin read" on admin_audit_log for select using (is_admin());
 create policy "admin insert" on admin_audit_log for insert with check (is_admin());
 
 -- ============================================================================
+-- contact_messages
+-- Contact form submissions. The server (service role) inserts, the admin
+-- reads them in the panel under "Mensagens".
+-- ============================================================================
+create table contact_messages (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  email text not null,
+  phone text,
+  subject text,
+  message text not null,
+  read_at timestamptz,
+  created_at timestamptz not null default now()
+);
+
+create index contact_messages_created_at_idx on contact_messages (created_at desc);
+
+alter table contact_messages enable row level security;
+
+create policy "admin full access" on contact_messages for all using (is_admin()) with check (is_admin());
+
+-- ============================================================================
 -- Storage
 -- Single public bucket for every uploaded image/video (event covers,
 -- gallery items, news covers/media) — see sanitizeFileName() call sites in

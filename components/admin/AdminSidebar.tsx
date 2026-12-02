@@ -4,9 +4,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { ADMIN_NAV_ITEMS } from "./nav-items";
+import { ADMIN_NAV_ITEMS, MESSAGES_HREF } from "./nav-items";
 
-export function AdminSidebar() {
+export function AdminSidebar({ unread }: { unread: number }) {
   const pathname = usePathname();
 
   return (
@@ -33,6 +33,12 @@ export function AdminSidebar() {
             >
               <Icon size={18} />
               {label}
+              {href === MESSAGES_HREF && unread > 0 && (
+                <span className="ml-auto rounded-full bg-brand-red px-2 py-0.5 text-xs font-semibold text-white">
+                  {unread > 99 ? "99+" : unread}
+                  <span className="sr-only"> não lidas</span>
+                </span>
+              )}
             </Link>
           );
         })}

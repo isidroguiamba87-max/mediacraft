@@ -6,9 +6,9 @@ import { useRouter, usePathname } from "next/navigation";
 import { Menu, X, LogOut } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
-import { ADMIN_NAV_ITEMS } from "./nav-items";
+import { ADMIN_NAV_ITEMS, MESSAGES_HREF } from "./nav-items";
 
-export function AdminHeader({ email }: { email: string }) {
+export function AdminHeader({ email, unread }: { email: string; unread: number }) {
   const router = useRouter();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -60,6 +60,12 @@ export function AdminHeader({ email }: { email: string }) {
               >
                 <Icon size={18} />
                 {label}
+                {href === MESSAGES_HREF && unread > 0 && (
+                  <span className="ml-auto rounded-full bg-brand-red px-2 py-0.5 text-xs font-semibold text-white">
+                    {unread > 99 ? "99+" : unread}
+                    <span className="sr-only"> não lidas</span>
+                  </span>
+                )}
               </Link>
             );
           })}
