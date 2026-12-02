@@ -7,30 +7,65 @@ import { getEventMaterials } from "@/lib/pulse/endpoints";
 import { Button } from "@/components/ui/Button";
 import type { PulseMaterial } from "@/lib/pulse/types";
 
-function toDisplayItems(materials: PulseMaterial[]) {
-  return materials.map((m) => ({ id: m.id, name: m.title, type: m.type ?? "", href: m.url }));
+/** "1784820636536-LOURENCO.pptx" → "LOURENCO" (upload stamp and extension off). */
+const cleanFileName = (name: string) =>
+  name
+    .replace(/^\d{10,}-/, "")
+    .replace(/\.[a-z0-9]{2,5}$/i, "")
+    .replace(/[-_]+/g, " ")
+    .trim();
+
+/** "application/…presentation" → "PowerPoint"; falls back to the file's extension. */
+function fileKind(type: string | undefined, name: string | undefined): string {
+  const ext = name?.match(/\.([a-z0-9]{2,5})$/i)?.[1]?.toLowerCase() ?? "";
+  if (type === "application/pdf" || ext === "pdf") return "PDF";
+  if (/presentation|powerpoint/.test(type ?? "") || /^pptx?$/.test(ext)) return "PowerPoint";
+  if (/wordprocessing|msword/.test(type ?? "") || /^docx?$/.test(ext)) return "Word";
+  if (/spreadsheet|excel/.test(type ?? "") || /^xlsx?$/.test(ext)) return "Excel";
+  return ext.toUpperCase();
 }
 
-function FileRow({ name, type, href }: { name: string; type?: string | null; href: string }) {
+/** Titled by its session (client 2026-12-02); the file's own name goes on
+ * the second line, so two documents of one session stay apart. */
+function toDisplayItems(materials: PulseMaterial[]) {
+  return materials.map((m) => {
+    const file = m.originalName ? cleanFileName(m.originalName) : "";
+    const title = m.session?.title?.trim() || m.title?.trim() || file;
+    const kind = fileKind(m.type, m.originalName);
+    return {
+      id: m.id,
+      name: title || kind,
+      detail: [kind, file !== title ? file : ""].filter(Boolean).join(" · "),
+      // Pulse sends "-" while a file has no real address yet
+      href: /^https?:\/\//.test(m.url ?? "") ? m.url : null,
+    };
+  });
+}
+
+function FileRow({ name, detail, href }: { name: string; detail: string; href: string | null }) {
   const t = useTranslations("eventTabs");
   return (
     <li className="flex items-center gap-4 py-4 first:pt-0">
       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-brand bg-paper-2">
         <FileText size={18} className="text-brand-red" />
       </span>
-      <div className="flex-1">
-        <p className="text-sm text-ink">{name}</p>
-        {type && <p className="text-xs text-slate">{type}</p>}
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-medium text-ink">{name}</p>
+        {detail && <p className="mt-0.5 text-xs break-words text-slate">{detail}</p>}
       </div>
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex shrink-0 items-center gap-1.5 text-sm font-medium text-brand-navy hover:text-brand-red"
-      >
-        <Download size={15} />
-        {t("libraryDownload")}
-      </a>
+      {href ? (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex shrink-0 items-center gap-1.5 text-sm font-medium text-brand-navy hover:text-brand-red"
+        >
+          <Download size={15} />
+          {t("libraryDownload")}
+        </a>
+      ) : (
+        <span className="shrink-0 text-xs text-slate">{t("librarySoon")}</span>
+      )}
     </li>
   );
 }
@@ -39,13 +74,11 @@ function FileRow({ name, type, href }: { name: string; type?: string | null; hre
  * A private event's materials are gated by the participant's ticket QR
  * code (query param `qrCode`, confirmed from
  * `participant/materials.routes.ts` — NOT a bearer token). Which model
- * applies is the event's own `isMaterialPublic` flag (confirmed real,
- * 2026-10-01): public events show materials straight away, with no code
- * box at all — only a private event (`isPublic: false`) gets the "have a
- * ticket code?" field, which re-fetches with it. `locked` (the real
- * `E-109 QR_CODE_NEEDED` business error) only matters for a private
- * event; it's a normal state, not a failure — never shown as fake/mock
- * materials, since those would look real and lead nowhere.
+ * applies is Pulse's actual answer (client 2026-12-02): documents that
+ * come without the code rule show to everyone; the "have a ticket code?"
+ * box only appears while Pulse is asking for one (`locked`, the real
+ * `E-109 QR_CODE_NEEDED`) — a normal state, not a failure; never shown as
+ * fake materials, since those would look real and lead nowhere.
  *
  * Admin-uploaded documents (a second, separate source alongside these
  * Pulse materials) were retired 2026-10-10 — "todos os documentos virão
@@ -55,16 +88,14 @@ export function Library({
   eventId,
   initialMaterials,
   initialLocked,
-  isPublic,
 }: {
   eventId: string;
   initialMaterials: PulseMaterial[];
   initialLocked: boolean;
-  isPublic: boolean;
 }) {
   const t = useTranslations("eventTabs");
   const [materials, setMaterials] = useState(initialMaterials);
-  const [locked, setLocked] = useState(isPublic ? false : initialLocked);
+  const [locked, setLocked] = useState(initialLocked);
   const [error, setError] = useState<string | null>(null);
   const [qrCode, setQrCode] = useState("");
   const [busy, setBusy] = useState(false);
@@ -87,7 +118,7 @@ export function Library({
 
   return (
     <div>
-      {!isPublic && (
+      {locked && (
         <div className="mb-6 flex flex-col gap-3 rounded-brand border border-line bg-paper-2 p-4 sm:flex-row sm:items-center">
           <KeyRound size={18} className="hidden shrink-0 text-brand-red sm:block" />
           <div className="flex-1">
@@ -125,7 +156,7 @@ export function Library({
       ) : (
         <ul className="flex flex-col divide-y divide-line">
           {items.map((file) => (
-            <FileRow key={file.id} name={file.name} type={file.type} href={file.href} />
+            <FileRow key={file.id} name={file.name} detail={file.detail} href={file.href} />
           ))}
         </ul>
       )}

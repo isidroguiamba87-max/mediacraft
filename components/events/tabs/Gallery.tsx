@@ -11,7 +11,7 @@ import { Library } from "./Library";
  * part of the Gallery's own top switcher — shows Library, i.e. Pulse's
  * ticket-gated materials (2026-10-10: admin-uploaded documents retired,
  * "todos os documentos virão da plataforma Pulse"). */
-export async function Gallery({ eventId, isMaterialPublic }: { eventId: string; isMaterialPublic: boolean }) {
+export async function Gallery({ eventId }: { eventId: string }) {
   const [items, { materials, locked }, { event }] = await Promise.all([
     getEventGallery(eventId),
     getEventMaterials(eventId),
@@ -25,7 +25,7 @@ export async function Gallery({ eventId, isMaterialPublic }: { eventId: string; 
       sectionOrder={sectionOrder}
       layout="marquee"
       documentsSlot={
-        <Library eventId={eventId} initialMaterials={materials} initialLocked={locked} isPublic={isMaterialPublic} />
+        <Library eventId={eventId} initialMaterials={materials} initialLocked={locked} />
       }
     />
   );
