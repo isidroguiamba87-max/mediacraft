@@ -81,9 +81,10 @@ function MomentField({ id, moments }: { id: string; moments: MomentGroup[] }) {
   );
 }
 
-export function UploadForms({ events }: { events: UploadEvent[] }) {
-  const [imgEvent, setImgEvent] = useState("");
-  const [vidEvent, setVidEvent] = useState("");
+/** `eventId` = the event open on the page, already chosen in the form. */
+export function UploadForms({ events, eventId = "" }: { events: UploadEvent[]; eventId?: string }) {
+  const [imgEvent, setImgEvent] = useState(eventId);
+  const [vidEvent, setVidEvent] = useState(eventId);
   const momentsOf = (id: string) => events.find((e) => e.id === id)?.moments ?? [];
   const [tab, setTab] = useState<"images" | "video">("images");
   const imageFormRef = useRef<HTMLFormElement>(null);
