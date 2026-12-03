@@ -28,6 +28,10 @@ const SPANS = [
   "",
 ];
 
+/** The strip renders every photo twice, so a big linked album is cut to
+ * this many tiles; the open photo still steps through all of them. */
+const MARQUEE_MAX = 80;
+
 const ALL = "";
 const VIDEOS = "__videos";
 const DOCUMENTS = "__documents";
@@ -155,7 +159,7 @@ export function GalleryGrid({
         shownPhotos.length === 0 ? (
           <p className="text-sm text-slate">{t("galleryEmpty")}</p>
         ) : layout === "marquee" ? (
-          <GalleryMarquee photos={shownPhotos} onOpen={setOpenPhotoIndex} slow={openPhotoIndex !== null} />
+          <GalleryMarquee photos={shownPhotos.slice(0, MARQUEE_MAX)} onOpen={setOpenPhotoIndex} slow={openPhotoIndex !== null} />
         ) : (
           <div className="grid auto-rows-[150px] grid-cols-2 gap-3 sm:auto-rows-[190px] sm:gap-4 lg:grid-flow-row-dense lg:auto-rows-[165px] lg:grid-cols-[2fr_1fr_2.2fr_2fr] xl:auto-rows-[180px]">
             {shownPhotos.map((item, i) => {
@@ -170,6 +174,9 @@ export function GalleryGrid({
                   {/* eslint-disable-next-line @next/next/no-img-element -- Supabase Storage image */}
                   <img
                     src={item.storageUrl ?? ""}
+                    srcSet={item.thumbUrl ? `${item.thumbUrl} 480w, ${item.storageUrl} 1600w` : undefined}
+                    sizes={item.thumbUrl ? "(min-width: 1024px) 30vw, 50vw" : undefined}
+                    loading={i < 8 ? "eager" : "lazy"}
                     alt={item.caption ?? ""}
                     className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
@@ -292,7 +299,7 @@ export function GalleryGrid({
               )}
               {photos.length > 1 && (
                 <span className="text-xs text-slate">
-                  {openPhotoIndex + 1} / {photos.length}
+                  {openPhotoIndex + 1} / {shownPhotos.length}
                 </span>
               )}
             </div>

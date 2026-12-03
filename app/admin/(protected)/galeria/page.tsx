@@ -2,10 +2,18 @@ import { listGallery } from "@/lib/supabase/gallery";
 import { getEvent, getPublicEvents } from "@/lib/pulse/endpoints";
 import { eventMomentGroups } from "@/lib/pulse/moments";
 import { UploadForms } from "@/components/admin/gallery/UploadForms";
+import { LinkedGalleries } from "@/components/admin/gallery/LinkedGalleries";
+import { getExternalAlbum, listExternalAlbums } from "@/lib/gallery/external";
+import { listGalleryLinks } from "@/lib/gallery/links";
 import { GalleryItemCard } from "@/components/admin/gallery/GalleryItemCard";
 
 export default async function AdminGalleryPage() {
-  const [items, { events }] = await Promise.all([listGallery(), getPublicEvents({ status: "all" })]);
+  const [items, { events }, links, albums] = await Promise.all([
+    listGallery(),
+    getPublicEvents({ status: "all" }),
+    listGalleryLinks(),
+    listExternalAlbums().catch(() => []),
+  ]);
   const eventTitle = new Map(events.map((e) => [e.id, e.title]));
   // Every moment (session) of each event's Pulse programme, by day — offered
   // as the photo's "Momento"; the public galleries use the same names.
@@ -16,12 +24,30 @@ export default async function AdminGalleryPage() {
     moments: eventMomentGroups(details[i].event?.sections ?? []),
   }));
 
+  const linked = await Promise.all(
+    links.map(async (l) => ({
+      eventId: l.eventId,
+      eventTitle: eventTitle.get(l.eventId) ?? l.eventId,
+      albumName: albums.find((a) => a.slug === l.albumSlug)?.name ?? l.albumSlug,
+      coverPhotoId: l.coverPhotoId,
+      photos: (await getExternalAlbum(l.albumSlug)).map((p) => ({ id: p.id, url: p.thumbUrl ?? p.storageUrl ?? "" })),
+    })),
+  );
+
   return (
     <div>
       <h1 className="font-display text-2xl text-brand-navy">Galeria</h1>
       <p className="mt-1 text-sm text-slate">
         Imagens e vídeos dos eventos. Cada evento é um álbum na Galeria do site: a foto com a ⭐ é a capa do álbum, e dentro dele as fotos ficam organizadas por momento (o campo &ldquo;Momento&rdquo;, que vem do programa no Pulse).
       </p>
+
+      <div className="mt-6">
+        <LinkedGalleries
+          events={events.map((e) => ({ id: e.id, title: e.title }))}
+          albums={albums}
+          linked={linked}
+        />
+      </div>
 
       <div className="mt-6">
         <UploadForms events={uploadEvents} />

@@ -105,7 +105,7 @@ export function GalleryMarquee({
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- Supabase Storage image */}
         <img
-          src={item.storageUrl ?? ""}
+          src={item.thumbUrl ?? item.storageUrl ?? ""}
           alt={copy === 0 ? (item.caption ?? "") : ""}
           draggable={false}
           loading={copy === 0 && i < 8 ? "eager" : "lazy"}
