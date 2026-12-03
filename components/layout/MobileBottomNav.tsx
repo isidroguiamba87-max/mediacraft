@@ -2,9 +2,9 @@
 
 import { Briefcase, CalendarDays, Home, Images, Users, Mail, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Link, usePathname } from "@/config/i18n";
-import { mainNav, sectionNav } from "@/config/site.config";
-import { useActiveSection } from "@/hooks/useActiveSection";
+import { Link } from "@/config/i18n";
+import { mainNav } from "@/config/site.config";
+import { useActiveNavKey } from "@/hooks/useActiveNavKey";
 import { cn } from "@/lib/utils";
 
 const NAV_ICONS: Record<(typeof mainNav)[number]["key"], LucideIcon> = {
@@ -16,17 +16,13 @@ const NAV_ICONS: Record<(typeof mainNav)[number]["key"], LucideIcon> = {
   contact: Mail,
 };
 
-const SPY_IDS = Object.keys(sectionNav);
-
 /** The mobile main nav, app-style, fixed to the bottom — universal across
  * every page, including inside an event (the event micro-site's own fixed
  * frame reserves this bar's height in its own layout math instead of
  * overlapping it — see EventShell's `h-[calc(100vh-5rem-4rem)]`). */
 export function MobileBottomNav() {
   const t = useTranslations("nav");
-  const pathname = usePathname();
-  const section = useActiveSection(SPY_IDS);
-  const activeKey = section ? sectionNav[section] : pathname === "/" ? "home" : pathname === "/servicos" ? "services" : pathname === "/eventos" ? "events" : null;
+  const activeKey = useActiveNavKey();
 
   return (
     <>

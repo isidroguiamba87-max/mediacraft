@@ -298,7 +298,7 @@ export function ConnectModal({
         {step === "channel" && (
           <fieldset>
             <legend className="text-sm font-medium text-ink">Como quer continuar a conversa?</legend>
-            <p className="mt-1 text-xs text-slate">Vai sair da Media Craft para o canal escolhido.</p>
+            <p className="mt-1 text-xs text-slate">Vai sair da Media Craft Mozambique para o canal escolhido.</p>
             <div className="mt-3 flex flex-col gap-2">
               {speaker.channels.map((c) => (
                 <label

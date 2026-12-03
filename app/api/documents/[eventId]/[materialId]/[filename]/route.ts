@@ -10,7 +10,7 @@ import { clientIp, rateLimit } from "@/lib/rate-limit";
 const MEDIA_HOST = /^minio\.(dev\.)?pulse\.co\.mz$/;
 // Only these open in the browser; anything else (e.g. HTML) could run
 // scripts on our own domain, so it is always a download.
-const INLINE_TYPES = new Set(["application/pdf", "image/png", "image/jpeg", "image/webp"]);
+const INLINE_TYPES = new Set(["application/pdf", "image/png", "image/jpeg", "image/webp", "image/gif", "image/avif"]);
 
 type Params = { eventId: string; materialId: string; filename: string };
 
@@ -38,7 +38,7 @@ export async function GET(req: Request, { params }: { params: Promise<Params> })
     return NextResponse.json({ error: "file unavailable" }, { status: 502 });
   }
 
-  const type = material.type || "application/octet-stream";
+  const type = material.type === "image/jpg" ? "image/jpeg" : material.type || "application/octet-stream";
   const inline = INLINE_TYPES.has(type) && search.get("download") !== "1";
   const name = (material.originalName ?? "documento").replace(/^\d{10,}-/, "");
   const encodedName = encodeURIComponent(name).replace(

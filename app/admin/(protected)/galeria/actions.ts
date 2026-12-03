@@ -23,11 +23,18 @@ export async function uploadImagesAction(formData: FormData) {
   if (tempPaths.length === 0) throw new Error("Escolhe pelo menos uma imagem.");
 
   // One at a time so a single bad file doesn't take the rest down with it.
+  let failed = 0;
   for (const tempPath of tempPaths) {
-    await addGalleryImage({ eventId, caption, dayOrSession, tempPath });
+    try {
+      await addGalleryImage({ eventId, caption, dayOrSession, tempPath });
+    } catch (err) {
+      failed++;
+      console.error("gallery upload failed", err);
+    }
   }
 
   revalidatePath("/admin/galeria");
+  return { uploaded: tempPaths.length - failed, failed };
 }
 
 export async function addVideoAction(formData: FormData) {

@@ -31,7 +31,7 @@ export function MessageActions({
     });
   }
 
-  const replySubject = `Re: ${subject ?? "a sua mensagem à Media Craft"}`;
+  const replySubject = `Re: ${subject ?? "a sua mensagem à Media Craft Mozambique"}`;
 
   return (
     <div className="mt-4 flex flex-wrap gap-2">

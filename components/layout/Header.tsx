@@ -16,10 +16,10 @@ export function Header() {
         {/* Navy logo straight on the white bar, the nav pills right after it
             (client design 2026-11-29) */}
         <div className="flex items-center gap-4 xl:gap-7">
-        <Link href="/" className="shrink-0" aria-label="Media Craft">
+        <Link href="/" className="shrink-0" aria-label="Media Craft Mozambique">
           <Image
             src="/logo/logo-navy.png"
-            alt="Media Craft"
+            alt="Media Craft Mozambique"
             width={3914}
             height={1138}
             priority

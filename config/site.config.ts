@@ -4,7 +4,7 @@
  * component.
  */
 export const siteConfig = {
-  name: "Media Craft",
+  name: "Media Craft Mozambique",
   legalName: "Media Craft Mozambique",
   url: "https://mediacraft.co.mz",
   contact: {

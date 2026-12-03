@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 import "../globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Painel do Administrador", template: "%s · Painel Media Craft" },
+  title: { default: "Painel do Administrador", template: "%s · Painel Media Craft Mozambique" },
   robots: { index: false, follow: false },
 };
 

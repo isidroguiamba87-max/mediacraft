@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { ChevronLeft, ChevronRight, Download, FileText, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, FileText, Play } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { GalleryMarquee } from "./GalleryMarquee";
+import { PhotoDownload } from "./PhotoDownload";
 import { PillDropdown } from "@/components/ui/PillDropdown";
 import { cn, youtubeEmbedUrl, youtubeThumbnailUrl } from "@/lib/utils";
 import type { EventGalleryItem } from "@/lib/bff";
@@ -279,17 +280,13 @@ export function GalleryGrid({
                 </>
               )}
             </div>
-            <div className="mt-4 flex items-center justify-between gap-4">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
               {openPhoto.storageUrl ? (
-                <a
-                  href={openPhoto.storageUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-navy hover:text-brand-red"
-                >
-                  <Download size={15} />
-                  {t("libraryDownload")}
-                </a>
+                <PhotoDownload
+                  key={openPhoto.id}
+                  url={openPhoto.storageUrl}
+                  name={`media-craft-mozambique-${openPhotoIndex + 1}`}
+                />
               ) : (
                 <span />
               )}

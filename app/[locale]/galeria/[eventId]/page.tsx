@@ -3,6 +3,10 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowLeft, Images } from "lucide-react";
 import { Link } from "@/config/i18n";
+import type { Locale } from "@/config/i18n";
+import { buildMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { getAllGallery } from "@/lib/bff/gallery";
 import { getEvent } from "@/lib/pulse/endpoints";
 import { eventMomentOrder } from "@/lib/pulse/moments";
@@ -19,10 +23,18 @@ async function loadAlbum(eventId: string) {
 }
 
 export async function generateMetadata({ params }: AlbumPageProps): Promise<Metadata> {
-  const { eventId } = await params;
-  const { event } = await loadAlbum(eventId);
+  const { locale, eventId } = await params;
+  const { items, event } = await loadAlbum(eventId);
   const t = await getTranslations("galeria");
-  return { title: event ? `${t("title")} — ${event.title}` : t("title") };
+  const photos = items.filter((i) => i.type === "image" && i.storageUrl);
+  const cover = items.find((i) => i.isCover && i.storageUrl) ?? photos[photos.length - 1] ?? null;
+  return buildMetadata({
+    locale: locale as Locale,
+    path: `/galeria/${eventId}`,
+    title: event ? `${t("title")} — ${event.title}` : t("title"),
+    description: event ? t("photoCount", { count: photos.length }) : undefined,
+    image: cover?.storageUrl ?? undefined,
+  });
 }
 
 /**
@@ -44,6 +56,12 @@ export default async function AlbumPage({ params }: AlbumPageProps) {
 
   return (
     <div className="font-body">
+      <JsonLd
+        data={breadcrumbSchema(locale as Locale, [
+          { name: t("title"), path: "/#galeria" },
+          { name: event?.title ?? t("title"), path: `/galeria/${eventId}` },
+        ])}
+      />
       <section className="relative isolate overflow-hidden bg-brand-navy text-white">
         {cover?.storageUrl && (
           // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage image

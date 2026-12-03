@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowLeft, Clock, MapPin, Tag } from "lucide-react";
 import { Link } from "@/config/i18n";
+import type { Locale } from "@/config/i18n";
+import { buildMetadata } from "@/lib/seo";
 import { getEvent } from "@/lib/pulse/endpoints";
 import { buildPanels } from "@/lib/pulse/panels";
 import { getPanelRatingForm } from "@/lib/bff";
@@ -16,13 +18,16 @@ interface PanelPageProps {
 }
 
 export async function generateMetadata({ params }: PanelPageProps): Promise<Metadata> {
-  const { eventId, panelId } = await params;
+  const { locale, eventId, panelId } = await params;
   const { event } = await getEvent(eventId);
   const panel = event ? buildPanels(event.sections).find((p) => p.key === panelId) : null;
-  return {
+  return buildMetadata({
+    locale: locale as Locale,
+    path: `/eventos/${eventId}/paineis/${panelId}`,
     title: panel ? `${panel.title} — ${event?.title}` : undefined,
     description: panel?.description ? stripHtml(panel.description) : undefined,
-  };
+    image: event?.coverUrl ?? undefined,
+  });
 }
 
 export default async function PanelPage({ params }: PanelPageProps) {

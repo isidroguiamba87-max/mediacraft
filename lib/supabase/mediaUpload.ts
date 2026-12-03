@@ -1,8 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import sharp from "sharp";
-import { TEMP_UPLOAD_PREFIX } from "@/lib/uploadValidation";
+import { MAX_IMAGE_BYTES, TEMP_UPLOAD_PREFIX } from "@/lib/uploadValidation";
 
-const MAX_IMAGE_BYTES = 10 * 1024 * 1024; // 10MB raw upload
 const MAX_DIMENSION = 2400; // px, long edge — admin photos, not print assets
 const ALLOWED_IMAGE_FORMATS = new Set(["jpeg", "png", "webp", "gif", "avif"]);
 
@@ -37,7 +36,7 @@ export async function processImageUpload(file: Blob): Promise<ProcessedImage> {
     throw new Error("Ficheiro vazio.");
   }
   if (file.size > MAX_IMAGE_BYTES) {
-    throw new Error("A imagem excede o limite de 10MB.");
+    throw new Error("A imagem excede o limite de 25MB.");
   }
 
   const input = Buffer.from(await file.arrayBuffer());
@@ -45,7 +44,9 @@ export async function processImageUpload(file: Blob): Promise<ProcessedImage> {
   try {
     image = sharp(input, { failOn: "error" });
     const metadata = await image.metadata();
-    if (!metadata.format || !ALLOWED_IMAGE_FORMATS.has(metadata.format)) {
+    // sharp reports AVIF as "heif" + av1
+    const format = metadata.format === "heif" && metadata.compression === "av1" ? "avif" : metadata.format;
+    if (!format || !ALLOWED_IMAGE_FORMATS.has(format)) {
       throw new Error(`unsupported format: ${metadata.format}`);
     }
   } catch {

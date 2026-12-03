@@ -172,7 +172,7 @@ export function ShowcaseHero() {
     >
       {/* Intro band above the pillar card (client design 2026-11-29): the
           three areas in one bold line, the one-sentence pitch and a
-          "Conheça a Media Craft" pill to the About section. Only once the
+          "Conheça a Media Craft Mozambique" pill to the About section. Only once the
           intro video is over (the video takes the whole area) and only
           while "Eventos Corporativos" is the pillar on screen — it opens
           and closes smoothly (grid-rows 0fr↔1fr) so the card below glides
