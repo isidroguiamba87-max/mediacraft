@@ -76,7 +76,8 @@ const PILLAR_PHOTOS: (string[] | undefined)[] = [
   // visual da tela de início") — events-1/2.jpg stay as they were,
   // content/services.ts's own "Eventos" card further down the page
   // keeps using those, unaffected by this hero-only change.
-  ["/images/services/events.jpg"],
+  // 2026-12-04: the BFSI 2026 stage photo, at the client's request.
+  ["/images/services/events-hero.jpg"],
 ];
 
 export function ShowcaseHero() {
