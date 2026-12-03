@@ -5,7 +5,7 @@
       "description": "Conferências e eventos, conteúdos e media, campanhas, comunicação estratégica e implementação de projectos em Moçambique."
     },
     "home": {
-      "title": "Media Craft Moçambique — Comunicação Estratégica & Eventos",
+      "title": "Media Craft Mozambique — Comunicação Estratégica & Eventos",
       "description": "A Media Craft Mozambique é uma empresa moçambicana de referência em comunicação estratégica, gestão de reputação e eventos corporativos."
     },
     "events": {
@@ -14,7 +14,7 @@
     },
     "about": {
       "title": "Sobre Nós — Media Craft",
-      "description": "Missão, visão, valores e a equipa por trás da Media Craft Moçambique."
+      "description": "Missão, visão, valores e a equipa por trás da Media Craft Mozambique."
     },
     "contact": {
       "title": "Contacto — Media Craft",
@@ -22,24 +22,25 @@
     },
     "privacyPolicy": {
       "title": "Política de Privacidade — Media Craft",
-      "description": "Como a Media Craft Moçambique recolhe, usa e protege os teus dados pessoais."
+      "description": "Como a Media Craft Mozambique recolhe, usa e protege os teus dados pessoais."
     },
     "termsOfUse": {
       "title": "Termos de Uso — Media Craft",
-      "description": "Condições de utilização do website e dos serviços da Media Craft Moçambique."
+      "description": "Condições de utilização do website e dos serviços da Media Craft Mozambique."
     },
     "keywords": "Comunicação estratégica, Media Craft, eventos corporativos, gestão de reputação, relações públicas, Moçambique",
     "galeria": {
       "title": "Galeria — Media Craft",
-      "description": "Fotografias e vídeos de todos os eventos da Media Craft Moçambique."
+      "description": "Fotografias e vídeos de todos os eventos da Media Craft Mozambique."
     }
   },
   "nav": {
+    "backHome": "Voltar ao início",
     "home": "Início",
     "events": "Eventos",
     "about": "Sobre Nós",
     "services": "Serviços",
-    "contact": "Contacto",
+    "contact": "Contactos",
     "cta": "Fale connosco",
     "pulse": "Entrar (Pulse)",
     "gallery": "Galeria",
@@ -48,9 +49,9 @@
   "showcase": {
     "metaTitle": "Demonstração visual — Media Craft",
     "pillars": [
-      "Comunicação",
+      "Comunicação estratégica e influência",
       "Reputação",
-      "Eventos Corporativos"
+      "Eventos corporativos e plataformas de influência"
     ],
     "pillarDescriptions": [
       "Apoiamos empresas e instituições na definição das suas mensagens e na comunicação com os públicos que precisam de alcançar. Integramos estratégia, relações públicas, assessoria de imprensa e produção de conteúdos para dar clareza ao posicionamento e continuidade à presença institucional.",
@@ -149,7 +150,7 @@
     "title": "Estratégia, execução e impacto.",
     "items": {
       "communication": {
-        "title": "Comunicação Estratégica e Institucional",
+        "title": "Comunicação estratégica e influência",
         "description": "Apoiamos a definição do posicionamento, das mensagens e das relações que sustentam a presença de uma organização. Desenvolvemos estratégias de comunicação, assessoria de imprensa, gestão de marca e reputação, com atenção ao contexto institucional, às prioridades do negócio e às expectativas dos públicos."
       },
       "programs": {
@@ -161,7 +162,7 @@
         "description": "Desenvolvemos conceitos editoriais, programas televisivos, conteúdos institucionais e produções audiovisuais. Da pesquisa e do guião à produção executiva e à distribuição, transformamos informação e conhecimento em conteúdos adequados aos públicos, aos canais e aos objectivos de cada projecto."
       },
       "events": {
-        "title": "Conferências, Eventos e Plataformas de Diálogo",
+        "title": "Eventos corporativos e plataformas de influência",
         "description": "Concebemos e realizamos conferências executivas, fóruns empresariais, encontros institucionais e exposições. Articulamos agenda, participantes, comunicação e produção para reunir os interlocutores relevantes e dar continuidade às relações e aos temas que cada iniciativa procura desenvolver."
       },
       "campaigns": {
@@ -195,7 +196,7 @@
     "title": "Reputação não se improvisa — cultiva-se.",
     "intro": "A Media Craft Mozambique é uma empresa moçambicana de referência em comunicação estratégica, gestão de reputação e organização de eventos corporativos temáticos. Com visão global e raízes locais, ajudamos marcas, instituições, individualidades e organizações a navegar desafios complexos, impulsionar o crescimento e fortalecer conexões estratégicas.",
     "quote": "Comunicar é construir pontes, inspirar pessoas e transformar realidades.",
-    "signatureRole": "Fundadoras da Media Craft Moçambique",
+    "signatureRole": "Fundadoras da Media Craft Mozambique",
     "mission": {
       "title": "Missão",
       "text": "Ajudar empresas e instituições a comunicar com clareza, construir confiança e concretizar iniciativas, através de aconselhamento estratégico, conteúdos e execução coordenada."
@@ -333,6 +334,8 @@
     "title": "Todos os eventos",
     "subtitle": "Filtra por período. Cada evento abre o seu próprio universo — com tudo publicado disponível.",
     "filters": {
+      "all": "Todos",
+      "category": "Filtrar por categoria",
       "period": "Período",
       "periodAll": "Qualquer data",
       "periodUpcoming": "Próximos",
@@ -349,9 +352,16 @@
     "offline": "Não foi possível ligar à plataforma de eventos (Pulse) — a mostrar conteúdo de demonstração.",
     "shelfNearest": "Mais próximos",
     "groupTitles": {
-      "events": "Eventos Corporativos e Institucionais",
+      "events": "Eventos corporativos e plataformas de influência",
       "reputation": "Reputação e Posicionamento",
-      "communication": "Comunicação, Conteúdos e Produção"
+      "communication": "Comunicação estratégica e influência"
+    },
+    "bannerText": "Conheça os eventos corporativos, programas de comunicação e projectos de reputação da Media Craft.",
+    "viewAll": "Ver todos os eventos",
+    "categories": {
+      "events": "Eventos corporativos",
+      "communication": "Comunicação",
+      "reputation": "Reputação"
     },
     "groupShort": {
       "events": "Eventos",
@@ -827,7 +837,7 @@
   "privacyPolicy": {
     "title": "Política de Privacidade",
     "updated": "Última actualização: novembro de 2026",
-    "intro": "Esta política explica que dados pessoais a Media Craft Moçambique recolhe através do website mediacraft.co.mz, para que servem e como os protegemos.",
+    "intro": "Esta política explica que dados pessoais a Media Craft Mozambique recolhe através do website mediacraft.co.mz, para que servem e como os protegemos.",
     "sections": [
       {
         "title": "Quem somos",

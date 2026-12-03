@@ -35,6 +35,7 @@
     }
   },
   "nav": {
+    "backHome": "Back to home",
     "home": "Home",
     "events": "Events",
     "about": "About Us",
@@ -48,9 +49,9 @@
   "showcase": {
     "metaTitle": "Visual demo — Media Craft",
     "pillars": [
-      "Communication",
+      "Strategic communication and influence",
       "Reputation",
-      "Corporate Events"
+      "Corporate events and platforms of influence"
     ],
     "pillarDescriptions": [
       "Media Craft Mozambique is a leading Mozambican company in strategic communication, reputation management and corporate events. We help brands, institutions and organizations navigate challenges, drive growth and strengthen strategic connections.",
@@ -149,7 +150,7 @@
     "title": "Strategy, delivery, impact.",
     "items": {
       "communication": {
-        "title": "Strategic & Institutional Communication",
+        "title": "Strategic communication and influence",
         "description": "Institutional positioning, corporate and public-sector communication, brand and reputation management, stakeholder relations and strategic narrative building."
       },
       "programs": {
@@ -161,7 +162,7 @@
         "description": "Editorial design, television formats, audiovisual production, strategic content and executive production."
       },
       "events": {
-        "title": "Conferences, Events & Dialogue Platforms",
+        "title": "Corporate events and platforms of influence",
         "description": "Design and delivery of executive conferences, business forums, institutional events, exhibitions and high-level dialogue and relationship platforms."
       },
       "campaigns": {
@@ -335,6 +336,8 @@
     "title": "All events",
     "subtitle": "Filter by period. Each event opens its own universe — with all published content available.",
     "filters": {
+      "all": "All",
+      "category": "Filter by category",
       "period": "Period",
       "periodAll": "Any date",
       "periodUpcoming": "Upcoming",
@@ -351,9 +354,16 @@
     "offline": "Couldn't reach the events platform (Pulse) — showing demo content instead.",
     "shelfNearest": "Coming up next",
     "groupTitles": {
-      "events": "Corporate & Institutional Events",
+      "events": "Corporate events and platforms of influence",
       "reputation": "Reputation & Positioning",
-      "communication": "Communication, Content & Production"
+      "communication": "Strategic communication and influence"
+    },
+    "bannerText": "Discover Media Craft’s corporate events, communication programmes and reputation projects.",
+    "viewAll": "View all events",
+    "categories": {
+      "events": "Corporate events",
+      "communication": "Communication",
+      "reputation": "Reputation"
     },
     "groupShort": {
       "events": "Events",

@@ -2,10 +2,10 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 /**
- * "Sobre nós" opening (client design 2026-12-02): navy heading with the red
- * rule on white, then two blocks side by side — a navy card (title in a red
- * box, three paragraphs, the four "how we work" points in two columns with a
- * red bar) and the founders' photo. Stacked below `xl`, photo last.
+ * "Sobre nós" opening (client design 2026-12-03): navy heading with the red
+ * rule on white, then two blocks side by side — a navy card (title in a
+ * white box, three paragraphs, the four "how we work" points in two columns
+ * with a red bar) and the founders' photo. Stacked below `xl`, photo last.
  * All copy from messages/*.json `about.introTitle`, `about.introParagraphs`,
  * `about.approach`.
  */
@@ -24,7 +24,7 @@ export function Intro() {
 
         <div className="mt-6 grid gap-5 sm:mt-8 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
           <div className="rounded-[1.25rem] bg-brand-navy px-4 pt-4 pb-8 text-white sm:rounded-[1.75rem] sm:px-5 sm:pb-10">
-            <h3 className="rounded-xl bg-brand-red px-4 py-3 text-white sm:rounded-2xl sm:px-5">
+            <h3 className="rounded-xl bg-white px-4 py-3 text-brand-navy sm:rounded-2xl sm:px-5">
               <span className="block font-body text-xl leading-tight font-bold tracking-wide text-balance uppercase sm:text-2xl xl:text-[1.4rem] 2xl:text-[1.75rem]">
                 {t("introTitle")}
               </span>

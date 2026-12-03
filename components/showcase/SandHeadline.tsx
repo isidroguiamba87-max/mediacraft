@@ -30,8 +30,8 @@ interface Particle {
  * back into place once it leaves. When `index` changes the sand disperses and
  * re-forms into the next word.
  *
- * Server render and reduced-motion both fall back to the words as plain styled
- * text, so the content is always readable without the canvas.
+ * Server render and reduced-motion both fall back to the current word as plain
+ * styled text. The type follows the wrapper (`className`).
  */
 export function SandHeadline({
   words,
@@ -66,9 +66,9 @@ export function SandHeadline({
 
     const DPR = Math.min(2, window.devicePixelRatio || 1);
     const mobile = window.matchMedia("(max-width: 640px)").matches;
-    const STEP = mobile ? 3 : 2; // sampling stride, device px — tighter = sharper
+    const STEP = mobile ? Math.ceil(DPR) : 2; // sampling stride, device px — tighter = sharper
     const DOT = (mobile ? 1.5 : 1.6) * DPR;
-    const MAX = mobile ? 5200 : 13000;
+    const MAX = mobile ? 7000 : 13000;
     const SPRING = 0.085; // snappier settle → crisper letters
     const FRICTION = 0.82;
     const R = (mobile ? 82 : 150) * DPR; // repel radius
@@ -88,6 +88,7 @@ export function SandHeadline({
     // White grains, not navy — the hero this lives in (ShowcaseHero) moved
     // from a light wash to a dark photo overlay, so navy-on-navy would be
     // unreadable. Red accent grains stay the same; they read fine either way.
+    const family = getComputedStyle(wrap).fontFamily;
     const base = "rgba(255,255,255,0.92)";
     const red = "rgba(191,38,46,1)";
 
@@ -100,24 +101,35 @@ export function SandHeadline({
     function sample(word: string) {
       const cached = cache.get(word);
       if (cached) return cached;
-      let fontPx = Math.min(H * 0.82, (W / Math.max(5, word.length)) * 1.9);
-      c2d.font = `700 ${fontPx}px "Noe Display", Georgia, "Times New Roman", serif`;
-      // The length-based guess above is only an estimate — real glyph
-      // widths vary by word/font, so on narrow (mobile) containers it can
-      // overflow and clip at the edges. Measure the actual rendered width
-      // and scale down to fit before sampling, so every word stays fully
-      // inside the canvas regardless of viewport width.
-      const measured = c2d.measureText(word).width;
-      const maxWidth = W * 0.94;
-      if (measured > maxWidth) {
-        fontPx *= maxWidth / measured;
-        c2d.font = `700 ${fontPx}px "Noe Display", Georgia, "Times New Roman", serif`;
+      // Break the title wherever it can be drawn biggest: one line on a wide
+      // canvas, up to four on a phone.
+      const parts = word.split(" ");
+      const ref = 100 * DPR;
+      c2d.font = `700 ${ref}px ${family}`;
+      let lines = [word];
+      let fontPx = 0;
+      for (let mask = 0; mask < 1 << (parts.length - 1); mask++) {
+        const option = [parts[0]];
+        for (let i = 1; i < parts.length; i++) {
+          if (mask & (1 << (i - 1))) option.push(parts[i]);
+          else option[option.length - 1] += ` ${parts[i]}`;
+        }
+        if (option.length > 4) continue;
+        const widest = Math.max(...option.map((l) => c2d.measureText(l).width));
+        const size = Math.min((H * 0.88) / (option.length * 1.1), (ref * W * 0.96) / widest, 110 * DPR);
+        if (size > fontPx) {
+          fontPx = size;
+          lines = option;
+        }
       }
+      c2d.font = `700 ${fontPx}px ${family}`;
       c2d.clearRect(0, 0, W, H);
       c2d.textAlign = "center";
       c2d.textBaseline = "middle";
       c2d.fillStyle = "#fff";
-      c2d.fillText(word, W / 2, H / 2);
+      lines.forEach((l, i) => {
+        c2d.fillText(l, W / 2, H / 2 + (i - (lines.length - 1) / 2) * fontPx * 1.1);
+      });
       const data = c2d.getImageData(0, 0, W, H).data;
       c2d.clearRect(0, 0, W, H);
 
@@ -211,7 +223,8 @@ export function SandHeadline({
         p.vy = (p.vy + ay) * FRICTION;
         p.x += p.vx;
         p.y += p.vy;
-        if (!p.on) continue;
+        // a spare grain falls out of sight, then stops being drawn
+        if (!p.on && p.y > H) continue;
         c2d.fillStyle = p.red ? red : base;
         c2d.fillRect(p.x, p.y, DOT, DOT);
       }
@@ -233,18 +246,28 @@ export function SandHeadline({
     }
 
     resize();
+    // the web font may still be loading: sample again once it is there
+    document.fonts.ready.then(() => {
+      if (!disposed) resize();
+    });
+    // no drawing while the headline is scrolled out of view
+    const io = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(raf);
+      if (entry.isIntersecting) raf = requestAnimationFrame(frame);
+    });
+    io.observe(wrap);
     const ro = new ResizeObserver(resize);
     ro.observe(wrap);
     canvas.addEventListener("pointermove", onMove);
     canvas.addEventListener("pointerdown", onMove);
     canvas.addEventListener("pointerenter", onMove);
     canvas.addEventListener("pointerleave", onLeave);
-    raf = requestAnimationFrame(frame);
 
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
       ro.disconnect();
+      io.disconnect();
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerdown", onMove);
       canvas.removeEventListener("pointerenter", onMove);
@@ -262,21 +285,14 @@ export function SandHeadline({
         <canvas
           ref={canvasRef}
           aria-hidden
-          className="block h-full w-full cursor-pointer touch-none"
+          className="block h-full w-full touch-pan-y"
         />
       ) : (
-        <div className="flex h-full flex-wrap items-center justify-center gap-x-5 gap-y-1">
-          {words.map((w, i) => (
-            <span
-              key={w}
-              className="font-display text-5xl leading-none text-white sm:text-6xl lg:text-7xl"
-            >
-              {w}
-              {i < words.length - 1 && (
-                <span className="mx-1 text-brand-red">·</span>
-              )}
-            </span>
-          ))}
+        <div
+          aria-hidden
+          className="flex h-full items-center justify-center text-[clamp(1.75rem,6vw,5rem)] leading-none text-white"
+        >
+          {words[index]}
         </div>
       )}
     </div>

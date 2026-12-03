@@ -12,6 +12,7 @@ import { ConditionalFooter } from "@/components/layout/ConditionalFooter";
 import { ConditionalHeader } from "@/components/layout/ConditionalHeader";
 import { AutoTranslate } from "@/components/layout/AutoTranslate";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
+import { BackHomeButton } from "@/components/layout/BackHomeButton";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 import { PulseLauncher } from "@/components/pulse/PulseLauncher";
 import "../globals.css";
@@ -82,6 +83,7 @@ export default async function LocaleLayout({
              * clipped (2026-11-03). The bar itself is `fixed`, so its own
              * on-screen position doesn't depend on this DOM order. */}
             <MobileBottomNav />
+            <BackHomeButton />
             <CookieConsent />
             <AutoTranslate />
           </PulseLauncher>

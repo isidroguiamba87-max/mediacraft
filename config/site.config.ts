@@ -36,10 +36,10 @@ export const mainNav = [
   // which has its own page (client design 2026-12-02).
   // `section` = the element id the scroll-spy watches / the link targets.
   { key: "home", href: "/", section: "inicio" },
-  { key: "about", href: "/#sobre-nos", section: "sobre-nos" },
   { key: "services", href: "/servicos", section: "o-que-fazemos" },
   { key: "events", href: "/#eventos", section: "eventos" },
   { key: "gallery", href: "/#galeria", section: "galeria" },
+  { key: "about", href: "/#sobre-nos", section: "sobre-nos" },
   { key: "contact", href: "/#contacto", section: "contacto" },
 ] as const;
 
@@ -50,9 +50,9 @@ export const sectionNav: Record<string, (typeof mainNav)[number]["key"]> = {
   impacto: "home",
   "o-que-fazemos": "services",
   eventos: "events",
+  galeria: "gallery",
   "sobre-nos": "about",
   equipa: "about",
-  galeria: "gallery",
   contacto: "contact",
 };
 

@@ -26,7 +26,7 @@ export function MobileBottomNav() {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const section = useActiveSection(SPY_IDS);
-  const activeKey = section ? sectionNav[section] : pathname === "/" ? "home" : pathname === "/servicos" ? "services" : null;
+  const activeKey = section ? sectionNav[section] : pathname === "/" ? "home" : pathname === "/servicos" ? "services" : pathname === "/eventos" ? "events" : null;
 
   return (
     <>

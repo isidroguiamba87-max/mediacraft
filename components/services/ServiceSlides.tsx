@@ -50,13 +50,23 @@ export function ServiceSlides() {
             <article className="flex w-full flex-col rounded-[1.5rem] bg-white px-5 py-7 shadow-[0_0_14px_rgba(60,45,40,0.5)] sm:rounded-[2rem] sm:px-10 sm:py-10 lg:px-14">
               <h2 className="font-body text-2xl leading-tight font-bold text-brand-navy sm:text-3xl">{slide.title}</h2>
 
+              {slide.intro.length > 0 && (
+                <div className="mt-5 flex max-w-4xl flex-col gap-3 sm:mt-6">
+                  {slide.intro.map((p) => (
+                    <p key={p} className="font-body text-justify text-sm leading-relaxed text-brand-navy/90 hyphens-auto sm:text-base">
+                      {p}
+                    </p>
+                  ))}
+                </div>
+              )}
+
               <ol className="mt-6 flex max-w-4xl flex-col gap-5 sm:mt-8 sm:gap-6">
                 {slide.sections?.map((sec, n) => (
                   <li key={sec.title}>
                     <h3 className="font-body text-base font-bold text-brand-navy sm:text-lg">
                       <span className="text-brand-red">{n + 1}.</span> {sec.title}
                     </h3>
-                    <p className="mt-2 font-body text-sm leading-relaxed text-brand-navy/90 sm:text-base">{sec.text}</p>
+                    <p className="mt-2 font-body text-justify text-sm leading-relaxed text-brand-navy/90 hyphens-auto sm:text-base">{sec.text}</p>
                   </li>
                 ))}
               </ol>

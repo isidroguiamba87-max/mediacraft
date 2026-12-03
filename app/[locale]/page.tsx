@@ -60,6 +60,16 @@ function byRecent(events: PulseEvent[]): PulseEvent[] {
   });
 }
 
+/** What the home page shows of one category: up to three upcoming events or
+ * events of the last six months — or, with none, just its latest one. The
+ * full list and the year filter live on /eventos (client 2026-12-03).
+ * `list` is already in "Recentes" order. */
+function homeRecent<T extends { event: PulseEvent }>(list: T[]): T[] {
+  const since = Date.now() - 183 * 24 * 60 * 60 * 1000;
+  const recent = list.filter((i) => startTime(i.event).getTime() >= since);
+  return (recent.length > 0 ? recent : list.slice(0, 1)).slice(0, 3);
+}
+
 /** Wrapper giving each screen its anchor id + the sticky header offset. */
 function Anchor({ id, children, className }: { id: string; children: React.ReactNode; className?: string }) {
   return (
@@ -72,8 +82,8 @@ function Anchor({ id, children, className }: { id: string; children: React.React
 /**
  * The whole site on one scrolling page (2026-11-11 brief). Order:
  * #inicio hero → #impacto numbers → #o-que-fazemos → #eventos →
- * #sobre-nos (intro, missão/visão/valores, história) → #equipa →
- * #galeria → #contacto → parceiros + CTA → footer (layout).
+ * #galeria → #sobre-nos (intro, missão/visão/valores, história) →
+ * #equipa → #contacto → parceiros + CTA → footer (layout).
  * Hero and "O que fazemos" change state on their own, in place; scroll only
  * ever moves between screens and is never held.
  */
@@ -100,21 +110,13 @@ export default async function HomePage({
     event: placements.get(event.id)?.coverImageUrl
       ? { ...event, coverUrl: placements.get(event.id)!.coverImageUrl! }
       : event,
-    year: startTime(event).getFullYear(),
     channels: placements.get(event.id)?.channels ?? null,
     category: placements.get(event.id)?.category ?? "evento",
   }));
   // Eventos vs Reputação vs Comunicação is set per event in the admin
-  // ("Visual do Evento") — three permanently stacked sections (2026-11-29).
-  const ordered = all.filter((e) => e.category === "evento");
-  const reputation = all.filter((e) => e.category === "reputacao");
-  const communication = all.filter((e) => e.category === "comunicacao");
-  const thisYear = new Date().getFullYear();
-  const yearsFor = (list: { year: number }[]) =>
-    [...new Set([thisYear, thisYear - 1, thisYear - 2, thisYear - 3, ...list.map((e) => e.year)])].sort(
-      (a, b) => b - a,
-    );
-  const years = yearsFor(ordered);
+  // ("Visual do Evento").
+  const ofCategory = (category: (typeof all)[number]["category"]) =>
+    homeRecent(all.filter((e) => e.category === category));
 
   return (
     <ScrollThread>
@@ -143,13 +145,14 @@ export default async function HomePage({
 
       <Anchor id="eventos" className="bg-white">
         <HomeEventsGrid
-          events={ordered}
-          years={years}
-          reputation={reputation}
-          reputationYears={yearsFor(reputation)}
-          communication={communication}
-          communicationYears={yearsFor(communication)}
+          events={ofCategory("evento")}
+          reputation={ofCategory("reputacao")}
+          communication={ofCategory("comunicacao")}
         />
+      </Anchor>
+
+      <Anchor id="galeria" className="bg-white">
+        <GallerySection />
       </Anchor>
 
       <Anchor id="sobre-nos">
@@ -157,7 +160,7 @@ export default async function HomePage({
             Missão/Visão/Valores sit on the event group photo under a deep
             navy veil — under the one "Sobre nós" heading (2026-12-01). */}
         <Intro />
-        <div className="relative isolate overflow-hidden bg-[#1f2340]">
+        <div className="relative isolate overflow-clip bg-[#1f2340]">
           <Image
             src="/images/about/intro-evento.png"
             alt=""
@@ -174,10 +177,6 @@ export default async function HomePage({
 
       <Anchor id="equipa">
         <Team />
-      </Anchor>
-
-      <Anchor id="galeria" className="bg-white">
-        <GallerySection />
       </Anchor>
 
       <Anchor id="contacto" className="bg-white">

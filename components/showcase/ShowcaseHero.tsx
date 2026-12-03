@@ -157,27 +157,6 @@ export function ShowcaseHero() {
     playVideo(videoRef.current, () => setVideoPhase("done"));
   }, [reduceMotion]);
 
-  // The header's replay button (HeroVideoReplayButton) lives outside this
-  // component's tree entirely — a plain window event is the simplest way
-  // to signal "play it again" across that boundary. The video element
-  // itself is never unmounted (see the render below) specifically so this
-  // handler's `videoRef.current` is always live and so Chrome doesn't
-  // treat a freshly-created element as unengaged "background media" and
-  // immediately suspend it again (confirmed live: a remount-based replay
-  // hit "AbortError: ...video-only background media was paused to save
-  // power" on the second play) — reusing the same element and just
-  // resetting its position plays reliably instead.
-  useEffect(() => {
-    function onReplay() {
-      const v = videoRef.current;
-      if (!v) return;
-      setVideoPhase("playing");
-      v.currentTime = 0;
-      playVideo(v, () => setVideoPhase("done"));
-    }
-    window.addEventListener("mediacraft:replay-hero-video", onReplay);
-    return () => window.removeEventListener("mediacraft:replay-hero-video", onReplay);
-  }, []);
 
   return (
     <section
@@ -273,19 +252,17 @@ export function ShowcaseHero() {
          * deve ficar" — the mockup's title is clean solid type, not a
          * grain texture). Stacked absolutely so the crossfade doesn't
          * reflow layout; hover still pauses the cycle, same as before. */}
-        <div className="relative flex h-[clamp(3rem,9vw,6rem)] w-full max-w-[1300px] items-center justify-center">
+        <div className="relative flex h-[clamp(7rem,12vw,9.5rem)] w-full max-w-[1300px] items-center justify-center">
           <span className="sr-only">{pillars.join(", ")}</span>
           {pillars.map((word, i) => (
             <span
               key={word}
               aria-hidden={active !== i}
               className={cn(
-                // Fluid size tied to the viewport width so the longest
-                // pillar ("COMMUNICATION", 13 caps) always fits on one line
-                // inside the card on phones — a fixed text-6xl overflowed
-                // both edges on mobile (2026-11-17). Caps at the old
-                // desktop size (text-8xl = 6rem).
-                "absolute px-2 font-body text-[clamp(1.5rem,5.6vw,4rem)] leading-none font-bold tracking-wide whitespace-nowrap text-white uppercase transition-opacity duration-[800ms] ease-out",
+                // Fluid size; the long pillar titles (client 2026-12-03) wrap
+                // evenly inside the fixed-height box, so the swap never moves
+                // what is below.
+                "absolute px-2 font-body text-[clamp(1.375rem,3.5vw,3.5rem)] leading-tight font-bold tracking-wide text-balance text-white uppercase transition-opacity duration-[800ms] ease-out",
                 active === i ? "opacity-100" : "opacity-0",
               )}
             >
