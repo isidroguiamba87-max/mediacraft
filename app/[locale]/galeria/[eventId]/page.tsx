@@ -62,6 +62,19 @@ export default async function AlbumPage({ params }: AlbumPageProps) {
           { name: event?.title ?? t("title"), path: `/galeria/${eventId}` },
         ])}
       />
+      {/* Floats over the whole album, phone and desktop (client 2026-12-04);
+          starts where it always sat, at the top left of the cover */}
+      <div className="pointer-events-none fixed inset-x-0 top-[calc(5rem+1.5rem)] z-30">
+        <div className="mx-auto max-w-container px-6 lg:px-10">
+          <Link
+            href="/#galeria"
+            className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-bold text-brand-navy shadow-[0_4px_14px_rgba(0,27,50,0.35)] ring-1 ring-brand-navy/15 transition-colors hover:bg-brand-red hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
+          >
+            <ArrowLeft aria-hidden size={15} strokeWidth={2.6} />
+            {t("back")}
+          </Link>
+        </div>
+      </div>
       <section className="relative isolate overflow-hidden bg-brand-navy text-white">
         {cover?.storageUrl && (
           // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage image
@@ -69,14 +82,7 @@ export default async function AlbumPage({ params }: AlbumPageProps) {
         )}
         <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy via-brand-navy/70 to-brand-navy/30" />
         <div className="mx-auto max-w-container px-6 pt-8 pb-8 sm:pt-10 sm:pb-12 lg:px-10">
-          <Link
-            href="/#galeria"
-            className="inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-bold text-brand-navy shadow transition-colors hover:bg-white"
-          >
-            <ArrowLeft aria-hidden size={15} strokeWidth={2.6} />
-            {t("back")}
-          </Link>
-          <h1 className="mt-10 max-w-4xl text-white sm:mt-16">
+          <h1 className="mt-[4.75rem] max-w-4xl text-white sm:mt-[6.25rem]">
             <span className="block text-3xl leading-tight font-bold uppercase sm:text-5xl">{event?.title ?? t("title")}</span>
           </h1>
           <p className="mt-3 inline-flex items-center gap-2 text-sm text-white/85 sm:text-base">

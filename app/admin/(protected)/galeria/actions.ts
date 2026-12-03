@@ -1,5 +1,8 @@
 "use server";
 
+import { createClient } from "@/lib/supabase/server";
+import { logAdminAction } from "@/lib/supabase/auditLog";
+import { listExternalAlbums } from "@/lib/gallery/external";
 import { revalidatePath } from "next/cache";
 import {
   addGalleryImage,
@@ -85,4 +88,43 @@ export async function setGalleryCoverAction(id: string, eventId: string) {
 export async function deleteGalleryItemAction(id: string) {
   await deleteGalleryItem(id);
   revalidatePath("/admin/galeria");
+}
+
+/** Plain error text for the admin; names the migration when it's missing. */
+function linkError(error: { code?: string; message: string } | null): { error: string | null } {
+  if (!error) {
+    revalidatePath("/admin/galeria");
+    revalidatePath("/", "layout");
+    return { error: null };
+  }
+  console.error("gallery link failed", error);
+  return {
+    error: /gallery_links/.test(error.message) && /PGRST205|42P01/.test(error.code ?? "")
+      ? "Falta correr a migração supabase/migrations/2026-12-04_gallery_links.sql no Supabase (SQL Editor)."
+      : "Não foi possível guardar.",
+  };
+}
+
+export async function linkGalleryAction(eventId: string, albumSlug: string) {
+  const albums = await listExternalAlbums().catch(() => []);
+  if (!eventId || !albums.some((a) => a.slug === albumSlug)) return { error: "Escolhe o evento e o álbum." };
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("gallery_links")
+    .upsert({ event_id: eventId, album_slug: albumSlug, cover_photo_id: null });
+  if (!error) await logAdminAction("link", "gallery", { eventId, albumSlug });
+  return linkError(error);
+}
+
+export async function setLinkedCoverAction(eventId: string, photoId: string) {
+  const supabase = await createClient();
+  const { error } = await supabase.from("gallery_links").update({ cover_photo_id: photoId }).eq("event_id", eventId);
+  return linkError(error);
+}
+
+export async function unlinkGalleryAction(eventId: string) {
+  const supabase = await createClient();
+  const { error } = await supabase.from("gallery_links").delete().eq("event_id", eventId);
+  if (!error) await logAdminAction("unlink", "gallery", { eventId });
+  return linkError(error);
 }

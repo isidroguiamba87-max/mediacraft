@@ -49,6 +49,8 @@ function buildCsp(nonce: string): string {
     supabaseOrigin,
     supabaseOrigin?.replace(/^https:/, "wss:"),
     pulseOrigin,
+    // photos of linked albums, fetched to be downloaded (PhotoDownload)
+    process.env.EXTERNAL_GALLERY_URL ?? "https://jqrgwtsnpnxtldncpnby.supabase.co",
     // Whole-page machine translation for EN/FR (components/layout/AutoTranslate.tsx)
     "https://translate.googleapis.com",
     "https://translate-pa.googleapis.com",

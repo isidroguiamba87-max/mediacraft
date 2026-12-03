@@ -10,6 +10,8 @@
  * (see components/events/tabs/QA.tsx for the client that polls it).
  */
 import { createClient } from "@/lib/supabase/server";
+import { getExternalAlbum } from "@/lib/gallery/external";
+import { listGalleryLinks } from "@/lib/gallery/links";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { getEvent } from "@/lib/pulse/endpoints";
 import { latestScheduleEnd } from "@/lib/utils";
@@ -40,6 +42,8 @@ export interface EventGalleryItem {
   id: string;
   type: "image" | "video";
   storageUrl: string | null;
+  /** Small version for grids — only photos from a linked album have one. */
+  thumbUrl?: string | null;
   externalVideoUrl: string | null;
   caption: string | null;
   dayOrSession: string | null;
@@ -130,6 +134,12 @@ export async function getEventPlacements(eventIds: string[]): Promise<Map<string
  * sorted the way the admin ordered them) — falls back to an empty list
  * rather than crashing, same reasoning as getEventNews. */
 export async function getEventGallery(eventId: string): Promise<EventGalleryItem[]> {
+  const [own, links] = await Promise.all([getOwnEventGallery(eventId), listGalleryLinks()]);
+  const link = links.find((l) => l.eventId === eventId);
+  return link ? [...own, ...(await getExternalAlbum(link.albumSlug))] : own;
+}
+
+async function getOwnEventGallery(eventId: string): Promise<EventGalleryItem[]> {
   if (!isSupabaseConfigured) return [];
 
   try {

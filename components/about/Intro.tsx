@@ -30,7 +30,7 @@ export function Intro() {
               </span>
             </h3>
 
-            <div className="mt-5 flex flex-col gap-4 px-2 font-body text-sm leading-relaxed font-semibold sm:px-5 sm:text-base xl:text-sm xl:leading-snug 2xl:text-base">
+            <div className="mt-5 flex flex-col gap-4 px-2 text-justify font-body text-sm leading-relaxed font-semibold hyphens-auto sm:px-5 sm:text-base xl:text-sm xl:leading-snug 2xl:text-base">
               {paragraphs.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
@@ -42,7 +42,7 @@ export function Intro() {
                   <p className="font-body text-sm leading-tight font-extrabold tracking-wide uppercase sm:text-base xl:text-sm 2xl:text-base">
                     {a.title}
                   </p>
-                  <p className="mt-1 font-body text-sm leading-snug text-white/90 sm:text-base xl:text-sm 2xl:text-base">{a.text}</p>
+                  <p className="mt-1 text-justify font-body text-sm leading-snug text-white/90 hyphens-auto sm:text-base xl:text-sm 2xl:text-base">{a.text}</p>
                 </li>
               ))}
             </ul>
