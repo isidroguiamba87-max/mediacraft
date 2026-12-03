@@ -3,7 +3,6 @@ import { Link } from "@/config/i18n";
 import { Nav } from "./Nav";
 import { FollowMenu } from "./FollowMenu";
 import { LangSwitcher } from "./LangSwitcher";
-import { HeroVideoReplayButton } from "./HeroVideoReplayButton";
 
 export function Header() {
   return (
@@ -32,7 +31,6 @@ export function Header() {
         </div>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <HeroVideoReplayButton />
           <FollowMenu />
           <LangSwitcher />
         </div>

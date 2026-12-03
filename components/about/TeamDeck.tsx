@@ -220,7 +220,9 @@ export function TeamDeck() {
                         </div>
                       )}
                     </div>
-                    <div className="px-3 py-2 text-center sm:py-2.5">
+                    {/* the white label overlaps the photo with rounded top corners
+                        (client design 2026-12-03) */}
+                    <div className="relative -mt-4 rounded-t-2xl bg-white px-3 py-2.5 text-center sm:py-3">
                       <b className="block truncate font-body text-base leading-tight font-medium text-brand-red sm:text-xl">
                         {m.name}
                       </b>

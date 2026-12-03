@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/config/i18n";
 import { formatEventLocation } from "@/lib/utils";
@@ -15,6 +16,7 @@ export function EventTile({
   caption: captionOverride,
   tone = "red",
   nameOnly = false,
+  badge,
 }: {
   event: PulseEvent;
   /** Replaces the "place | dates" line (Comunicação: its channels). */
@@ -23,6 +25,9 @@ export function EventTile({
   /** Reputação cards (client mock 2026-11-29): just the client's name,
    * up to two lines, no "place | dates" line. */
   nameOnly?: boolean;
+  /** Category pill above the title (/eventos, client design 2026-12-03);
+   * the Media Craft logo then stands in for a missing cover. */
+  badge?: string;
 }) {
   const locale = useLocale();
   const t = useTranslations("events");
@@ -39,6 +44,15 @@ export function EventTile({
       className="group flex flex-col overflow-hidden rounded-[1.25rem] bg-white shadow-[0_6px_18px_rgba(0,0,0,0.35)] transition-shadow duration-300 hover:shadow-[0_10px_28px_rgba(0,0,0,0.42)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-red"
     >
       <div className="relative aspect-[9/5] overflow-hidden bg-brand-navy">
+        {badge && (
+          <Image
+            src="/logo/logo.png"
+            alt=""
+            width={3914}
+            height={1138}
+            className="absolute top-1/2 left-1/2 h-auto w-1/3 -translate-x-1/2 -translate-y-1/2 opacity-30"
+          />
+        )}
         {event.coverUrl && (
           <CoverImage
             src={event.coverUrl}
@@ -49,6 +63,15 @@ export function EventTile({
         )}
       </div>
       <div className={nameOnly ? "flex min-h-[4.75rem] items-center px-4 py-3 sm:px-5" : "px-5 pt-3 pb-4 sm:px-5"}>
+        {badge && (
+          <span
+            className={`mb-2 inline-block rounded-full px-3 py-0.5 font-body text-xs font-bold text-white ${
+              tone === "gold" ? "bg-[#D4962B]" : tone === "navy" ? "bg-brand-navy" : "bg-brand-red"
+            }`}
+          >
+            {badge}
+          </span>
+        )}
         <h3
           className={`${nameOnly ? "line-clamp-2 sm:text-lg" : "truncate sm:text-xl"} font-body text-lg leading-tight font-bold tracking-tight uppercase ${
             tone === "gold" ? "text-[#D4962B]" : tone === "navy" ? "text-brand-navy" : "text-brand-red"

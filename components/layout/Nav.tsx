@@ -9,8 +9,8 @@ import { cn } from "@/lib/utils";
 const SPY_IDS = Object.keys(sectionNav);
 
 /**
- * One-page nav (2026-11-11): Início · Sobre Nós · Serviços · Eventos ·
- * Galeria · Contacto (client design 2026-12-02), all anchors on the home page (smooth scroll + header offset come from CSS —
+ * One-page nav (2026-11-11): Início · Serviços · Eventos · Galeria ·
+ * Sobre Nós · Contactos (client order 2026-12-03), all anchors on the home page (smooth scroll + header offset come from CSS —
  * `scroll-behavior` on <html>, `scroll-mt-20` on each section). On the home
  * page the link of the section in view is highlighted (scroll-spy); on any
  * other page (an event) "Início" stays lit.
@@ -19,7 +19,7 @@ export function Nav({ className }: { className?: string }) {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const section = useActiveSection(SPY_IDS);
-  const activeKey = section ? sectionNav[section] : pathname === "/" ? "home" : pathname === "/servicos" ? "services" : null;
+  const activeKey = section ? sectionNav[section] : pathname === "/" ? "home" : pathname === "/servicos" ? "services" : pathname === "/eventos" ? "events" : null;
 
   return (
     <nav className={cn("flex items-center gap-1.5 xl:gap-3", className)}>

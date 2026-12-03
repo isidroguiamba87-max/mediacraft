@@ -5,8 +5,9 @@ import type { Locale } from "@/config/i18n";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { EventTile } from "@/components/events/EventTile";
-import { EventYearFilter } from "@/components/events/EventYearFilter";
+import { AllEvents } from "@/components/events/AllEvents";
+import { EventsBanner } from "@/components/events/EventsBanner";
+import { getEventPlacements } from "@/lib/bff";
 import { earliestScheduleDate } from "@/lib/utils";
 import type { PulseEvent } from "@/lib/pulse/types";
 
@@ -50,64 +51,46 @@ export async function generateMetadata({
 
 interface EventsPageProps {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ ano?: string }>;
 }
 
-export default async function EventsPage({ params, searchParams }: EventsPageProps) {
+/** "Ver todos os eventos" (client design 2026-12-03): every event of the
+ * company, whatever its category (set in the admin's "Visual do Evento"). */
+export default async function EventsPage({ params }: EventsPageProps) {
   const { locale } = await params;
-  const { ano } = await searchParams;
   setRequestLocale(locale);
 
   const [t, tNav] = await Promise.all([getTranslations("events"), getTranslations("nav")]);
   const { events, usedFallback } = await getPublicEvents({});
+  const placements = await getEventPlacements(events.map((e) => e.id));
+  const items = byRecent(events).map((event) => {
+    const placement = placements.get(event.id);
+    return {
+      // the admin's cover wins, same as on the home page
+      event: placement?.coverImageUrl ? { ...event, coverUrl: placement.coverImageUrl } : event,
+      year: startTime(event).getFullYear(),
+      channels: placement?.channels ?? null,
+      category: placement?.category ?? ("evento" as const),
+    };
+  });
 
-  // Filter options: the last four years, plus any older year an event
+  // Filter options: the last four years, plus any other year an event
   // actually falls in — newest first.
   const thisYear = new Date().getFullYear();
   const years = [
-    ...new Set([
-      thisYear,
-      thisYear - 1,
-      thisYear - 2,
-      thisYear - 3,
-      ...events.map((e) => startTime(e).getFullYear()),
-    ]),
+    ...new Set([thisYear, thisYear - 1, thisYear - 2, thisYear - 3, ...items.map((i) => i.year)]),
   ].sort((a, b) => b - a);
-
-  const year = ano && /^\d{4}$/.test(ano) ? Number(ano) : null;
-  const visible = byRecent(
-    year ? events.filter((e) => startTime(e).getFullYear() === year) : events,
-  );
 
   return (
     <div className="bg-white">
-      <div className="mx-auto max-w-container px-6 py-14 sm:py-20 lg:px-10">
+      <div className="mx-auto max-w-container px-6 pt-5 pb-14 sm:pt-6 sm:pb-20 lg:px-10">
         <JsonLd data={breadcrumbSchema(locale as Locale, [{ name: tNav("events"), path: "/eventos" }])} />
-
-        <div className="flex flex-wrap items-center justify-between gap-6">
-          <h1 className="inline-block border-b-2 border-brand-red pb-0.5 font-body text-4xl leading-none font-bold tracking-tight text-brand-navy uppercase sm:text-5xl">
-            {tNav("events")}
-          </h1>
-          <EventYearFilter years={years} />
-        </div>
-
+        <EventsBanner />
         {usedFallback && (
           <p className="mt-6 rounded-brand border border-line bg-paper-2 px-4 py-3 text-sm text-slate">
             {t("offline")}
           </p>
         )}
-
-        {visible.length > 0 ? (
-          <ul className="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 sm:mt-12 sm:grid-cols-2 sm:gap-y-14 lg:grid-cols-3">
-            {visible.map((event) => (
-              <li key={event.id}>
-                <EventTile event={event} />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="mt-12 text-sm text-slate">{t("empty")}</p>
-        )}
+        <AllEvents items={items} years={years} />
       </div>
     </div>
   );

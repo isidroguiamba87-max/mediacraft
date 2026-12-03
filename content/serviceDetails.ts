@@ -10,26 +10,26 @@ import type { PillarDetail } from "./pillarDetails";
  * machine translation (components/layout/AutoTranslate.tsx).
  */
 export const serviceDetails: Record<string, PillarDetail> = {
+  // client text 2026-12-03
   events: {
-    title: "01. Conferências, Eventos & Plataformas de Diálogo",
-    intro: [],
+    title: "01. Eventos corporativos e plataformas de influência",
+    intro: [
+      "Um evento começa a comunicar antes de alguém subir ao palco. Quem a organização consegue reunir, o lugar que ocupa no debate e a qualidade da experiência que proporciona aos participantes dizem muito sobre a sua posição no sector.",
+      "A Media Craft Mozambique concebe e produz conferências, fóruns sectoriais, mesas-redondas executivas, encontros institucionais e experiências de marca. Trabalhamos com organizações que querem dar visibilidade a uma prioridade, afirmar a sua liderança num tema ou aprofundar relações com os interlocutores que podem dar-lhe seguimento.",
+    ],
     outro: [],
     sections: [
       {
-        title: "Concepção e Organização de Eventos",
-        text: "Desenvolvemos e organizamos conferências, fóruns, seminários, congressos e eventos institucionais, assegurando todas as etapas do processo, desde a definição do conceito até à sua concretização. Cada iniciativa é estruturada de acordo com os objectivos, o público-alvo e a dimensão do evento.",
+        title: "Convocação estratégica e influência institucional",
+        text: "Definimos com o cliente a agenda do encontro, mapeamos os interlocutores e articulamos a participação de decisores, empresas, instituições públicas e parceiros. O nosso conhecimento do contexto moçambicano orienta a escolha do formato. Um fórum público pode dar projecção a uma prioridade sectorial. Uma mesa-redonda reservada ou uma reunião bilateral pode criar espaço para discutir uma proposta concreta ou explorar uma parceria.",
       },
       {
-        title: "Plataformas de Diálogo e Conhecimento",
-        text: "Criamos e dinamizamos plataformas de diálogo que promovem a partilha de experiências, a reflexão e o intercâmbio de conhecimento entre diferentes sectores. Facilitamos encontros entre instituições, empresas, especialistas e parceiros, incentivando a construção de ideias e soluções conjuntas.",
+        title: "Experiência dos participantes e produção executiva",
+        text: "Desenhamos a experiência desde o convite até à participação no encontro. O acolhimento, o protocolo, a cenografia e a realização audiovisual são pensados em função do que as pessoas precisam de ver, ouvir e fazer. Isso pode passar por acompanhar uma demonstração, intervir num debate ou encontrar um interlocutor numa conversa reservada.",
       },
       {
-        title: "Produção e Coordenação de Eventos",
-        text: "Asseguramos a gestão técnica, logística, protocolar e operacional de eventos, garantindo uma coordenação integrada de todos os elementos envolvidos. Acompanhamos cada fase da produção, desde a preparação dos espaços e gestão de participantes até à execução e avaliação final.",
-      },
-      {
-        title: "Networking e Parcerias Estratégicas",
-        text: "Promovemos experiências e oportunidades de relacionamento que aproximam organizações, empresas, instituições e profissionais de diferentes áreas. Desenvolvemos iniciativas que facilitam a criação de parcerias, o estabelecimento de contactos estratégicos e o fortalecimento das relações institucionais e comerciais.",
+        title: "Comunicação e seguimento",
+        text: "Desenvolvemos a narrativa do encontro, preparamos oradores e porta-vozes e coordenamos a cobertura mediática e os conteúdos. Quando o mandato inclui seguimento, produzimos sínteses para decisores, documentamos os compromissos assumidos e identificamos as relações e oportunidades que merecem continuidade.",
       },
     ],
   },
@@ -79,26 +79,30 @@ export const serviceDetails: Record<string, PillarDetail> = {
       },
     ],
   },
+  // client text 2026-12-03
   communication: {
-    title: "04. Comunicação Estratégica & Institucional",
-    intro: [],
+    title: "04. Comunicação estratégica e influência",
+    intro: [
+      "Anunciar um investimento, conduzir uma mudança institucional ou responder a um tema sensível exige uma posição clara e uma leitura cuidada do contexto. A Media Craft Mozambique trabalha com empresas, instituições públicas e organizações de desenvolvimento na definição dessa posição e na execução da comunicação que a sustenta.",
+      "O nosso conhecimento de Moçambique orienta esse trabalho. Analisamos como uma decisão pode ser recebida, quem precisa de ser envolvido e que relações devem ser estabelecidas ou aprofundadas para que uma agenda avance.",
+    ],
     outro: [],
     sections: [
       {
-        title: "Planeamento e Estratégia de Comunicação",
-        text: "Desenvolvemos planos e estratégias de comunicação alinhados com a missão, visão e objectivos de cada organização. Identificamos públicos prioritários, definimos mensagens-chave e seleccionamos os canais mais adequados para garantir uma comunicação coerente, estruturada e orientada para resultados.",
+        title: "Posicionamento",
+        text: "Definimos o posicionamento de organizações e lideranças e desenvolvemos a narrativa que o sustenta. Apoiamos a preparação de porta-vozes, a comunicação de decisões e a gestão de temas sensíveis que possam afectar a reputação ou a confiança na instituição.",
       },
       {
-        title: "Assessoria de Imprensa e Relações Públicas",
-        text: "Prestamos serviços de assessoria de imprensa e relações públicas, apoiando organizações na gestão do relacionamento com os órgãos de comunicação social e outros públicos estratégicos. Desenvolvemos comunicados, notas de imprensa, entrevistas e iniciativas de relacionamento que reforçam a visibilidade e credibilidade institucional.",
+        title: "Relações institucionais e envolvimento de stakeholders",
+        text: "Identificamos os interlocutores relevantes, analisamos os seus interesses e preparamos a relação com decisores públicos, empresas, associações sectoriais, parceiros de desenvolvimento e comunidades. Quando uma agenda exige a participação de várias instituições, estruturamos o diálogo e apoiamos a construção de pontos de entendimento.",
       },
       {
-        title: "Gestão de Imagem e Reputação Institucional",
-        text: "Apoiamos empresas e instituições na construção, valorização e protecção da sua identidade e reputação. Desenvolvemos estratégias de posicionamento e comunicação que promovem o reconhecimento institucional, fortalecem a confiança dos públicos e contribuem para uma imagem consistente.",
+        title: "Media, conteúdos e campanhas",
+        text: "Desenvolvemos estratégias de relações com a imprensa, produzimos conteúdos editoriais e audiovisuais e implementamos campanhas de comunicação e mobilização pública. A escolha dos canais e formatos depende do que cada público precisa de compreender e da forma como pode participar.",
       },
       {
-        title: "Comunicação Interna, Externa e de Crise",
-        text: "Desenvolvemos soluções de comunicação que facilitam a circulação de informação e fortalecem o relacionamento entre as organizações e os seus diferentes públicos. Apoiamos igualmente a preparação de estratégias de resposta a situações sensíveis, contribuindo para uma gestão responsável da informação e da reputação institucional.",
+        title: "Implementação e acompanhamento",
+        text: "Coordenamos programas de comunicação da definição da estratégia à execução. Conforme o mandato, o trabalho pode incluir uma campanha pública, uma consulta a parceiros ou um encontro com decisores. Acompanhamos a resposta dos públicos e ajustamos a execução à medida que o contexto evolui.",
       },
     ],
   },
