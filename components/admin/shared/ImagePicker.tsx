@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
+import { toast } from "sonner";
+import { assertValidImageUpload, IMAGE_ACCEPT } from "@/lib/uploadValidation";
 
 interface ImagePreview {
   url: string;
@@ -50,7 +52,15 @@ export function ImagePicker({ inputId }: { inputId: string }) {
   }
 
   function onPick(picked: FileList | null) {
-    const incoming = Array.from(picked ?? []);
+    const incoming = Array.from(picked ?? []).filter((f) => {
+      try {
+        assertValidImageUpload(f);
+        return true;
+      } catch (err) {
+        if (err instanceof Error) toast.error(err.message);
+        return false;
+      }
+    });
     const existingKeys = new Set(files.map(fileKey));
     const merged = [...files, ...incoming.filter((f) => !existingKeys.has(fileKey(f)))];
     applyFiles(merged);
@@ -67,12 +77,14 @@ export function ImagePicker({ inputId }: { inputId: string }) {
         id={inputId}
         name="files"
         type="file"
-        accept="image/*"
+        accept={IMAGE_ACCEPT}
         multiple
         required={files.length === 0}
         onChange={(e) => onPick(e.target.files)}
         className="h-11 w-full rounded-brand border border-line bg-paper px-4 text-sm text-ink outline-none transition-colors focus-visible:border-brand-red"
       />
+
+      <p className="mt-1 text-xs text-slate">JPG, PNG, WEBP, GIF ou AVIF, até 25MB cada.</p>
 
       {previews.length > 0 && (
         <>

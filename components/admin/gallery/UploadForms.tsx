@@ -117,10 +117,15 @@ export function UploadForms({ events }: { events: UploadEvent[] }) {
           action={async (formData) => {
             try {
               await replaceFileFields(formData, "files");
-              await uploadImagesAction(formData);
+              const { uploaded, failed } = await uploadImagesAction(formData);
               imageFormRef.current?.reset();
               setImagePickerKey((k) => k + 1);
-              toast.success("Imagens carregadas com sucesso!");
+              if (uploaded > 0) toast.success(uploaded === 1 ? "1 imagem carregada." : `${uploaded} imagens carregadas.`);
+              if (failed > 0)
+                toast.error(
+                  `${failed === 1 ? "1 imagem falhou" : `${failed} imagens falharam`}. Confirma que são JPG, PNG, WEBP, GIF ou AVIF e tenta de novo.`,
+                  { duration: 10000 },
+                );
             } catch (err) {
               toast.error(err instanceof Error ? err.message : "Não foi possível carregar as imagens.");
             }

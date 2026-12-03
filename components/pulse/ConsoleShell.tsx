@@ -62,7 +62,7 @@ export function ConsoleShell({ onExit }: { onExit: () => void }) {
           <span className="rounded-md bg-brand-navy px-2 py-1.5">
             <Image
               src="/logo/logo.png"
-              alt="Media Craft"
+              alt="Media Craft Mozambique"
               width={3914}
               height={1138}
               className="h-4 w-auto"

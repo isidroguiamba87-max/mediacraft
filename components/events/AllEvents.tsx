@@ -64,7 +64,10 @@ export function AllEvents({ items, years }: { items: AllEventsItem[]; years: num
               row of pills (client 2026-12-03) */}
           <button
             type="button"
-            onClick={() => setCategory(next?.id ?? "")}
+            onClick={() => {
+              setCategory(next?.id ?? "");
+              setYear("");
+            }}
             className={cn(
               "inline-flex items-center gap-2 rounded-full border-2 bg-white px-3 py-1 font-body text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red sm:hidden",
               next?.outline ?? CATEGORIES[0].outline,
@@ -88,7 +91,15 @@ export function AllEvents({ items, years }: { items: AllEventsItem[]; years: num
       </div>
 
       <div role="group" aria-label={t("filters.category")} className="mt-5 hidden flex-wrap gap-3 sm:flex">
-        <button type="button" aria-pressed={!category} onClick={() => setCategory("")} className={pill(!category, CATEGORIES[0].fill)}>
+        <button
+          type="button"
+          aria-pressed={!category}
+          onClick={() => {
+            setCategory("");
+            setYear("");
+          }}
+          className={pill(!category, CATEGORIES[0].fill)}
+        >
           {t("filters.all")}
         </button>
         {CATEGORIES.map((c) => (
@@ -96,7 +107,10 @@ export function AllEvents({ items, years }: { items: AllEventsItem[]; years: num
             key={c.id}
             type="button"
             aria-pressed={category === c.id}
-            onClick={() => setCategory(c.id)}
+            onClick={() => {
+              setCategory(c.id);
+              setYear("");
+            }}
             className={pill(category === c.id, c.fill)}
           >
             <span aria-hidden className={cn("h-2.5 w-2.5 rounded-full", category === c.id ? "bg-white" : c.dot)} />

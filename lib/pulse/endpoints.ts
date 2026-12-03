@@ -41,7 +41,7 @@ function mockDates(...isoDates: string[]) {
   }));
 }
 
-const MOCK_ORGANIZED_BY = { name: "Media Craft" };
+const MOCK_ORGANIZED_BY = { name: "Media Craft Mozambique" };
 
 const MOCK_EVENTS: PulseEvent[] = [
   {

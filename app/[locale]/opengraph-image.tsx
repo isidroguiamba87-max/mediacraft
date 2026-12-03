@@ -36,7 +36,7 @@ export default function OpengraphImage() {
             marginBottom: 40,
           }}
         />
-        <div style={{ display: "flex", fontSize: 96, fontWeight: 700, color: "#FFFFFF" }}>
+        <div style={{ display: "flex", fontSize: 80, fontWeight: 700, color: "#FFFFFF" }}>
           {siteConfig.name}
         </div>
         <div style={{ display: "flex", fontSize: 36, color: "#E5E7EB", marginTop: 24 }}>

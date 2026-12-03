@@ -1,7 +1,7 @@
 {
   "meta": {
     "services": {
-      "title": "Services — Media Craft",
+      "title": "Services",
       "description": "Conferences and events, content and media, campaigns, strategic communication and project implementation in Mozambique."
     },
     "home": {
@@ -9,28 +9,28 @@
       "description": "Media Craft Mozambique is a leading Mozambican company in strategic communication, reputation management and corporate events."
     },
     "events": {
-      "title": "Events — Media Craft",
-      "description": "Discover the corporate events organized by Media Craft: conferences, forums and gatherings connecting brands, media and the public."
+      "title": "Events",
+      "description": "Discover the corporate events organized by Media Craft Mozambique: conferences, forums and gatherings connecting brands, media and the public."
     },
     "about": {
-      "title": "About Us — Media Craft",
+      "title": "About Us",
       "description": "Mission, vision, values and the team behind Media Craft Mozambique."
     },
     "contact": {
-      "title": "Contact — Media Craft",
-      "description": "Get in touch with the Media Craft team. Office in Maputo, Mozambique."
+      "title": "Contact",
+      "description": "Get in touch with the Media Craft Mozambique team. Office in Maputo, Mozambique."
     },
     "privacyPolicy": {
-      "title": "Privacy Policy — Media Craft",
+      "title": "Privacy Policy",
       "description": "How Media Craft Mozambique collects, uses and protects your personal data."
     },
     "termsOfUse": {
-      "title": "Terms of Use — Media Craft",
+      "title": "Terms of Use",
       "description": "Terms and conditions for using the Media Craft Mozambique website and services."
     },
-    "keywords": "Strategic communication, Media Craft, corporate events, reputation management, public relations, Mozambique",
+    "keywords": "Strategic communication, Media Craft Mozambique, corporate events, reputation management, public relations, Mozambique",
     "galeria": {
-      "title": "Gallery — Media Craft",
+      "title": "Gallery",
       "description": "Photos and videos from every Media Craft Mozambique event."
     }
   },
@@ -47,7 +47,7 @@
     "communication": "Communication"
   },
   "showcase": {
-    "metaTitle": "Visual demo — Media Craft",
+    "metaTitle": "Visual demo",
     "pillars": [
       "Strategic communication and influence",
       "Reputation",
@@ -59,7 +59,7 @@
       "We conceive and deliver conferences, forums and events that bring institutions, companies and decision-makers together. From defining the concept to production and following up on results, we combine content, communication and execution to create spaces for dialogue, relationships and business development."
     ],
     "trust": "+70 partners · +5000 attendees · +15 countries",
-    "numbersEyebrow": "Media Craft in numbers",
+    "numbersEyebrow": "Media Craft Mozambique in numbers",
     "numbersTitle": "Impact you can measure in results.",
     "numbersViewAll": "View all",
     "flagship": {
@@ -118,7 +118,7 @@
     "banner": {
       "title": "Strategic communication. Reputation. Corporate events.",
       "text": "We combine advice, creativity and delivery capacity to help companies and institutions communicate, engage their audiences and bring initiatives to life in Mozambique.",
-      "cta": "Meet Media Craft"
+      "cta": "Meet Media Craft Mozambique"
     },
     "previous": "Previous theme",
     "next": "Next theme"
@@ -252,7 +252,7 @@
       "summary": [
         "Media Craft Mozambique grew out of the experience of Linda Fernando and Vanessa Cadir in communication, media, institutional relations and project management.",
         "With different backgrounds and a shared vision, the founders brought their skills together to build a company able to combine strategic thinking, content production and on-the-ground delivery.",
-        "That path took shape through work with public institutions, companies, international organisations and sector platforms. Today, Media Craft applies that experience to corporate and institutional communication, reputation management and initiatives that bring different stakeholders together around common goals."
+        "That path took shape through work with public institutions, companies, international organisations and sector platforms. Today, Media Craft Mozambique applies that experience to corporate and institutional communication, reputation management and initiatives that bring different stakeholders together around common goals."
       ],
       "knowMore": "Learn more",
       "showLess": "Show less"
@@ -358,7 +358,7 @@
       "reputation": "Reputation & Positioning",
       "communication": "Strategic communication and influence"
     },
-    "bannerText": "Discover Media Craft’s corporate events, communication programmes and reputation projects.",
+    "bannerText": "Discover Media Craft Mozambique’s corporate events, communication programmes and reputation projects.",
     "viewAll": "View all events",
     "categories": {
       "events": "Corporate events",
@@ -402,6 +402,7 @@
     "speakersOthers": "Other speakers",
     "libraryEmpty": "No materials available yet.",
     "libraryView": "View",
+    "photoDownloadFailed": "Download failed. Try another format.",
     "libraryDownload": "Download",
     "libraryUnavailable": "Temporarily unavailable",
     "libraryCodeTitle": "Have a ticket code?",
@@ -517,7 +518,7 @@
   "contact": {
     "eyebrow": "Get in touch",
     "title": "Let's build the next event.",
-    "subtitle": "Have an event to organize or want to know more about Media Craft? Get in touch.",
+    "subtitle": "Have an event to organize or want to know more about Media Craft Mozambique? Get in touch.",
     "form": {
       "name": "Name",
       "email": "Email",
@@ -554,7 +555,7 @@
       "emailAddr": "Email address",
       "hours": "Working hours",
       "hoursValue": "Mon – Fri: 8:00 – 17:00",
-      "mapTitle": "Map of the Media Craft office"
+      "mapTitle": "Map of the Media Craft Mozambique office"
     },
     "pageTitle": "Contact"
   },
@@ -608,7 +609,7 @@
     "rated": "Panel rated"
   },
   "pulse": {
-    "demoBar": "DEMO · Simulation of the Pulse console for the Media Craft institutional website",
+    "demoBar": "DEMO · Simulation of the Pulse console for the Media Craft Mozambique institutional website",
     "login": {
       "title": "Sign in to Pulse",
       "subtitle": "Authentication via a Pulse account (Participant).",
@@ -851,7 +852,7 @@
       },
       {
         "title": "Who we share data with",
-        "body": "Pulse processes event registration and ticketing data on behalf of Media Craft; see Pulse's own privacy policy for how it handles that data. The site's data and content, including the admin panel, are hosted by Supabase; the website itself runs on Vercel's infrastructure. None of these companies uses your data for their own advertising purposes. We never sell or rent your data to third parties."
+        "body": "Pulse processes event registration and ticketing data on behalf of Media Craft Mozambique; see Pulse's own privacy policy for how it handles that data. The site's data and content, including the admin panel, are hosted by Supabase; the website itself runs on Vercel's infrastructure. None of these companies uses your data for their own advertising purposes. We never sell or rent your data to third parties."
       },
       {
         "title": "Cookies",
@@ -894,19 +895,19 @@
       },
       {
         "title": "Content and intellectual property",
-        "body": "The text, images, videos and Media Craft brand on this site are the property of Media Craft Mozambique or used with permission, and may not be copied or reused without our prior consent."
+        "body": "The text, images, videos and Media Craft Mozambique brand on this site are the property of Media Craft Mozambique or used with permission, and may not be copied or reused without our prior consent."
       },
       {
         "title": "Events and ticketing",
-        "body": "Event registration and ticket purchases are processed by Pulse, an independent event management platform. By reserving a ticket, you're also accepting Pulse's own terms for that process. Media Craft is not responsible for technical failures of the Pulse platform."
+        "body": "Event registration and ticket purchases are processed by Pulse, an independent event management platform. By reserving a ticket, you're also accepting Pulse's own terms for that process. Media Craft Mozambique is not responsible for technical failures of the Pulse platform."
       },
       {
         "title": "Administrator account",
-        "body": "The admin panel is for the exclusive use of Media Craft staff, protected by authentication and two-factor verification. Attempting to access it without authorization is prohibited."
+        "body": "The admin panel is for the exclusive use of Media Craft Mozambique staff, protected by authentication and two-factor verification. Attempting to access it without authorization is prohibited."
       },
       {
         "title": "Limitation of liability",
-        "body": "We do our best to keep the site accurate and available, but we don't guarantee it will always be free of errors or interruptions. Media Craft isn't liable for damages resulting from use of the site, to the extent permitted by law."
+        "body": "We do our best to keep the site accurate and available, but we don't guarantee it will always be free of errors or interruptions. Media Craft Mozambique isn't liable for damages resulting from use of the site, to the extent permitted by law."
       },
       {
         "title": "Changes to these terms",

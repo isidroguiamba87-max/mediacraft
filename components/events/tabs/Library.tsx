@@ -42,7 +42,7 @@ function toDisplayItems(materials: PulseMaterial[], eventId: string, qrCode: str
     // viewer, which fetches the file itself — so never for code-locked
     // files: the participant's ticket code must not leave the site.
     const viewable =
-      kind === "PDF" || /^image\/(png|jpeg|webp)$/.test(m.type ?? "") || (office && !qrCode);
+      kind === "PDF" || /^image\/(png|jpe?g|webp|gif|avif)$/.test(m.type ?? "") || (office && !qrCode);
     return {
       id: m.id,
       name: title || kind,

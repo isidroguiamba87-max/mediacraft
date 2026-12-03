@@ -8,6 +8,24 @@
  * lib/supabase/mediaUpload.ts. */
 export const TEMP_UPLOAD_PREFIX = "tmp/";
 
+/** Image types the admin can send. Listed one by one (not "image/*") so an
+ * iPhone converts its HEIC photos to JPG by itself when they're picked. */
+export const IMAGE_ACCEPT =
+  "image/jpeg,image/png,image/webp,image/gif,image/avif,.jpg,.jpeg,.jfif,.png,.webp,.gif,.avif";
+export const MAX_IMAGE_BYTES = 25 * 1024 * 1024;
+const ALLOWED_IMAGE_EXTENSIONS = new Set(["jpg", "jpeg", "jfif", "png", "webp", "gif", "avif"]);
+
+/** Extension and size, before the upload — the real check (decoding the
+ * bytes) is the server's, in lib/supabase/mediaUpload.ts. */
+export function assertValidImageUpload(file: File): void {
+  if (file.size === 0) return;
+  if (file.size > MAX_IMAGE_BYTES) throw new Error(`A imagem "${file.name}" excede o limite de 25MB.`);
+  const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+  if (!ALLOWED_IMAGE_EXTENSIONS.has(ext)) {
+    throw new Error(`A imagem "${file.name}" não é aceite. Usa JPG, PNG, WEBP, GIF ou AVIF.`);
+  }
+}
+
 export const MAX_PDF_BYTES = 25 * 1024 * 1024;
 
 /** The programme PDF (admin "Visual do Evento") — extension, declared type

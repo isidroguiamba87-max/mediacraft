@@ -37,7 +37,7 @@ export function EventTopBar({ logoUrl, title }: { logoUrl: string | null; title:
             </>
           ) : (
             <span className="rounded-lg bg-brand-navy px-3 py-2">
-              <Image src="/logo/logo.png" alt="Media Craft" width={3914} height={1138} className="h-6 w-auto" />
+              <Image src="/logo/logo.png" alt="Media Craft Mozambique" width={3914} height={1138} className="h-6 w-auto" />
             </span>
           )}
         </Link>

@@ -10,7 +10,7 @@ import {
   clearEventOverrideAction,
 } from "@/app/admin/(protected)/eventos/actions";
 import { replaceFileField } from "@/lib/supabase/clientUpload";
-import { assertValidPdfUpload } from "@/lib/uploadValidation";
+import { assertValidImageUpload, assertValidPdfUpload, IMAGE_ACCEPT } from "@/lib/uploadValidation";
 import type { AdminEventOverride } from "@/lib/supabase/eventOverrides";
 
 const inputClass =
@@ -99,6 +99,10 @@ export function EventVisualForm({
     <form
       action={async (formData) => {
         try {
+          for (const field of ["cover", "logo"]) {
+            const image = formData.get(field);
+            if (image instanceof File) assertValidImageUpload(image);
+          }
           await replaceFileField(formData, "cover");
           await replaceFileField(formData, "logo");
           const pdf = formData.get("programPdf");
@@ -112,7 +116,7 @@ export function EventVisualForm({
           toast.success("Alterações guardadas com sucesso!");
         } catch (err) {
           toast.error(
-            err instanceof Error && /PDF/.test(err.message) ? err.message : "Não foi possível guardar as alterações.",
+            err instanceof Error && /PDF|imagem/.test(err.message) ? err.message : "Não foi possível guardar as alterações.",
           );
         }
       }}
@@ -197,14 +201,14 @@ export function EventVisualForm({
           <label className={labelClass} htmlFor="cover">
             Nova imagem de capa
           </label>
-          <input id="cover" name="cover" type="file" accept="image/*" className={inputClass} />
+          <input id="cover" name="cover" type="file" accept={IMAGE_ACCEPT} className={inputClass} />
         </div>
       </div>
 
       <div className="rounded-brand border border-line bg-paper p-5">
         <h2 className="font-display text-lg text-brand-navy">Logótipo e tema</h2>
         <p className="mt-1 text-sm text-slate">
-          O logótipo aparece na barra de cima da página do evento (no lugar do da Media Craft). O tema aparece por
+          O logótipo aparece na barra de cima da página do evento (no lugar do da Media Craft Mozambique). O tema aparece por
           baixo do nome do evento, na primeira tela.
         </p>
 
@@ -223,7 +227,7 @@ export function EventVisualForm({
           <label className={labelClass} htmlFor="logo">
             {override?.logoUrl ? "Novo logótipo" : "Logótipo do evento"} (PNG com fundo transparente, de preferência)
           </label>
-          <input id="logo" name="logo" type="file" accept="image/*" className={inputClass} />
+          <input id="logo" name="logo" type="file" accept={IMAGE_ACCEPT} className={inputClass} />
         </div>
 
         <div className="mt-4">
@@ -451,7 +455,7 @@ export function EventVisualForm({
         <h2 className="font-display text-lg text-brand-navy">Jogo de cores</h2>
         <p className="mt-1 text-sm text-slate">
           Troca o vermelho de destaque do site só na página deste evento (botões, ícones, estados activos).
-          Deixa em branco para usar a cor padrão da Media Craft.
+          Deixa em branco para usar a cor padrão da Media Craft Mozambique.
         </p>
 
         <div className="mt-4 flex items-center gap-3">

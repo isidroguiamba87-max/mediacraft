@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { routing } from "@/config/i18n";
 import { siteConfig } from "@/config/site.config";
 import { getPublicEvents } from "@/lib/pulse/endpoints";
+import { getAllGallery } from "@/lib/bff/gallery";
 
 interface StaticPath {
   path: string;
@@ -47,5 +48,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ? []
     : eventsResult.events.map((e) => entry(`/eventos/${e.id}`, new Date(e.createdAt), "weekly", 0.7));
 
-  return [...staticEntries, ...eventEntries];
+  // Each event's photo album is its own real, unique-content page
+  // (/galeria/[eventId]) — list the ones that actually have published
+  // photos so they're discoverable without relying only on internal links.
+  const galleryItems = await getAllGallery().catch(() => []);
+  const albumIds = [...new Set(galleryItems.map((i) => i.eventId))];
+  const albumEntries = albumIds.map((id) => entry(`/galeria/${id}`, now, "weekly", 0.6));
+
+  return [...staticEntries, ...eventEntries, ...albumEntries];
 }

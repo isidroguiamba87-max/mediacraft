@@ -26,7 +26,7 @@ export function EventTile({
    * up to two lines, no "place | dates" line. */
   nameOnly?: boolean;
   /** Category pill above the title (/eventos, client design 2026-12-03);
-   * the Media Craft logo then stands in for a missing cover. */
+   * the Media Craft Mozambique logo then stands in for a missing cover. */
   badge?: string;
 }) {
   const locale = useLocale();
@@ -44,7 +44,7 @@ export function EventTile({
       className="group flex flex-col overflow-hidden rounded-[1.25rem] bg-white shadow-[0_6px_18px_rgba(0,0,0,0.35)] transition-shadow duration-300 hover:shadow-[0_10px_28px_rgba(0,0,0,0.42)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-red"
     >
       <div className="relative aspect-[9/5] overflow-hidden bg-brand-navy">
-        {badge && (
+        {badge && !event.coverUrl && (
           <Image
             src="/logo/logo.png"
             alt=""

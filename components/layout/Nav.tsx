@@ -1,12 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Link, usePathname } from "@/config/i18n";
-import { mainNav, sectionNav } from "@/config/site.config";
-import { useActiveSection } from "@/hooks/useActiveSection";
+import { Link } from "@/config/i18n";
+import { mainNav } from "@/config/site.config";
+import { useActiveNavKey } from "@/hooks/useActiveNavKey";
 import { cn } from "@/lib/utils";
-
-const SPY_IDS = Object.keys(sectionNav);
 
 /**
  * One-page nav (2026-11-11): Início · Serviços · Eventos · Galeria ·
@@ -17,9 +15,7 @@ const SPY_IDS = Object.keys(sectionNav);
  */
 export function Nav({ className }: { className?: string }) {
   const t = useTranslations("nav");
-  const pathname = usePathname();
-  const section = useActiveSection(SPY_IDS);
-  const activeKey = section ? sectionNav[section] : pathname === "/" ? "home" : pathname === "/servicos" ? "services" : pathname === "/eventos" ? "events" : null;
+  const activeKey = useActiveNavKey();
 
   return (
     <nav className={cn("flex items-center gap-1.5 xl:gap-3", className)}>
