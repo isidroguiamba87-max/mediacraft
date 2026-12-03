@@ -23,10 +23,14 @@ export interface LinkedGallery {
 /** "Galerias ligadas": the admin picks an event and an album of the other
  * photo site; that album then is the event's gallery here. */
 export function LinkedGalleries({
+  view,
   events,
   albums,
   linked,
 }: {
+  /** "form" = connect an event to an album; "event" = the linked photos of
+   * the event that is open. */
+  view: "form" | "event";
   events: { id: string; title: string }[];
   albums: ExternalAlbum[];
   linked: LinkedGallery[];
@@ -49,6 +53,25 @@ export function LinkedGalleries({
         toast.error("Não foi possível guardar.");
       }
     });
+  }
+
+  if (view === "event") {
+    return (
+      <section className="rounded-brand border border-line bg-paper px-5 pb-5">
+        {linked.map((l) => (
+          <LinkedCard
+            key={l.eventId}
+            link={l}
+            pending={pending}
+            onCover={(photoId) => run(() => setLinkedCoverAction(l.eventId, photoId), "Capa do álbum definida.")}
+            onUnlink={() => {
+              if (!confirm(`Desligar a galeria de "${l.eventTitle}"? As fotos não são apagadas do outro site.`)) return;
+              run(() => unlinkGalleryAction(l.eventId), "Galeria desligada.");
+            }}
+          />
+        ))}
+      </section>
+    );
   }
 
   return (
@@ -124,19 +147,6 @@ export function LinkedGalleries({
           </Button>
         </form>
       )}
-
-      {linked.map((l) => (
-        <LinkedCard
-          key={l.eventId}
-          link={l}
-          pending={pending}
-          onCover={(photoId) => run(() => setLinkedCoverAction(l.eventId, photoId), "Capa do álbum definida.")}
-          onUnlink={() => {
-            if (!confirm(`Desligar a galeria de "${l.eventTitle}"? As fotos não são apagadas do outro site.`)) return;
-            run(() => unlinkGalleryAction(l.eventId), "Galeria desligada.");
-          }}
-        />
-      ))}
     </section>
   );
 }
@@ -154,10 +164,10 @@ function LinkedCard({
 }) {
   const [shown, setShown] = useState(COVER_PAGE);
   return (
-    <div className="mt-5 border-t border-line pt-4">
+    <div className="pt-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="font-display text-base text-brand-navy">{link.eventTitle}</h3>
+          <h3 className="font-display text-base text-brand-navy">Fotos ligadas</h3>
           <p className="text-xs text-slate">
             Álbum: {link.albumName} · {link.photos.length} fotos
             {link.coverPhotoId ? "" : " · sem capa escolhida — carrega na ⭐ de uma foto"}

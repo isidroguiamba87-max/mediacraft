@@ -10,8 +10,10 @@ export function AdminSidebar({ unread }: { unread: number }) {
   const pathname = usePathname();
 
   return (
-    <aside className="hidden w-64 shrink-0 flex-col border-r border-line bg-paper lg:flex print:hidden">
-      <div className="flex h-20 items-center px-6">
+    // Stays put while the page scrolls (client 2026-12-04); scrolls by itself
+    // only when the screen is too short for the menu.
+    <aside className="sticky top-0 hidden h-dvh w-64 self-start overflow-y-auto shrink-0 flex-col border-r border-line bg-paper lg:flex print:hidden">
+      <div className="flex h-20 shrink-0 items-center px-6">
         <Link href="/admin" className="rounded-lg bg-brand-navy px-3 py-2">
           <Image src="/logo/logo.png" alt="Media Craft Mozambique" width={3914} height={1138} className="h-6 w-auto" />
         </Link>
