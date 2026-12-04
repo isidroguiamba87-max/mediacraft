@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { intlLocale } from "@/lib/utils";
 import { CalendarDays, MapPin } from "lucide-react";
 import { PartnerCarousel, type CarouselPartner } from "@/components/events/PartnerCarousel";
 import type { PulseEventDetail } from "@/lib/pulse/types";
@@ -120,7 +121,7 @@ function splitDates(isoDates: string[], locale: string) {
   const days = nums.length === 1 ? nums[0] : `${nums.slice(0, -1).join(", ")} ${and} ${nums[nums.length - 1]}`;
   return {
     days,
-    month: new Intl.DateTimeFormat(locale, { month: "long" }).format(first),
+    month: new Intl.DateTimeFormat(intlLocale(locale), { month: "long" }).format(first),
     year: first.getFullYear(),
   };
 }

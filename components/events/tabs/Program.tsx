@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Download, ExternalLink, FileText } from "lucide-react";
-import { initials } from "@/lib/utils";
+import { initials, intlLocale } from "@/lib/utils";
 import { buildPanels, buildSpeakerDirectory, groupPanelsByDay, speakerSlug } from "@/lib/pulse/panels";
 import { ProgramDayTabs } from "./ProgramDayTabs";
 import { SpeakerButton } from "./SpeakerButton";
@@ -65,7 +65,7 @@ export async function Program({
           {pdfUpdatedAt && (
             <p className="text-xs text-slate">
               {t("programPdfUpdated", {
-                date: new Intl.DateTimeFormat(locale, { dateStyle: "long", timeStyle: "short" }).format(new Date(pdfUpdatedAt)),
+                date: new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "long", timeStyle: "short" }).format(new Date(pdfUpdatedAt)),
               })}
             </p>
           )}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type SubmitEvent } from "react";
+import { intlLocale } from "@/lib/utils";
 import { useLocale, useTranslations } from "next-intl";
 import { LogIn, MessageCircle, Phone, Send, Users } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
@@ -150,7 +151,7 @@ export function PanelRoom({ eventId, token }: { eventId: string; token: string }
   }
 
   const fmt = (iso: string, withYear = false) =>
-    new Intl.DateTimeFormat(locale, {
+    new Intl.DateTimeFormat(intlLocale(locale), {
       day: "2-digit",
       month: "short",
       ...(withYear ? { year: "numeric" } : {}),

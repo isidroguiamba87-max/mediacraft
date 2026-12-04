@@ -1,7 +1,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { CalendarDays, MapPin } from "lucide-react";
 import { Link } from "@/config/i18n";
-import { earliestScheduleDate, formatEventLocation } from "@/lib/utils";
+import { earliestScheduleDate, formatEventLocation, intlLocale } from "@/lib/utils";
 import type { PulseEvent } from "@/lib/pulse/types";
 
 /**
@@ -86,7 +86,7 @@ export function EventCard({ event }: { event: PulseEvent }) {
 function formatCompactDate(iso: string, locale: string) {
   const d = new Date(iso);
   const day = String(d.getDate()).padStart(2, "0");
-  const month = new Intl.DateTimeFormat(locale, { month: "short" })
+  const month = new Intl.DateTimeFormat(intlLocale(locale), { month: "short" })
     .format(d)
     .replace(".", "");
   return `${day} ${month.charAt(0).toUpperCase() + month.slice(1)} ${d.getFullYear()}`;

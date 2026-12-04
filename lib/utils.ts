@@ -57,7 +57,7 @@ export function formatDate(
   options?: Intl.DateTimeFormatOptions,
 ) {
   return new Intl.DateTimeFormat(
-    locale,
+    intlLocale(locale),
     options ?? { day: "2-digit", month: "long", year: "numeric" },
   ).format(new Date(iso));
 }
@@ -88,7 +88,7 @@ export function initials(name: string) {
  * currency code alongside ticket prices — MZN is MediaCraft's only market
  * so it's hardcoded here rather than threaded through every call site. */
 export function formatPrice(amount: number, locale: string) {
-  return new Intl.NumberFormat(locale, { style: "currency", currency: "MZN" }).format(
+  return new Intl.NumberFormat(intlLocale(locale), { style: "currency", currency: "MZN" }).format(
     amount,
   );
 }
@@ -289,4 +289,10 @@ export function darkenHex(hex: string, amount = 0.18): string {
   };
   const toHex = (v: number) => v.toString(16).padStart(2, "0");
   return `#${toHex(channel(16))}${toHex(channel(8))}${toHex(channel(0))}`;
+}
+
+/** The locale tag for Intl dates and numbers: the site's English is British
+ * (client 2026-12-04), so "en" formats as en-GB ("4 December 2026"). */
+export function intlLocale(locale: string): string {
+  return locale === "en" ? "en-GB" : locale;
 }
