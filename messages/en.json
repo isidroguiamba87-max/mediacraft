@@ -82,6 +82,11 @@
     "subtitle": "Media Craft Mozambique is a leading Mozambican company in strategic communication, reputation management and corporate events. We help brands, institutions and organisations navigate challenges, drive growth and strengthen strategic connections.",
     "primaryCta": "View featured event",
     "secondaryCta": "Explore events",
+    "explore": {
+      "events": "Explore events",
+      "communication": "Explore communication",
+      "reputation": "Explore reputation"
+    },
     "cardTitle": "+15 years",
     "cardSubtitle": "building trust between brands and audiences",
     "titleParts": [

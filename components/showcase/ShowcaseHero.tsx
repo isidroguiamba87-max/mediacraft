@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { HOME_EVENTS_MODE } from "@/components/onepage/HomeEventsGrid";
 import { motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
@@ -16,6 +17,8 @@ const WORD_MS = 6000;
 /** Display order, as indexes into the i18n `showcase.pillars` arrays
  * (stored Comunicação, Reputação, Eventos). */
 const ORDER = [2, 0, 1] as const;
+/** `showcase.pillars` order (raw index) → the home events grid mode. */
+const PILLAR_MODE = ["communication", "reputation", "events"] as const;
 // 2026-11-17: client's new "Media Craft - Abertura.mp4" (desktop); mobile unchanged.
 const INTRO_VIDEO_SRC = "/video/hero-intro-2026.mp4";
 // Shot specifically for a tall/portrait screen (confirmed: vertical
@@ -305,9 +308,15 @@ export function ShowcaseHero() {
           <motion.span whileTap={{ scale: 0.95 }} className="inline-flex">
             <a
               href="#eventos"
+              onClick={() =>
+                // the events grid opens on the same area as the pillar on screen
+                window.dispatchEvent(
+                  new CustomEvent(HOME_EVENTS_MODE, { detail: PILLAR_MODE[ORDER[active] ?? 2] }),
+                )
+              }
               className="inline-flex items-center rounded-full bg-white px-6 py-2 font-body text-sm font-bold tracking-wide text-brand-navy uppercase transition-colors hover:bg-white/90 sm:px-8 sm:py-2.5 sm:text-base"
             >
-              {tHero("secondaryCta")}
+              {tHero(`explore.${PILLAR_MODE[ORDER[active] ?? 2]}`)}
             </a>
           </motion.span>
         </div>
