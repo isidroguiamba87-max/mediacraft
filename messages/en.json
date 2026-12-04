@@ -10,7 +10,7 @@
     },
     "events": {
       "title": "Events",
-      "description": "Discover the corporate events organized by Media Craft Mozambique: conferences, forums and gatherings connecting brands, media and the public."
+      "description": "Discover the corporate events organised by Media Craft Mozambique: conferences, forums and gatherings connecting brands, media and the public."
     },
     "about": {
       "title": "About Us",
@@ -54,8 +54,8 @@
       "Corporate events and platforms of influence"
     ],
     "pillarDescriptions": [
-      "Media Craft Mozambique is a leading Mozambican company in strategic communication, reputation management and corporate events. We help brands, institutions and organizations navigate challenges, drive growth and strengthen strategic connections.",
-      "Media Craft Mozambique is a leading Mozambican company in strategic communication, reputation management and corporate events. We help brands, institutions and organizations navigate challenges, drive growth and strengthen strategic connections.",
+      "Media Craft Mozambique is a leading Mozambican company in strategic communication, reputation management and corporate events. We help brands, institutions and organisations navigate challenges, drive growth and strengthen strategic connections.",
+      "Media Craft Mozambique is a leading Mozambican company in strategic communication, reputation management and corporate events. We help brands, institutions and organisations navigate challenges, drive growth and strengthen strategic connections.",
       "We conceive and deliver conferences, forums and events that bring institutions, companies and decision-makers together. From defining the concept to production and following up on results, we combine content, communication and execution to create spaces for dialogue, relationships and business development."
     ],
     "trust": "+70 partners · +5000 attendees · +15 countries",
@@ -79,7 +79,7 @@
   "hero": {
     "eyebrow": "Communication · Reputation · Events · Content",
     "title": "Strategic communication, corporate events and content that transforms.",
-    "subtitle": "Media Craft Mozambique is a leading Mozambican company in strategic communication, reputation management and corporate events. We help brands, institutions and organizations navigate challenges, drive growth and strengthen strategic connections.",
+    "subtitle": "Media Craft Mozambique is a leading Mozambican company in strategic communication, reputation management and corporate events. We help brands, institutions and organisations navigate challenges, drive growth and strengthen strategic connections.",
     "primaryCta": "View featured event",
     "secondaryCta": "Explore events",
     "cardTitle": "+15 years",
@@ -154,8 +154,8 @@
         "description": "Institutional positioning, corporate and public-sector communication, brand and reputation management, stakeholder relations and strategic narrative building."
       },
       "programs": {
-        "title": "Projects & Programs Implementation",
-        "description": "Design, coordination and delivery of institutional, development and multisectoral programs, from planning to execution."
+        "title": "Projects & Programmes Implementation",
+        "description": "Design, coordination and delivery of institutional, development and multisectoral programmes, from planning to execution."
       },
       "content": {
         "title": "Content, Media & Production",
@@ -167,7 +167,7 @@
       },
       "campaigns": {
         "title": "Campaigns & Public Engagement",
-        "description": "Public information campaigns, community involvement, mobilization and territorial activation initiatives at national and local level."
+        "description": "Public information campaigns, community involvement, mobilisation and territorial activation initiatives at national and local level."
       }
     },
     "next": "Next",
@@ -194,7 +194,7 @@
   "about": {
     "eyebrow": "About us",
     "title": "Reputation isn't improvised — it's cultivated.",
-    "intro": "Media Craft Mozambique is a leading Mozambican company in strategic communication, reputation management and themed corporate events. With a global vision and local roots, we help brands, institutions, individuals and organizations navigate complex challenges, drive growth and strengthen strategic connections.",
+    "intro": "Media Craft Mozambique is a leading Mozambican company in strategic communication, reputation management and themed corporate events. With a global vision and local roots, we help brands, institutions, individuals and organisations navigate complex challenges, drive growth and strengthen strategic connections.",
     "quote": "Communicating means building bridges, inspiring people and transforming realities.",
     "signatureRole": "Founders of Media Craft Mozambique",
     "mission": {
@@ -375,18 +375,18 @@
     "details": "Details",
     "detailsEmpty": "There's no description for this event yet.",
     "live": "Live",
-    "program": "Program",
+    "program": "Programme",
     "speakers": "Speakers",
     "gallery": "Gallery",
     "partners": "Partners",
-    "organizer": "Organizer",
+    "organizer": "Organiser",
     "tickets": "Tickets",
     "ageLimit": "{count}+ years",
     "wheelchairAccess": "Wheelchair accessible",
     "partnersEmpty": "No partners announced for this event yet.",
     "partnersSectionEmpty": "No partners in this section yet.",
-    "organizerEmpty": "Organizer information not available.",
-    "organizerLabel": "Organized by",
+    "organizerEmpty": "Organiser information not available.",
+    "organizerLabel": "Organised by",
     "partnersSupport": "Partners and Supporters",
     "allRightsReserved": "All rights reserved",
     "newsEmpty": "No updates for this event yet.",
@@ -498,7 +498,7 @@
     "continueToPayment": "Continue to payment",
     "continueToForm": "Continue",
     "formTitle": "A few more details",
-    "formFileUnsupported": "This field asks for a file — it can't be attached here; the organizer will follow up if needed.",
+    "formFileUnsupported": "This field asks for a file — it can't be attached here; the organiser will follow up if needed.",
     "paymentTitle": "Payment",
     "paymentTotal": "Total due: {total}",
     "paymentExpired": "Your reservation has expired.",
@@ -518,7 +518,7 @@
   "contact": {
     "eyebrow": "Get in touch",
     "title": "Let's build the next event.",
-    "subtitle": "Have an event to organize or want to know more about Media Craft Mozambique? Get in touch.",
+    "subtitle": "Have an event to organise or want to know more about Media Craft Mozambique? Get in touch.",
     "form": {
       "name": "Name",
       "email": "Email",
@@ -891,7 +891,7 @@
       },
       {
         "title": "Permitted use",
-        "body": "You may browse the site, view information about our events and services, and use the contact form. You may not use the site for unlawful purposes, attempt to access restricted areas without authorization, or interfere with its normal operation."
+        "body": "You may browse the site, view information about our events and services, and use the contact form. You may not use the site for unlawful purposes, attempt to access restricted areas without authorisation, or interfere with its normal operation."
       },
       {
         "title": "Content and intellectual property",
@@ -903,7 +903,7 @@
       },
       {
         "title": "Administrator account",
-        "body": "The admin panel is for the exclusive use of Media Craft Mozambique staff, protected by authentication and two-factor verification. Attempting to access it without authorization is prohibited."
+        "body": "The admin panel is for the exclusive use of Media Craft Mozambique staff, protected by authentication and two-factor verification. Attempting to access it without authorisation is prohibited."
       },
       {
         "title": "Limitation of liability",

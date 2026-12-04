@@ -64,7 +64,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className="h-full">
+    <html lang={locale === "en" ? "en-GB" : locale} className="h-full">
       <body className="flex min-h-full flex-col">
         <JsonLd data={organizationSchema()} />
         <JsonLd data={websiteSchema(locale as Locale)} />

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/config/i18n";
-import { formatEventLocation } from "@/lib/utils";
+import { formatEventLocation, intlLocale } from "@/lib/utils";
 import type { PulseEvent } from "@/lib/pulse/types";
 import { CoverImage } from "@/components/ui/CoverImage";
 
@@ -101,7 +101,7 @@ function formatEventDates(isoDates: string[], locale: string) {
   const joinDays = (days: string[]) =>
     days.length === 1 ? days[0] : `${days.slice(0, -1).join(", ")} & ${days[days.length - 1]}`;
 
-  const month = (d: Date) => new Intl.DateTimeFormat(locale, { month: "long" }).format(d);
+  const month = (d: Date) => new Intl.DateTimeFormat(intlLocale(locale), { month: "long" }).format(d);
   const sameMonth = dates.every(
     (d) => d.getMonth() === dates[0].getMonth() && d.getFullYear() === dates[0].getFullYear(),
   );

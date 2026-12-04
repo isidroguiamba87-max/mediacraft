@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site.config";
 /** `og:locale` wants underscore region tags, not next-intl's bare `pt`/`en`/`fr`. */
 const OG_LOCALE: Record<Locale, string> = {
   pt: "pt_MZ",
-  en: "en_US",
+  en: "en_GB",
   fr: "fr_FR",
 };
 

@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { withResolvedChannels } from "@/lib/networking/parseChannels";
 import { ConnectButton } from "@/components/networking/ConnectButton";
 import type { PulseSpeakerLink } from "@/lib/pulse/types";
-import { cn } from "@/lib/utils";
+import { cn, intlLocale } from "@/lib/utils";
 
 export interface CarouselSpeaker {
   name: string;
@@ -35,7 +35,7 @@ function useDayLabel(iso: string) {
   // calendar day, pinned to noon, so no timezone shifts it a day back.
   const d = new Date(`${iso.slice(0, 10)}T12:00:00`);
   if (Number.isNaN(d.getTime())) return null;
-  const weekday = new Intl.DateTimeFormat(locale, { weekday: "long" }).format(d);
+  const weekday = new Intl.DateTimeFormat(intlLocale(locale), { weekday: "long" }).format(d);
   return t("dayLabel", {
     day: d.getDate(),
     weekday: weekday.charAt(0).toUpperCase() + weekday.slice(1),

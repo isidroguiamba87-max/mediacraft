@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Check, MapPin } from "lucide-react";
 import { Link } from "@/config/i18n";
-import { cn } from "@/lib/utils";
+import { cn, intlLocale } from "@/lib/utils";
 import { usePageLoadSeed } from "@/hooks/usePageLoadSeed";
 import { Avatar } from "./Program";
 import { SpeakerButton } from "./SpeakerButton";
@@ -29,8 +29,8 @@ function dayLabelParts(date: string, locale: string) {
   const clean = (s: string) => s.replace(".", "").toUpperCase();
   return {
     num: date.slice(8, 10),
-    weekday: clean(new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" }).format(d)),
-    month: clean(new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" }).format(d)),
+    weekday: clean(new Intl.DateTimeFormat(intlLocale(locale), { weekday: "short", timeZone: "UTC" }).format(d)),
+    month: clean(new Intl.DateTimeFormat(intlLocale(locale), { month: "short", timeZone: "UTC" }).format(d)),
   };
 }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { intlLocale } from "@/lib/utils";
 import { useLocale } from "next-intl";
 import {
   animate,
@@ -45,7 +46,7 @@ export function AnimatedCounter({
   const inView = useInView(ref, { once: true, margin: "-60px 0px" });
   const count = useMotionValue(0);
   const format = (n: number) =>
-    new Intl.NumberFormat(locale).format(Math.round(n));
+    new Intl.NumberFormat(intlLocale(locale)).format(Math.round(n));
 
   useEffect(() => {
     const el = ref.current;
