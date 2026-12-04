@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { CalendarDays, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -21,6 +21,32 @@ export interface PosterPartner {
   name: string;
   logoUrl: string;
   link: string | null;
+}
+
+/** The role without repeats ("Mestre de Cerimónias, Mestre de Cerimónias",
+ * or the same words as the name) — Pulse sometimes sends both fields equal. */
+function cleanRole(sp: PosterSpeaker): string {
+  const seen = new Set([sp.name.trim().toLowerCase()]);
+  return (sp.role ?? "")
+    .split(/,\s*/)
+    .map((part) => part.trim().replace(/\.$/, ""))
+    .filter((part) => {
+      const key = part.toLowerCase();
+      if (!part || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .join(", ");
+}
+
+/** Phone grid (6 columns): 1 → one large portrait; 2 or 4 → two per row;
+ * otherwise three per row with a short last row centred. */
+function phoneTile(n: number, i: number): string {
+  if (n === 1) return "col-span-4 col-start-2";
+  if (n === 2 || n === 4) return "col-span-3";
+  const rest = n % 3;
+  const first = rest !== 0 && i === n - rest;
+  return cn("col-span-2", first && (rest === 1 ? "col-start-3" : "col-start-2"));
 }
 
 /** Rows of 5, the remainder on the last (centred) row — client, 2026-11-13:
@@ -62,6 +88,7 @@ export function PanelPosters({
   const t = useTranslations("speakersDirectory");
   const router = useRouter();
   const [index, setIndex] = useState(0);
+  const touchX = useRef<number | null>(null);
   const [openSlug, setOpenSlug] = useState<string | null>(null);
   const closePopup = useCallback(() => setOpenSlug(null), []);
   const count = panels.length;
@@ -112,6 +139,16 @@ export function PanelPosters({
           aria-roledescription="slide"
           aria-label={`${panel.label}: ${panel.title}`}
           onClick={onPosterClick}
+          onTouchStart={(e) => {
+            touchX.current = e.touches[0].clientX;
+          }}
+          onTouchEnd={(e) => {
+            const from = touchX.current;
+            touchX.current = null;
+            if (from === null || count <= 1) return;
+            const dx = e.changedTouches[0].clientX - from;
+            if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1);
+          }}
           className={cn(
             "reveal-up relative min-w-0 flex-1 overflow-hidden rounded-[1.25rem] bg-brand-navy font-body text-white shadow-[0_18px_44px_rgba(0,27,50,0.25)]",
             panelHref && "cursor-pointer transition-shadow hover:shadow-[0_22px_52px_rgba(0,27,50,0.35)]",
@@ -126,12 +163,12 @@ export function PanelPosters({
             className="absolute inset-0"
             style={{ background: "var(--event-overlay, rgb(0 27 50 / 0.6))" }}
           />
-          <span aria-hidden className="absolute inset-0 bg-black/25" />
+          <span aria-hidden className="absolute inset-0 bg-black/45 sm:bg-black/25" />
 
-          <div className="relative flex flex-col gap-5 p-4 sm:gap-6 sm:p-7 lg:p-9">
+          <div className="relative flex flex-col gap-5 p-5 sm:gap-6 sm:p-7 lg:p-9">
             {/* top: logo + name · panel label + title · dates/venue */}
             <div className="grid items-start gap-4 lg:grid-cols-[1fr_auto_1fr]">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center justify-center gap-3 border-b border-white/20 pb-4 sm:justify-start sm:border-0 sm:pb-0">
                 {logoUrl && (
                   // eslint-disable-next-line @next/next/no-img-element -- Supabase Storage image
                   <img src={logoUrl} alt="" className="h-10 w-auto max-w-[120px] object-contain sm:h-12" />
@@ -142,14 +179,14 @@ export function PanelPosters({
               <div className="text-center lg:max-w-xl">
                 <p className="text-xs font-bold tracking-[0.18em] text-[#F2C14E] uppercase sm:text-sm">{panel.label}</p>
                 <h3 className="mt-1 text-white">
-                  <span className="block font-body text-lg leading-tight font-bold text-balance uppercase sm:text-2xl">
+                  <span className="block font-body text-xl leading-tight font-bold text-balance uppercase sm:text-2xl">
                     {panel.title}
                   </span>
                 </h3>
                 {panelHref && (
                   <Link
                     href={panelHref}
-                    className="mt-2 inline-flex items-center gap-1 text-xs font-bold tracking-wide text-[#F2C14E] uppercase underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="mt-2 hidden items-center gap-1 sm:inline-flex text-xs font-bold tracking-wide text-[#F2C14E] uppercase underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     {t("openPanel")}
                     <ChevronRight aria-hidden className="h-3.5 w-3.5" strokeWidth={2.6} />
@@ -158,7 +195,7 @@ export function PanelPosters({
               </div>
 
               {(dateLabel || venueLabel) && (
-                <div className="flex flex-col gap-1 justify-self-start rounded-xl border border-white/40 bg-white/10 px-3.5 py-2 text-xs backdrop-blur-sm sm:text-sm lg:justify-self-end">
+                <div className="flex flex-col gap-2 justify-self-stretch rounded-xl border border-white/40 bg-white/10 px-4 py-3 text-[13px] sm:justify-self-start sm:gap-1 sm:px-3.5 sm:py-2 backdrop-blur-sm sm:text-sm lg:justify-self-end">
                   {dateLabel && (
                     <span className="flex items-center gap-1.5">
                       <CalendarDays aria-hidden className="h-4 w-4 shrink-0 text-[#F2C14E]" />
@@ -175,49 +212,65 @@ export function PanelPosters({
               )}
             </div>
 
-            {/* panelists — phone: an even 3-up grid (last row centred);
+            {/* panelists — phone: see phoneTile (client 2026-12-04);
                 sm+: rows of 5, remainder centred on the last row */}
             <ul className="grid grid-cols-6 gap-x-3 gap-y-5 sm:hidden">
               {panel.speakers.map((sp, i) => {
-                // 6-column track, each tile spans 2 → 3 per row; a short last
-                // row (1 or 2 tiles) is centred by starting it one or two
-                // columns in.
                 const n = panel.speakers.length;
-                const lastRowCount = n % 3;
-                const first = lastRowCount !== 0 && i === n - lastRowCount;
-                const start = first ? (lastRowCount === 1 ? "col-start-3" : "col-start-2") : "";
+                const large = n === 1 || n === 2 || n === 4;
+                const role = cleanRole(sp);
                 return (
-                  <li key={sp.slug} className={`col-span-2 ${start}`}>
+                  <li key={sp.slug} className={phoneTile(n, i)}>
                     <button
-                        type="button"
-                        onClick={() => setOpenSlug(sp.slug)}
-                        aria-haspopup="dialog"
-                        className="group block w-full text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                      >
-                        <span className="relative block aspect-[4/5] overflow-hidden rounded-xl border border-white/25 bg-[#001833] shadow-md">
-                          {sp.photoUrl && (
-                            // eslint-disable-next-line @next/next/no-img-element -- remote Pulse media
-                            <img
-                              src={sp.photoUrl}
-                              alt=""
-                              loading="lazy"
-                              className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                            />
-                          )}
-                        </span>
-                        <span className="mt-2 block text-[11px] leading-tight font-extrabold tracking-wide break-words text-[#F2C14E] uppercase sm:text-xs">
-                          {sp.name}
-                        </span>
-                        {sp.role && (
-                          <span className="mt-0.5 line-clamp-2 block text-[9px] leading-tight font-semibold text-white/90 uppercase sm:text-[10px]">
-                            {sp.role}
-                          </span>
+                      type="button"
+                      onClick={() => setOpenSlug(sp.slug)}
+                      aria-haspopup="dialog"
+                      className="group block w-full text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      <span className="relative block aspect-[4/5] overflow-hidden rounded-xl border border-white/25 bg-[#001833] shadow-md">
+                        {sp.photoUrl && (
+                          // eslint-disable-next-line @next/next/no-img-element -- remote Pulse media
+                          <img
+                            src={sp.photoUrl}
+                            alt=""
+                            loading="lazy"
+                            className="absolute inset-0 h-full w-full object-cover object-top"
+                          />
                         )}
-                      </button>
+                      </span>
+                      <span
+                        className={cn(
+                          "mt-2 block leading-tight font-extrabold tracking-wide break-words text-[#F2C14E] uppercase",
+                          large ? "text-sm" : "text-[11px]",
+                        )}
+                      >
+                        {sp.name}
+                      </span>
+                      {role && (
+                        <span
+                          className={cn(
+                            "mt-1 line-clamp-3 block leading-tight font-semibold text-white/90",
+                            large ? "text-xs" : "text-[10px]",
+                          )}
+                        >
+                          {role}
+                        </span>
+                      )}
+                    </button>
                   </li>
                 );
               })}
             </ul>
+
+            {panelHref && (
+              <Link
+                href={panelHref}
+                className="flex items-center justify-center gap-1.5 rounded-full bg-[#F2C14E] px-5 py-3 text-sm font-bold tracking-wide text-brand-navy uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:hidden"
+              >
+                {t("openPanel")}
+                <ChevronRight aria-hidden className="h-4 w-4" strokeWidth={2.6} />
+              </Link>
+            )}
             <div className="hidden flex-col gap-5 sm:flex">
               {rows.map((row, r) => (
                 <ul key={r} className="flex flex-wrap justify-center gap-4">
@@ -243,9 +296,9 @@ export function PanelPosters({
                         <span className="mt-2 block text-[11px] leading-tight font-extrabold tracking-wide break-words text-[#F2C14E] uppercase sm:text-xs">
                           {sp.name}
                         </span>
-                        {sp.role && (
+                        {cleanRole(sp) && (
                           <span className="mt-0.5 line-clamp-2 block text-[9px] leading-tight font-semibold text-white/90 uppercase sm:text-[10px]">
-                            {sp.role}
+                            {cleanRole(sp)}
                           </span>
                         )}
                       </button>
@@ -261,14 +314,14 @@ export function PanelPosters({
                 <p className="mb-2 text-center text-[10px] font-bold tracking-[0.2em] text-brand-navy uppercase">
                   {t("partners")}
                 </p>
-                <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+                <ul className="flex flex-wrap items-center justify-center gap-x-2 gap-y-3 sm:gap-x-5">
                   {partners.map((p) => {
                     const img = (
                       // eslint-disable-next-line @next/next/no-img-element -- remote Pulse media
-                      <img src={p.logoUrl} alt={p.name} loading="lazy" className="h-7 w-auto max-w-[110px] object-contain sm:h-9" />
+                      <img src={p.logoUrl} alt={p.name} loading="lazy" className="h-full max-h-10 w-auto max-w-full object-contain sm:h-9 sm:max-w-[110px]" />
                     );
                     return (
-                      <li key={`${p.name}-${p.logoUrl}`}>
+                      <li key={`${p.name}-${p.logoUrl}`} className="grid h-10 w-[20%] place-items-center sm:h-auto sm:w-auto">
                         {p.link ? (
                           <a href={p.link} target="_blank" rel="noopener noreferrer">
                             {img}
@@ -293,7 +346,7 @@ export function PanelPosters({
       </div>
 
       {count > 1 && (
-        <div className="-mt-1 flex items-center justify-center gap-3 sm:mt-4">
+        <div className="mt-4 flex items-center justify-center gap-5">
           <button type="button" onClick={() => go(-1)} aria-label={t("prevPanel")} className={cn(arrow, "sm:hidden")}>
             <ChevronLeft className="h-6 w-6" strokeWidth={2.6} />
           </button>
