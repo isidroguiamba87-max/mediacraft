@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowLeftRight, ChevronRight } from "lucide-react";
 import { Link } from "@/config/i18n";
@@ -43,6 +43,9 @@ const TONE_FILL: Record<Tone, string> = {
  * smaller title). Only each category's recent events; the rest, with the
  * filters, is behind "Ver todos os eventos" (2026-12-03).
  */
+/** Window event the hero's "Explorar …" button sends with the mode to show. */
+export const HOME_EVENTS_MODE = "home-events-mode";
+
 export function HomeEventsGrid({
   events,
   reputation,
@@ -54,6 +57,14 @@ export function HomeEventsGrid({
 }) {
   const t = useTranslations("events");
   const [mode, setMode] = useState<Mode>("events");
+  useEffect(() => {
+    const onMode = (e: Event) => {
+      const next = (e as CustomEvent).detail;
+      if (MODE_ORDER.includes(next)) setMode(next);
+    };
+    window.addEventListener(HOME_EVENTS_MODE, onMode);
+    return () => window.removeEventListener(HOME_EVENTS_MODE, onMode);
+  }, []);
 
   const items = { events, reputation, communication }[mode];
   const tone = MODE_TONE[mode];
