@@ -1,6 +1,8 @@
 import { getEventGallery } from "@/lib/bff";
 import { getEvent, getEventMaterials } from "@/lib/pulse/endpoints";
 import { eventMomentOrder } from "@/lib/pulse/moments";
+import { getMorePhotosUrl } from "@/lib/gallery/moreLinks";
+import { SeeAllPhotos } from "@/components/gallery/SeeAllPhotos";
 import { GalleryGrid } from "./GalleryGrid";
 import { Library } from "./Library";
 
@@ -13,14 +15,15 @@ import { Library } from "./Library";
  * ticket-gated materials (2026-10-10: admin-uploaded documents retired,
  * "todos os documentos virão da plataforma Pulse"). */
 export async function Gallery({ eventId }: { eventId: string }) {
-  const [items, { materials, locked }, { event }] = await Promise.all([
+  const [items, { materials, locked }, { event }, moreUrl] = await Promise.all([
     getEventGallery(eventId),
     getEventMaterials(eventId),
     getEvent(eventId),
+    getMorePhotosUrl(eventId),
   ]);
   const sectionOrder = eventMomentOrder(event?.sections ?? []);
 
-  return (
+  const grid = (
     <GalleryGrid
       items={items}
       sectionOrder={sectionOrder}
@@ -32,5 +35,14 @@ export async function Gallery({ eventId }: { eventId: string }) {
         ) : undefined
       }
     />
+  );
+  if (!moreUrl) return grid;
+  return (
+    <>
+      {grid}
+      <div className="mt-8 flex justify-center">
+        <SeeAllPhotos url={moreUrl} />
+      </div>
+    </>
   );
 }

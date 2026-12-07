@@ -3,7 +3,11 @@
 import { createClient } from "@/lib/supabase/server";
 import { logAdminAction } from "@/lib/supabase/auditLog";
 import { listExternalAlbums } from "@/lib/gallery/external";
-import { revalidatePath } from "next/cache";
+import { uploadToExternalAlbum } from "@/lib/gallery/externalUpload";
+import { EXTERNAL_GALLERY_TAG } from "@/lib/gallery/external";
+import { listGalleryLinks } from "@/lib/gallery/links";
+import { safeUrl } from "@/lib/gallery/moreLinks";
+import { revalidatePath, updateTag } from "next/cache";
 import {
   addGalleryImage,
   addGalleryVideo,
@@ -25,6 +29,37 @@ export async function uploadImagesAction(formData: FormData) {
   if (!eventId) throw new Error("Escolhe o evento.");
   if (tempPaths.length === 0) throw new Error("Escolhe pelo menos uma imagem.");
 
+  // "album" = into the photo site's album linked to this event (2026-12-07)
+  if (formData.get("destination") === "album") {
+    const link = (await listGalleryLinks()).find((l) => l.eventId === eventId);
+    if (!link) {
+      return { uploaded: 0, failed: 0, skipped: 0, error: "Este evento não está ligado a um álbum do site de fotos." };
+    }
+    const names = formData.getAll("fileNames").map(String);
+    const supabase = await createClient();
+    let done = 0;
+    let skipped = 0;
+    let failedAlbum = 0;
+    for (const [i, tempPath] of tempPaths.entries()) {
+      try {
+        const { data: blob, error } = await supabase.storage.from("media").download(tempPath);
+        if (error || !blob) throw error ?? new Error("temp file missing");
+        if (await uploadToExternalAlbum(blob, names[i] || "foto.jpg", link.albumSlug)) done++;
+        else skipped++;
+      } catch (err) {
+        failedAlbum++;
+        console.error("album upload failed", err);
+      } finally {
+        await supabase.storage.from("media").remove([tempPath]);
+      }
+    }
+    if (done > 0) await logAdminAction("upload", "album", { eventId, album: link.albumSlug, count: done });
+    updateTag(EXTERNAL_GALLERY_TAG);
+    revalidatePath("/admin/galeria");
+    revalidatePath("/", "layout");
+    return { uploaded: done, failed: failedAlbum, skipped, error: null };
+  }
+
   // One at a time so a single bad file doesn't take the rest down with it.
   let failed = 0;
   for (const tempPath of tempPaths) {
@@ -37,7 +72,7 @@ export async function uploadImagesAction(formData: FormData) {
   }
 
   revalidatePath("/admin/galeria");
-  return { uploaded: tempPaths.length - failed, failed };
+  return { uploaded: tempPaths.length - failed, failed, skipped: 0, error: null };
 }
 
 export async function addVideoAction(formData: FormData) {
@@ -127,4 +162,30 @@ export async function unlinkGalleryAction(eventId: string) {
   const { error } = await supabase.from("gallery_links").delete().eq("event_id", eventId);
   if (!error) await logAdminAction("unlink", "gallery", { eventId });
   return linkError(error);
+}
+
+/** "Ver todas as fotos": saves (or, when empty, removes) the event's link to
+ * its full gallery on another site. */
+export async function setMorePhotosLinkAction(eventId: string, url: string): Promise<{ error: string | null }> {
+  if (!eventId) return { error: "Escolhe o evento." };
+  const supabase = await createClient();
+  const value = url.trim();
+  if (value && !safeUrl(value)) return { error: "O link tem de começar por https://" };
+  const { error } = value
+    ? await supabase
+        .from("gallery_more_links")
+        .upsert({ event_id: eventId, url: safeUrl(value), updated_at: new Date().toISOString() })
+    : await supabase.from("gallery_more_links").delete().eq("event_id", eventId);
+  if (error) {
+    console.error("more photos link failed", error);
+    return {
+      error: /PGRST205|42P01/.test(error.code ?? "")
+        ? "Falta correr a migração supabase/migrations/2026-12-07_gallery_more_links.sql no Supabase (SQL Editor)."
+        : "Não foi possível guardar.",
+    };
+  }
+  await logAdminAction(value ? "link" : "unlink", "gallery-more", { eventId });
+  revalidatePath("/admin/galeria");
+  revalidatePath("/", "layout");
+  return { error: null };
 }

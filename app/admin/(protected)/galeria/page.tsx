@@ -7,6 +7,9 @@ import { UploadForms } from "@/components/admin/gallery/UploadForms";
 import { LinkedGalleries } from "@/components/admin/gallery/LinkedGalleries";
 import { getExternalAlbum, listExternalAlbums } from "@/lib/gallery/external";
 import { listGalleryLinks } from "@/lib/gallery/links";
+import { canUploadToExternal } from "@/lib/gallery/externalUpload";
+import { MorePhotosLink } from "@/components/admin/gallery/MorePhotosLink";
+import { getMorePhotosUrl } from "@/lib/gallery/moreLinks";
 import { GalleryItemCard } from "@/components/admin/gallery/GalleryItemCard";
 
 /**
@@ -55,6 +58,7 @@ export default async function AdminGalleryPage({
     const moments = uploadEvents.find((e) => e.id === selected)?.moments ?? [];
     const title = eventTitle.get(selected) ?? selected;
     const hasCover = albumItems.some((i) => i.isCover);
+    const moreUrl = await getMorePhotosUrl(selected);
     return (
       <div key={selected}>
         <Link
@@ -70,7 +74,17 @@ export default async function AdminGalleryPage({
         </p>
 
         <div className="mt-6">
-          <UploadForms events={uploadEvents} eventId={uploadEvents.some((e) => e.id === selected) ? selected : ""} />
+          <UploadForms
+            events={uploadEvents}
+            eventId={uploadEvents.some((e) => e.id === selected) ? selected : ""}
+            album={
+              selectedLinks[0] ? { name: selectedLinks[0].albumName, canUpload: canUploadToExternal } : undefined
+            }
+          />
+        </div>
+
+        <div className="mt-6">
+          <MorePhotosLink eventId={selected} initialUrl={moreUrl} />
         </div>
 
         {selectedLinks.length > 0 && (

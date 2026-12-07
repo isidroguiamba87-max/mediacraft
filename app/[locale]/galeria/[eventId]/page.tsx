@@ -10,6 +10,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { getAllGallery } from "@/lib/bff/gallery";
 import { getEvent } from "@/lib/pulse/endpoints";
 import { eventMomentOrder } from "@/lib/pulse/moments";
+import { getMorePhotosUrl } from "@/lib/gallery/moreLinks";
+import { SeeAllPhotos } from "@/components/gallery/SeeAllPhotos";
 import { GalleryGrid } from "@/components/events/tabs/GalleryGrid";
 
 interface AlbumPageProps {
@@ -17,9 +19,9 @@ interface AlbumPageProps {
 }
 
 async function loadAlbum(eventId: string) {
-  const [all, { event }] = await Promise.all([getAllGallery(), getEvent(eventId)]);
+  const [all, { event }, moreUrl] = await Promise.all([getAllGallery(), getEvent(eventId), getMorePhotosUrl(eventId)]);
   const items = all.filter((i) => i.eventId === eventId);
-  return { items, event };
+  return { items, event, moreUrl };
 }
 
 export async function generateMetadata({ params }: AlbumPageProps): Promise<Metadata> {
@@ -45,8 +47,8 @@ export async function generateMetadata({ params }: AlbumPageProps): Promise<Meta
 export default async function AlbumPage({ params }: AlbumPageProps) {
   const { locale, eventId } = await params;
   setRequestLocale(locale);
-  const { items, event } = await loadAlbum(eventId);
-  if (items.length === 0) notFound();
+  const { items, event, moreUrl } = await loadAlbum(eventId);
+  if (items.length === 0 && !moreUrl) notFound();
 
   const t = await getTranslations("galeria");
   const photos = items.filter((i) => i.type === "image" && i.storageUrl);
@@ -89,11 +91,21 @@ export default async function AlbumPage({ params }: AlbumPageProps) {
             <Images aria-hidden className="h-4 w-4" />
             {t("photoCount", { count: photos.length })}
           </p>
+          {moreUrl && (
+            <div className="mt-5">
+              <SeeAllPhotos url={moreUrl} />
+            </div>
+          )}
         </div>
       </section>
 
       <div className="mx-auto max-w-container px-6 py-8 sm:py-12 lg:px-10">
         <GalleryGrid items={items} sectionOrder={sectionOrder} />
+        {moreUrl && items.length > 0 && (
+          <div className="mt-10 flex justify-center">
+            <SeeAllPhotos url={moreUrl} />
+          </div>
+        )}
       </div>
     </div>
   );

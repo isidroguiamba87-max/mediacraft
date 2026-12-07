@@ -935,7 +935,8 @@
     "moments": "Moments",
     "otherMoments": "Other moments",
     "videos": "Videos",
-    "openAlbum": "Open album"
+    "openAlbum": "Open album",
+    "seeAll": "See all photos"
   },
   "panelRoom": {
     "kicker": "Panelists' interaction space",
