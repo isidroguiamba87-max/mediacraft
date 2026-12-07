@@ -4,9 +4,12 @@ import type { EventGalleryItem } from "@/lib/bff";
 // its own Supabase project. We only read it, with that project's publishable
 // key — public by design, the site itself sends it to every visitor — and the
 // photos stay there: nothing is copied into our Storage.
-const URL_BASE = process.env.EXTERNAL_GALLERY_URL ?? "https://jqrgwtsnpnxtldncpnby.supabase.co";
-const KEY = process.env.EXTERNAL_GALLERY_KEY ?? "sb_publishable_Vd_d9B8peUGSiOJLorxgpg_LnIEUa66";
-const BUCKET = "album";
+/** Cache tag of every read from the other site — cleared right after an upload. */
+export const EXTERNAL_GALLERY_TAG = "external-gallery";
+
+export const EXTERNAL_URL = process.env.EXTERNAL_GALLERY_URL ?? "https://jqrgwtsnpnxtldncpnby.supabase.co";
+export const EXTERNAL_KEY = process.env.EXTERNAL_GALLERY_KEY ?? "sb_publishable_Vd_d9B8peUGSiOJLorxgpg_LnIEUa66";
+export const EXTERNAL_BUCKET = "album";
 const PAGE = 1000; // PostgREST's own cap per request
 const MAX_PAGES = 5;
 
@@ -34,9 +37,9 @@ interface PhotoRow {
 
 /** GET on the other project's REST API; refreshed every 5 minutes. */
 async function read<T>(query: string): Promise<T> {
-  const res = await fetch(`${URL_BASE}/rest/v1/${query}`, {
-    headers: { apikey: KEY },
-    next: { revalidate: 300 },
+  const res = await fetch(`${EXTERNAL_URL}/rest/v1/${query}`, {
+    headers: { apikey: EXTERNAL_KEY },
+    next: { revalidate: 300, tags: [EXTERNAL_GALLERY_TAG] },
     signal: AbortSignal.timeout(8000),
   });
   if (!res.ok) throw new Error(`external gallery ${res.status}`);
@@ -44,7 +47,7 @@ async function read<T>(query: string): Promise<T> {
 }
 
 const publicUrl = (path: string) =>
-  `${URL_BASE}/storage/v1/object/public/${BUCKET}/${path.split("/").map(encodeURIComponent).join("/")}`;
+  `${EXTERNAL_URL}/storage/v1/object/public/${EXTERNAL_BUCKET}/${path.split("/").map(encodeURIComponent).join("/")}`;
 
 function momentName(id: string | null): string | null {
   if (!id) return null;

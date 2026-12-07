@@ -933,7 +933,8 @@
     "moments": "Momentos",
     "otherMoments": "Outros momentos",
     "videos": "Vídeos",
-    "openAlbum": "Abrir álbum"
+    "openAlbum": "Abrir álbum",
+    "seeAll": "Ver todas as fotos"
   },
   "panelRoom": {
     "kicker": "Espaço de interação dos painelistas",

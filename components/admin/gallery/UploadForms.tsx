@@ -82,7 +82,18 @@ function MomentField({ id, moments }: { id: string; moments: MomentGroup[] }) {
 }
 
 /** `eventId` = the event open on the page, already chosen in the form. */
-export function UploadForms({ events, eventId = "" }: { events: UploadEvent[]; eventId?: string }) {
+/** `eventId` = the event open on the page, already chosen in the form.
+ * `album` = the photo-site album linked to it, when photos can go there. */
+export function UploadForms({
+  events,
+  eventId = "",
+  album,
+}: {
+  events: UploadEvent[];
+  eventId?: string;
+  album?: { name: string; canUpload: boolean };
+}) {
+  const [destination, setDestination] = useState(album?.canUpload ? "album" : "site");
   const [imgEvent, setImgEvent] = useState(eventId);
   const [vidEvent, setVidEvent] = useState(eventId);
   const momentsOf = (id: string) => events.find((e) => e.id === id)?.moments ?? [];
@@ -117,11 +128,18 @@ export function UploadForms({ events, eventId = "" }: { events: UploadEvent[]; e
           ref={imageFormRef}
           action={async (formData) => {
             try {
+              // original names, for the photo site (it keeps them to skip repeats)
+              for (const f of formData.getAll("files")) if (f instanceof File && f.size > 0) formData.append("fileNames", f.name);
               await replaceFileFields(formData, "files");
-              const { uploaded, failed } = await uploadImagesAction(formData);
+              const { uploaded, failed, skipped, error } = await uploadImagesAction(formData);
+              if (error) {
+                toast.error(error, { duration: 10000 });
+                return;
+              }
               imageFormRef.current?.reset();
               setImagePickerKey((k) => k + 1);
               if (uploaded > 0) toast.success(uploaded === 1 ? "1 imagem carregada." : `${uploaded} imagens carregadas.`);
+              if (skipped > 0) toast.info(skipped === 1 ? "1 imagem já estava no álbum." : `${skipped} imagens já estavam no álbum.`);
               if (failed > 0)
                 toast.error(
                   `${failed === 1 ? "1 imagem falhou" : `${failed} imagens falharam`}. Confirma que são JPG, PNG, WEBP, GIF ou AVIF e tenta de novo.`,
@@ -158,6 +176,41 @@ export function UploadForms({ events, eventId = "" }: { events: UploadEvent[]; e
             </div>
             <MomentField key={imgEvent} id="img-day" moments={momentsOf(imgEvent)} />
           </div>
+          {album && (
+            <fieldset>
+              <legend className={labelClass}>Guardar as fotos em</legend>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {[
+                  { value: "album", title: `Site de fotos — ${album.name}`, hint: "fotos.mediacraft.co.mz", off: !album.canUpload },
+                  { value: "site", title: "Este site", hint: "Supabase do site", off: false },
+                ].map((o) => (
+                  <label
+                    key={o.value}
+                    className={`flex cursor-pointer items-start gap-2 rounded-brand border p-3 text-sm ${destination === o.value ? "border-brand-red bg-brand-red/5" : "border-line"} ${o.off ? "cursor-not-allowed opacity-50" : ""}`}
+                  >
+                    <input
+                      type="radio"
+                      name="destination"
+                      value={o.value}
+                      checked={destination === o.value}
+                      disabled={o.off}
+                      onChange={() => setDestination(o.value)}
+                      className="mt-0.5 accent-brand-red"
+                    />
+                    <span>
+                      <span className="block font-medium text-ink">{o.title}</span>
+                      <span className="block text-xs text-slate">{o.hint}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+              {!album.canUpload && (
+                <p className="mt-1 text-xs text-slate">
+                  Para enviar para o site de fotos, falta pôr a chave secreta dele no servidor (EXTERNAL_GALLERY_SECRET_KEY).
+                </p>
+              )}
+            </fieldset>
+          )}
           <div>
             <label className={labelClass} htmlFor="img-caption">
               Legenda (aplicada a todas as imagens deste envio)

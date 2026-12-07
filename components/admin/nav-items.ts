@@ -1,5 +1,6 @@
 import {
   Handshake,
+  HardDrive,
   LayoutDashboard,
   Images,
   Inbox,
@@ -23,6 +24,7 @@ export const ADMIN_NAV_ITEMS = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/mensagens", label: "Mensagens", icon: Inbox },
   { href: "/admin/galeria", label: "Galeria", icon: Images },
+  { href: "/admin/armazenamento", label: "Armazenamento", icon: HardDrive },
   { href: "/admin/avaliacao", label: "Avaliação", icon: Star },
   { href: "/admin/interacao", label: "Interação", icon: MessagesSquare },
   { href: "/admin/networking", label: "Networking", icon: Handshake },
