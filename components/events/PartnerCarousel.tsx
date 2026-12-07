@@ -1,8 +1,4 @@
-"use client";
-
-import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Marquee } from "@/components/ui/Marquee";
 
 export interface CarouselPartner {
   name: string;
@@ -13,88 +9,73 @@ export interface CarouselPartner {
 }
 
 /**
- * Row of white, red-bordered logo cards with round arrow buttons either
- * side (event "Parceiros e Apoios"). Scroll-snap track, so it also swipes
- * natively on touch; the arrows page by the visible width and grey out at
- * either end.
+ * Event "Parceiros e Apoios": small white tiles (logo + name) drifting very
+ * slowly in an endless line (client 2026-12-07: "diminuir e fazer rodar
+ * muito devagar"). Pauses on hover; stands still under reduced motion.
+ * A short list is repeated so one loop always spans more than the screen.
  */
 export function PartnerCarousel({ partners }: { partners: CarouselPartner[] }) {
-  const trackRef = useRef<HTMLUListElement>(null);
-  const [atStart, setAtStart] = useState(true);
-  const [atEnd, setAtEnd] = useState(true);
-
-  const update = useCallback(() => {
-    const el = trackRef.current;
-    if (!el) return;
-    setAtStart(el.scrollLeft <= 2);
-    setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 2);
-  }, []);
-
-  useEffect(() => {
-    update();
-    const el = trackRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver(update);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [update]);
-
-  const page = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.9, behavior: "smooth" });
-  };
-
-  const arrow =
-    "flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1580c4] text-white transition-opacity hover:bg-[#106aa3] disabled:cursor-default disabled:opacity-30";
+  const copies = Math.max(1, Math.ceil(10 / partners.length));
+  const items = Array.from({ length: copies }, () => partners).flat();
 
   return (
-    <div className="flex items-center gap-3 sm:gap-4">
-      <button type="button" aria-label="Anterior" onClick={() => page(-1)} disabled={atStart} className={arrow}>
-        <ChevronLeft aria-hidden className="h-4 w-4" strokeWidth={3} />
-      </button>
+    <Marquee duration={items.length * 7} className="py-2 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
+      {items.map((p, i) => {
+        const tile = <Tile partner={p} />;
+        return p.link ? (
+          <a
+            key={`${p.name}-${i}`}
+            href={p.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={i < partners.length ? undefined : -1}
+            className="group shrink-0 rounded-[0.9rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
+          >
+            {tile}
+          </a>
+        ) : (
+          <div key={`${p.name}-${i}`} className="shrink-0">
+            {tile}
+          </div>
+        );
+      })}
+    </Marquee>
+  );
+}
 
-      <ul
-        ref={trackRef}
-        onScroll={update}
-        className="flex min-w-0 flex-1 snap-x snap-mandatory gap-3 overflow-x-auto py-1 [scrollbar-width:none] sm:gap-4 [&::-webkit-scrollbar]:hidden"
-      >
-        {partners.map((p, i) => {
-          const card = (
-            <span
-              title={p.group ? `${p.name} · ${p.group}` : p.name}
-              className="flex h-16 w-full items-center justify-center rounded-[1rem] border border-brand-red/70 bg-white px-4 py-2.5 sm:h-[4.5rem]"
-            >
-              {p.logoUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element -- remote Pulse media
-                <img src={p.logoUrl} alt={p.name} className="max-h-full max-w-full object-contain" />
-              ) : (
-                <span className="truncate font-body text-sm font-bold text-brand-navy">
-                  {p.name}
-                </span>
-              )}
-            </span>
-          );
-          return (
-            <li
-              key={`${p.name}-${i}`}
-              className={cn("w-[calc((100%-0.75rem)/2)] shrink-0 snap-start sm:w-[calc((100%-3rem)/4)]")}
-            >
-              {p.link ? (
-                <a href={p.link} target="_blank" rel="noopener noreferrer" className="block">
-                  {card}
-                </a>
-              ) : (
-                card
-              )}
-            </li>
-          );
-        })}
-      </ul>
-
-      <button type="button" aria-label="Seguinte" onClick={() => page(1)} disabled={atEnd} className={arrow}>
-        <ChevronRight aria-hidden className="h-4 w-4" strokeWidth={3} />
-      </button>
+function Tile({ partner: p }: { partner: CarouselPartner }) {
+  return (
+    <div
+      title={p.group ? `${p.name} · ${p.group}` : p.name}
+      className="flex w-32 flex-col items-center gap-2 rounded-[0.9rem] border border-line bg-white px-3 pt-3 pb-2.5 shadow-[0_2px_8px_rgba(0,27,50,0.06)] transition-[border-color,box-shadow] duration-200 group-hover:border-brand-red group-hover:shadow-[0_6px_16px_rgba(0,27,50,0.12)] sm:w-36"
+    >
+      <div className="flex h-12 w-full items-center justify-center sm:h-14">
+        {p.logoUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element -- remote Pulse media
+          <img src={p.logoUrl} alt="" loading="lazy" className="max-h-full max-w-full object-contain" />
+        ) : (
+          <span
+            aria-hidden
+            className="grid h-11 w-11 place-items-center rounded-full bg-brand-navy font-body text-sm font-bold text-white"
+          >
+            {initials(p.name)}
+          </span>
+        )}
+      </div>
+      <span className="line-clamp-2 min-h-[calc(2.5em+0.5rem)] w-full border-t border-line pt-2 text-center font-body text-[11px] leading-tight font-semibold text-brand-navy">
+        {p.name}
+      </span>
     </div>
+  );
+}
+
+function initials(name: string) {
+  return (
+    name
+      .split(/\s+/)
+      .filter((w) => /^[A-Za-zÀ-ÿ]/.test(w) && w.length > 2)
+      .slice(0, 2)
+      .map((w) => w[0].toUpperCase())
+      .join("") || name.slice(0, 2).toUpperCase()
   );
 }

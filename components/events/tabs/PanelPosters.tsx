@@ -310,18 +310,18 @@ export function PanelPosters({
 
             {/* partners strip */}
             {partners.length > 0 && (
-              <div className="rounded-xl bg-white px-4 py-3">
-                <p className="mb-2 text-center text-[10px] font-bold tracking-[0.2em] text-brand-navy uppercase">
+              <div className="rounded-xl bg-white px-4 py-4 sm:px-6 sm:py-5">
+                <p className="mb-3 text-center text-[10px] font-bold tracking-[0.2em] text-brand-navy uppercase">
                   {t("partners")}
                 </p>
-                <ul className="flex flex-wrap items-center justify-center gap-x-2 gap-y-3 sm:gap-x-5">
+                <ul className="flex flex-wrap items-center justify-center gap-x-3 gap-y-3 sm:gap-x-6 sm:gap-y-4">
                   {partners.map((p) => {
                     const img = (
                       // eslint-disable-next-line @next/next/no-img-element -- remote Pulse media
-                      <img src={p.logoUrl} alt={p.name} loading="lazy" className="h-full max-h-10 w-auto max-w-full object-contain sm:h-9 sm:max-w-[110px]" />
+                      <img src={p.logoUrl} alt={p.name} loading="lazy" className="h-full max-h-12 w-auto max-w-full object-contain sm:h-14 sm:max-h-14 sm:max-w-[140px]" />
                     );
                     return (
-                      <li key={`${p.name}-${p.logoUrl}`} className="grid h-10 w-[20%] place-items-center sm:h-auto sm:w-auto">
+                      <li key={`${p.name}-${p.logoUrl}`} className="grid h-12 w-[calc((100%-1.5rem)/3)] place-items-center sm:h-auto sm:w-auto">
                         {p.link ? (
                           <a href={p.link} target="_blank" rel="noopener noreferrer">
                             {img}

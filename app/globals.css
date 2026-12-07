@@ -53,7 +53,7 @@ body {
 .marquee-track {
   /* Was 32s — with ~22 logos that worked out to each one blurring past in
    * ~2-3s on a phone-width viewport. Slower reads as a calm drift instead. */
-  animation: marquee 70s linear infinite;
+  animation: marquee var(--marquee-duration, 70s) linear infinite;
 }
 
 .marquee:hover .marquee-track {
