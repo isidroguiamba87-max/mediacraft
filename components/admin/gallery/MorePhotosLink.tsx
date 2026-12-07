@@ -69,14 +69,9 @@ export function MorePhotosLink({ eventId, initialUrl }: { eventId: string; initi
         </div>
       </form>
       {saved && (
-        <a
-          href={saved}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-2 inline-block max-w-full truncate text-xs text-brand-red underline"
-        >
-          {saved}
-        </a>
+        <p className="mt-2 truncate text-xs text-slate">
+          Link guardado: <span className="text-ink">{saved}</span>
+        </p>
       )}
     </section>
   );
