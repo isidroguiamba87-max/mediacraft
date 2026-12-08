@@ -11,6 +11,14 @@ html {
   }
 }
 
+/* Nothing may widen the page sideways on a phone (client 2026-12-08: one
+   element 8px too wide made the whole screen pan and pushed the rating
+   pop-up off-centre). clip, not hidden, so position: sticky keeps working. */
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background: var(--paper);
   color: var(--ink);

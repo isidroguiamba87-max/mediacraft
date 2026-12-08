@@ -148,7 +148,7 @@ export function GalleryMarquee({
         setTimeout(() => (drag.current = null), 0);
       }}
       onPointerLeave={() => (drag.current = null)}
-      className="-mx-6 overflow-x-auto overscroll-x-contain px-6 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10 [&::-webkit-scrollbar]:hidden"
+      className="-mx-4 overflow-x-auto overscroll-x-contain px-4 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10 [&::-webkit-scrollbar]:hidden"
       style={{ cursor: loop ? "grab" : undefined }}
     >
       <div className="flex w-max gap-4">

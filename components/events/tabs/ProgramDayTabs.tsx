@@ -2,14 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Check, MapPin } from "lucide-react";
+import { Check, Clock, MapPin } from "lucide-react";
 import { Link } from "@/config/i18n";
-import { cn, intlLocale } from "@/lib/utils";
+import { cn, intlLocale, speakerRole, stripHtml } from "@/lib/utils";
 import { usePageLoadSeed } from "@/hooks/usePageLoadSeed";
 import { Avatar } from "./Program";
 import { SpeakerButton } from "./SpeakerButton";
 import { speakerSlug, type DayGroup, type Panel } from "@/lib/pulse/panels";
-import { FOCUS_SESSION_EVENT, clearPendingSessionFocus, peekPendingSessionFocus } from "@/lib/events/liveSession";
+import {
+  FOCUS_SESSION_EVENT,
+  clearPendingSessionFocus,
+  peekPendingSessionFocus,
+} from "@/lib/events/liveSession";
 
 /** Every session a speaker is on, keyed by `speakerSlug(name, company)` —
  * built once in Program.tsx (buildSpeakerDirectory) and threaded down
@@ -29,8 +33,18 @@ function dayLabelParts(date: string, locale: string) {
   const clean = (s: string) => s.replace(".", "").toUpperCase();
   return {
     num: date.slice(8, 10),
-    weekday: clean(new Intl.DateTimeFormat(intlLocale(locale), { weekday: "short", timeZone: "UTC" }).format(d)),
-    month: clean(new Intl.DateTimeFormat(intlLocale(locale), { month: "short", timeZone: "UTC" }).format(d)),
+    weekday: clean(
+      new Intl.DateTimeFormat(intlLocale(locale), {
+        weekday: "short",
+        timeZone: "UTC",
+      }).format(d),
+    ),
+    month: clean(
+      new Intl.DateTimeFormat(intlLocale(locale), {
+        month: "short",
+        timeZone: "UTC",
+      }).format(d),
+    ),
   };
 }
 
@@ -38,11 +52,16 @@ function dayLabelParts(date: string, locale: string) {
  * section that day, plus the distinct room names actually used (derived
  * from `panel.rooms`, same data the per-item location pill already shows,
  * just deduplicated and rolled up to the day level). */
-function daySummary(day: DayGroup, t: ReturnType<typeof useTranslations>): string | null {
+function daySummary(
+  day: DayGroup,
+  t: ReturnType<typeof useTranslations>,
+): string | null {
   const panels = day.sections.flatMap((s) => s.panels);
   if (panels.length === 0) return null;
-  const venues = [...new Set(panels.flatMap((p) => p.rooms.map((r) => r.title)))];
-  return [t("programSessions", { count: panels.length }), ...venues].join(" · ");
+  const venues = [
+    ...new Set(panels.flatMap((p) => p.rooms.map((r) => r.title))),
+  ];
+  return [t("programMoments", { count: panels.length }), ...venues].join(" · ");
 }
 
 /**
@@ -82,7 +101,9 @@ export function ProgramDayTabs({
   useEffect(() => {
     function focus(key: string) {
       clearPendingSessionFocus();
-      const dayIdx = days.findIndex((d) => d.sections.some((sec) => sec.panels.some((p) => p.key === key)));
+      const dayIdx = days.findIndex((d) =>
+        d.sections.some((sec) => sec.panels.some((p) => p.key === key)),
+      );
       if (dayIdx < 0) return;
       setActiveIdx(dayIdx);
       setFocusKey(key);
@@ -101,7 +122,9 @@ export function ProgramDayTabs({
   useEffect(() => {
     if (!focusKey) return;
     const scroll = setTimeout(() => {
-      document.getElementById(`sessao-${focusKey}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      document
+        .getElementById(`sessao-${focusKey}`)
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
     }, 120);
     const clear = setTimeout(() => setFocusKey(null), 4500);
     return () => {
@@ -170,13 +193,23 @@ export function ProgramDayTabs({
                       >
                         {parts.weekday}
                       </span>
-                      <span className={cn("text-[11px]", active ? "text-white/60" : "text-slate")}>
+                      <span
+                        className={cn(
+                          "text-[11px]",
+                          active ? "text-white/60" : "text-slate",
+                        )}
+                      >
                         {parts.month}
                       </span>
                     </span>
                   </>
                 ) : (
-                  <span className={cn("text-sm font-semibold", active ? "text-white" : "text-ink")}>
+                  <span
+                    className={cn(
+                      "text-sm font-semibold",
+                      active ? "text-white" : "text-ink",
+                    )}
+                  >
                     {t("programDay", { n: i + 1 })}
                   </span>
                 )}
@@ -194,32 +227,158 @@ export function ProgramDayTabs({
       {/* "{count} sessões · venue1 · venue2" — only what's actually
        * derivable from this day's own panels (room titles), nothing
        * invented (no theme/title field exists on a Pulse day). */}
-      {daySummary(day, t) && <p className="text-sm text-slate">{daySummary(day, t)}</p>}
+      {daySummary(day, t) && (
+        <p className="text-sm text-slate">{daySummary(day, t)}</p>
+      )}
 
-      {(() => {
-        // One continuous timeline for the whole day — each card carries
-        // its own section/category pill now (see ProgramItem), so the big
-        // per-section header+rail break this used to have was just the
-        // same information shown twice.
-        const dayPanels = day.sections.flatMap((s) => s.panels);
-        return (
-          <ol className="relative flex flex-col">
-            {dayPanels.map((panel, i) => (
-              <ProgramItem
-                key={panel.key}
-                eventId={eventId}
-                panel={panel}
-                last={i === dayPanels.length - 1}
-                highlighted={panel.key === focusKey}
-                sessionsBySlug={sessionsBySlug}
-                eventTitle={eventTitle}
-                logoUrl={logoUrl}
-              />
-            ))}
-          </ol>
-        );
-      })()}
+      {day.sections.map((section, si) => (
+        <ProgramSection
+          key={`${section.title}-${si}`}
+          eventId={eventId}
+          section={section}
+          focusKey={focusKey}
+          sessionsBySlug={sessionsBySlug}
+          eventTitle={eventTitle}
+          logoUrl={logoUrl}
+        />
+      ))}
     </div>
+  );
+}
+
+/** Morning / afternoon / evening, from when the block starts. */
+function dayPeriod(
+  panels: Panel[],
+): "programMorning" | "programAfternoon" | "programEvening" | null {
+  const from = panels
+    .map((p) => p.timeFrom)
+    .filter(Boolean)
+    .sort()[0];
+  const hour = from ? Number(from.slice(0, 2)) : NaN;
+  if (Number.isNaN(hour)) return null;
+  return hour < 12
+    ? "programMorning"
+    : hour < 18
+      ? "programAfternoon"
+      : "programEvening";
+}
+
+/** "08:00 – 12:10" from the first start and the last end of a block. */
+function blockTimes(panels: Panel[]): string | null {
+  const from = panels
+    .map((p) => p.timeFrom)
+    .filter(Boolean)
+    .sort()[0];
+  const to = panels
+    .map((p) => p.timeTo)
+    .filter(Boolean)
+    .sort()
+    .at(-1);
+  if (!from) return null;
+  return to && to !== from ? `${from} – ${to}` : from;
+}
+
+/**
+ * One Pulse section as a block (client 2026-12-08, from the reference
+ * agenda): the section's title once, on top, with time-range and venue
+ * chips; its sessions below as a timeline — no longer repeating the
+ * section name as a pill on every single session.
+ */
+function ProgramSection({
+  eventId,
+  section,
+  focusKey,
+  sessionsBySlug,
+  eventTitle,
+  logoUrl,
+}: {
+  eventId: string;
+  section: { title: string; panels: Panel[] };
+  focusKey: string | null;
+  sessionsBySlug: SessionsBySlug;
+  eventTitle: string;
+  logoUrl: string | null;
+}) {
+  const t = useTranslations("eventTabs");
+  // in clock order (Pulse returns them in creation order)
+  const panels = [...section.panels].sort((a, b) =>
+    (a.timeFrom || "99").localeCompare(b.timeFrom || "99"),
+  );
+  const times = blockTimes(panels);
+  const period = dayPeriod(panels);
+  const rooms = [
+    ...new Set(panels.flatMap((p) => p.rooms.map((r) => r.title))),
+  ];
+  // the venue goes on the header when the whole block shares it
+  const sharedRoom = rooms.length === 1;
+  const chip =
+    "inline-flex max-w-full items-center gap-1.5 rounded-full border border-line bg-paper-2/60 px-3 py-1.5 text-xs text-ink sm:text-sm";
+
+  return (
+    <section className="relative overflow-hidden rounded-[1.25rem] border border-line bg-paper shadow-[0_2px_14px_rgba(0,27,50,0.05)]">
+      <span
+        aria-hidden
+        className="absolute inset-y-0 left-0 w-1 bg-brand-red"
+      />
+
+      <header className="border-b border-line px-5 pt-5 pb-4 sm:px-7 sm:pt-6 sm:pb-5">
+        <p className="font-mono text-[10px] font-semibold tracking-[0.18em] text-brand-red uppercase sm:text-[11px]">
+          {[
+            period ? t(period) : null,
+            t("programMoments", { count: panels.length }),
+          ]
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
+        {section.title && (
+          <h3 className="mt-1.5 font-display text-xl leading-tight text-brand-navy [overflow-wrap:anywhere] sm:text-2xl lg:text-[1.75rem]">
+            {section.title}
+          </h3>
+        )}
+        {(times || (sharedRoom && rooms[0])) && (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {times && (
+              <span className={chip}>
+                <Clock
+                  aria-hidden
+                  size={14}
+                  className="shrink-0 text-brand-red"
+                />
+                <strong className="font-semibold tabular-nums">{times}</strong>
+              </span>
+            )}
+            {sharedRoom && rooms[0] && (
+              <span className={chip}>
+                <MapPin
+                  aria-hidden
+                  size={14}
+                  className="shrink-0 text-brand-red"
+                />
+                <span className="min-w-0 [overflow-wrap:anywhere]">
+                  {rooms[0]}
+                </span>
+              </span>
+            )}
+          </div>
+        )}
+      </header>
+
+      <ol className="flex flex-col px-3 pt-4 pb-2 sm:px-6 sm:pt-5">
+        {panels.map((panel, i) => (
+          <ProgramItem
+            key={panel.key}
+            eventId={eventId}
+            panel={panel}
+            last={i === panels.length - 1}
+            showRoom={!sharedRoom}
+            highlighted={panel.key === focusKey}
+            sessionsBySlug={sessionsBySlug}
+            eventTitle={eventTitle}
+            logoUrl={logoUrl}
+          />
+        ))}
+      </ol>
+    </section>
   );
 }
 
@@ -227,6 +386,7 @@ function ProgramItem({
   eventId,
   panel,
   last,
+  showRoom,
   highlighted = false,
   sessionsBySlug,
   eventTitle,
@@ -235,63 +395,77 @@ function ProgramItem({
   eventId: string;
   panel: Panel;
   last: boolean;
+  showRoom: boolean;
   highlighted?: boolean;
   sessionsBySlug: SessionsBySlug;
   eventTitle: string;
   logoUrl: string | null;
 }) {
   const overflow = panel.speakers.length - 4;
+  const description = panel.description
+    ? stripHtml(panel.description, 220)
+    : "";
 
   return (
     <li
       id={`sessao-${panel.key}`}
-      className="grid scroll-mt-24 grid-cols-[3.25rem_1.5rem_1fr] gap-x-3 sm:grid-cols-[4rem_1.5rem_1fr]"
+      className="grid scroll-mt-24 grid-cols-[2.75rem_1.25rem_minmax(0,1fr)] gap-x-2 sm:grid-cols-[3.5rem_1.5rem_minmax(0,1fr)] sm:gap-x-3"
     >
       {/* time */}
-      <div className="pt-4 text-right tabular-nums">
+      <div className="pt-3 text-right tabular-nums">
         {panel.timeFrom && (
-          <p className="text-sm leading-none font-bold text-brand-navy">{panel.timeFrom}</p>
+          <p className="text-sm leading-none font-bold text-brand-navy sm:text-base">
+            {panel.timeFrom}
+          </p>
         )}
-        {panel.timeTo && <p className="mt-1 text-[11px] text-slate">{panel.timeTo}</p>}
+        {panel.timeTo && (
+          <p className="mt-1 text-[11px] text-slate">{panel.timeTo}</p>
+        )}
       </div>
 
       {/* timeline rail */}
       <div className="relative flex justify-center">
         <span
-          className={cn("absolute top-0 w-px bg-line", last ? "h-4" : "bottom-0")}
+          className={cn(
+            "absolute top-0 w-px bg-line",
+            last ? "h-4" : "bottom-0",
+          )}
           aria-hidden
         />
         <span
-          className="relative z-10 mt-4 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border-2 border-brand-red bg-paper"
+          className="relative z-10 mt-3 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 border-brand-red bg-paper"
           aria-hidden
         >
-          <Check size={8} strokeWidth={3} className="text-brand-red" />
+          <Check size={9} strokeWidth={3} className="text-brand-red" />
         </span>
       </div>
 
-      {/* session card */}
-      <div className="min-w-0 pb-5">
+      {/* session */}
+      <div className="min-w-0 pb-3">
         <Link
           href={`/eventos/${eventId}/paineis/${panel.key}`}
           className={cn(
-            "block rounded-brand border bg-paper px-4 py-3.5 transition-all duration-500 hover:border-brand-red/40 hover:bg-paper-2",
-            highlighted
-              ? "border-brand-red shadow-[0_0_0_4px_rgba(191,38,46,0.15)] ring-1 ring-brand-red"
-              : "border-line",
+            "block rounded-xl px-3 py-2.5 transition-all duration-500 hover:bg-paper-2 sm:px-4 sm:py-3",
+            highlighted &&
+              "bg-brand-red/5 shadow-[0_0_0_4px_rgba(191,38,46,0.15)] ring-1 ring-brand-red",
           )}
         >
-          {panel.sectionTitle && (
-            <p className="mb-1.5 inline-block rounded-full bg-brand-red/10 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-[0.1em] text-brand-red uppercase">
-              {panel.sectionTitle}
+          <p className="text-[15px] leading-snug font-semibold text-brand-navy [overflow-wrap:anywhere] sm:text-base">
+            {panel.title}
+          </p>
+          {description && (
+            <p className="mt-1 line-clamp-3 text-[13px] leading-relaxed text-slate [overflow-wrap:anywhere] sm:text-sm">
+              {description}
             </p>
           )}
-          {panel.rooms.length > 0 && (
-            <p className="mb-1.5 flex items-center gap-1.5 text-[11px] text-slate">
-              <MapPin size={12} className="shrink-0 text-brand-red" />
-              {panel.rooms.map((r) => r.title).join(" · ")}
+          {showRoom && panel.rooms.length > 0 && (
+            <p className="mt-1.5 flex items-start gap-1.5 text-[11px] text-slate sm:text-xs">
+              <MapPin size={12} className="mt-px shrink-0 text-brand-red" />
+              <span className="min-w-0 [overflow-wrap:anywhere]">
+                {panel.rooms.map((r) => r.title).join(" · ")}
+              </span>
             </p>
           )}
-          <p className="font-display text-base leading-snug text-brand-navy">{panel.title}</p>
 
           {panel.speakers.length === 1 ? (
             <SingleSpeakerRow
@@ -312,7 +486,9 @@ function ProgramItem({
                       speaker={{
                         slug,
                         name: sp.name,
-                        role: [sp.occupation, sp.company].filter(Boolean).join(", "),
+                        role: [sp.occupation, sp.company]
+                          .filter(Boolean)
+                          .join(", "),
                         occupation: sp.occupation || undefined,
                         company: sp.company || undefined,
                         photoUrl: sp.photoUrl,
@@ -321,7 +497,12 @@ function ProgramItem({
                       eventTitle={eventTitle}
                       logoUrl={logoUrl}
                     >
-                      <Avatar photoUrl={sp.photoUrl} name={sp.name} size={32} ring />
+                      <Avatar
+                        photoUrl={sp.photoUrl}
+                        name={sp.name}
+                        size={32}
+                        ring
+                      />
                     </SpeakerButton>
                   );
                 })}
@@ -350,11 +531,11 @@ function SingleSpeakerRow({
   eventTitle: string;
   logoUrl: string | null;
 }) {
-  const role = [speaker.occupation, speaker.company].filter(Boolean).join(" · ");
+  const role = speakerRole(speaker.occupation, speaker.company);
   const slug = speakerSlug(speaker.name, speaker.company);
   return (
     <SpeakerButton
-      className="mt-3 flex items-center gap-2.5 text-left"
+      className="mt-3 flex w-full max-w-full min-w-0 items-center gap-2.5 text-left"
       speaker={{
         slug,
         name: speaker.name,
@@ -367,10 +548,18 @@ function SingleSpeakerRow({
       eventTitle={eventTitle}
       logoUrl={logoUrl}
     >
-      <Avatar photoUrl={speaker.photoUrl} name={speaker.name} size={32} />
-      <div className="min-w-0">
-        <p className="truncate text-sm font-semibold text-ink">{speaker.name}</p>
-        {role && <p className="truncate text-[11px] text-slate">{role}</p>}
+      <span className="shrink-0">
+        <Avatar photoUrl={speaker.photoUrl} name={speaker.name} size={32} />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-sm leading-snug font-semibold [overflow-wrap:anywhere] text-ink">
+          {speaker.name}
+        </p>
+        {role && (
+          <p className="mt-0.5 text-[11px] leading-snug [overflow-wrap:anywhere] text-slate">
+            {role}
+          </p>
+        )}
       </div>
     </SpeakerButton>
   );
