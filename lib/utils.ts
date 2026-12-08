@@ -31,11 +31,25 @@ export function sanitizeFileName(name: string): string {
  * up as literal "&lt;h1&gt;..." in search results and share previews —
  * `SafeHtml` (components/ui/SafeHtml.tsx) is for rendering it as markup
  * in the page body instead. */
+function decodeEntities(text: string) {
+  return text
+    .replace(/&nbsp;/g, " ")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&amp;/g, "&");
+}
+
 export function stripHtml(html: string, maxLength = 160) {
   // Insert a space at block boundaries first, or adjacent blocks run
   // together with no separator (e.g. "...2026Feira Internacional...").
   const spaced = html.replace(/<\/(p|div|h[1-6]|li|br)>/gi, " ");
-  const text = sanitizeHtml(spaced, { allowedTags: [], allowedAttributes: {} })
+  // Plain text out: sanitize-html leaves entities encoded ("&amp;") and
+  // React escapes again — decode the common ones ("ICT & Cloud").
+  const text = decodeEntities(
+    sanitizeHtml(spaced, { allowedTags: [], allowedAttributes: {} }),
+  )
     .replace(/\s+/g, " ")
     .trim();
   return text.length > maxLength ? `${text.slice(0, maxLength - 1)}…` : text;
@@ -88,9 +102,10 @@ export function initials(name: string) {
  * currency code alongside ticket prices — MZN is MediaCraft's only market
  * so it's hardcoded here rather than threaded through every call site. */
 export function formatPrice(amount: number, locale: string) {
-  return new Intl.NumberFormat(intlLocale(locale), { style: "currency", currency: "MZN" }).format(
-    amount,
-  );
+  return new Intl.NumberFormat(intlLocale(locale), {
+    style: "currency",
+    currency: "MZN",
+  }).format(amount);
 }
 
 /** Earliest/latest date across a Pulse `scheduleDates[]` array — event
@@ -111,16 +126,22 @@ export function scheduleDateRange(dates: { date: string }[]) {
  * `scheduleDateRange`'s note on why that happens). */
 export function earliestScheduleDate(dates: { date: string }[]) {
   if (dates.length === 0) return null;
-  return dates.reduce((soonest, d) => (d.date < soonest ? d.date : soonest), dates[0].date);
+  return dates.reduce(
+    (soonest, d) => (d.date < soonest ? d.date : soonest),
+    dates[0].date,
+  );
 }
 
 /** Calendar-day difference between an ISO date and today (0 = today, 1 =
  * tomorrow, negative = already started/past) — ignores time-of-day so an
  * event later today still reads as "0 days away", not a fraction. */
 export function daysUntil(iso: string) {
-  const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const startOfDay = (d: Date) =>
+    new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
   const msPerDay = 24 * 60 * 60 * 1000;
-  return Math.round((startOfDay(new Date(iso)) - startOfDay(new Date())) / msPerDay);
+  return Math.round(
+    (startOfDay(new Date(iso)) - startOfDay(new Date())) / msPerDay,
+  );
 }
 
 /** Mirrors the Pulse backend's own validation
@@ -128,7 +149,10 @@ export function daysUntil(iso: string) {
  * method-specific first-two-digits rule in `enroll.validation.ts`) so the
  * UI can reject an obviously-wrong mobile money number before a round
  * trip. Kept in sync manually — if Pulse changes the rule, this drifts. */
-export function isValidMobileMoneyNumber(phoneNumber: string, method: "mpesa" | "emola") {
+export function isValidMobileMoneyNumber(
+  phoneNumber: string,
+  method: "mpesa" | "emola",
+) {
   if (!/^[28][234567]\d{7}$/.test(phoneNumber)) return false;
   const operatorDigit = phoneNumber[1];
   const validDigits = method === "mpesa" ? ["4", "5"] : ["6", "7"];
@@ -141,7 +165,10 @@ export function isValidMobileMoneyNumber(phoneNumber: string, method: "mpesa" | 
  * (ticket QR code only makes sense once there's actually a paid ticket
  * behind it; see lib/networking/attendeeIdentity.ts). */
 export function isEventFree(event: { tickets: { price: number }[] }): boolean {
-  return event.tickets.length === 0 || event.tickets.every((ticket) => ticket.price === 0);
+  return (
+    event.tickets.length === 0 ||
+    event.tickets.every((ticket) => ticket.price === 0)
+  );
 }
 
 /** "CC Joaquim Chissano, Maputo" — falls back gracefully when parts are missing. */
@@ -163,7 +190,9 @@ export function formatEventLocation(location: {
  * `timezone` field — close enough for a "show the live indicator" UI touch,
  * not precise enough to gate anything that matters.
  */
-export function isEventLiveNow(dates: { date: string; timeFrom: string; timeTo: string }[]) {
+export function isEventLiveNow(
+  dates: { date: string; timeFrom: string; timeTo: string }[],
+) {
   const now = Date.now();
   return dates.some((d) => {
     const day = d.date.slice(0, 10);
@@ -180,7 +209,9 @@ export function isEventLiveNow(dates: { date: string; timeFrom: string; timeTo: 
  * earliest start to its latest end, covering lunch breaks and overnight
  * gaps on a multi-day event too. Null (no usable dates) reads as not
  * ongoing — never show the pop-up on data we can't actually check. */
-export function isEventOngoing(dates: { date: string; timeFrom: string; timeTo: string }[]): boolean {
+export function isEventOngoing(
+  dates: { date: string; timeFrom: string; timeTo: string }[],
+): boolean {
   const start = earliestScheduleStart(dates);
   const end = latestScheduleEnd(dates);
   if (!start || !end) return false;
@@ -195,9 +226,13 @@ export function isEventOngoing(dates: { date: string; timeFrom: string; timeTo: 
  * Same defensive fallback as `latestScheduleEnd` for a missing/bad
  * `timeFrom` (start-of-day, so one broken entry can't NaN-poison the
  * whole Math.min). Null with no usable dates. */
-export function earliestScheduleStart(dates: { date: string; timeFrom: string }[]): string | null {
+export function earliestScheduleStart(
+  dates: { date: string; timeFrom: string }[],
+): string | null {
   const starts = dates
-    .map((d) => new Date(`${d.date.slice(0, 10)}T${d.timeFrom || "00:00"}:00`).getTime())
+    .map((d) =>
+      new Date(`${d.date.slice(0, 10)}T${d.timeFrom || "00:00"}:00`).getTime(),
+    )
     .filter((t) => Number.isFinite(t));
   if (starts.length === 0) return null;
   return new Date(Math.min(...starts)).toISOString();
@@ -207,12 +242,16 @@ export function earliestScheduleStart(dates: { date: string; timeFrom: string }[
  * default the rating pop-up's window to "opens 1h before the event's own
  * last session ends" when an admin hasn't set one explicitly (see
  * getActiveRatingForm in lib/bff). Null with no usable dates. */
-export function latestScheduleEnd(dates: { date: string; timeTo: string }[]): string | null {
+export function latestScheduleEnd(
+  dates: { date: string; timeTo: string }[],
+): string | null {
   // `timeTo` is occasionally missing/empty on a real session (confirmed
   // live 2026-10-09) — falls back to end-of-day for that one entry rather
   // than let a single bad value NaN-poison Math.max for every date.
   const ends = dates
-    .map((d) => new Date(`${d.date.slice(0, 10)}T${d.timeTo || "23:59"}:00`).getTime())
+    .map((d) =>
+      new Date(`${d.date.slice(0, 10)}T${d.timeTo || "23:59"}:00`).getTime(),
+    )
     .filter((t) => Number.isFinite(t));
   if (ends.length === 0) return null;
   return new Date(Math.max(...ends)).toISOString();
@@ -275,7 +314,10 @@ export function inkOn(hex: string): string {
     const c = v / 255;
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   };
-  const L = 0.2126 * lin((num >> 16) & 0xff) + 0.7152 * lin((num >> 8) & 0xff) + 0.0722 * lin(num & 0xff);
+  const L =
+    0.2126 * lin((num >> 16) & 0xff) +
+    0.7152 * lin((num >> 8) & 0xff) +
+    0.0722 * lin(num & 0xff);
   return L > 0.45 ? "#001b32" : "#ffffff";
 }
 
@@ -295,4 +337,17 @@ export function darkenHex(hex: string, amount = 0.18): string {
  * (client 2026-12-04), so "en" formats as en-GB ("4 December 2026"). */
 export function intlLocale(locale: string): string {
   return locale === "en" ? "en-GB" : locale;
+}
+
+/** "Cargo · Empresa" — without the company when the occupation already
+ * names it (Pulse often has "…, HUAWEI" + company "HUAWEI"). */
+export function speakerRole(
+  occupation?: string | null,
+  company?: string | null,
+  sep = " · ",
+) {
+  const occ = occupation?.trim() ?? "";
+  const co = company?.trim() ?? "";
+  const repeats = co && occ.toLowerCase().includes(co.toLowerCase());
+  return [occ, repeats ? "" : co].filter(Boolean).join(sep);
 }
