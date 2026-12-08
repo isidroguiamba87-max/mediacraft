@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { HistoryText } from "./HistoryText";
 
 /**
@@ -12,12 +12,13 @@ import { HistoryText } from "./HistoryText";
  */
 export function History() {
   const t = useTranslations("about");
+  const isEn = useLocale() === "en";
   const th = useTranslations("about.history");
   const paragraphs = th.raw("paragraphs") as string[];
   const summary = th.raw("summary") as string[];
 
   return (
-    <section id="historia" className="bg-white pt-6 pb-6 sm:pt-8 sm:pb-8">
+    <section translate={isEn ? "no" : undefined} id="historia" className="bg-white pt-6 pb-6 sm:pt-8 sm:pb-8">
       <div className="mx-auto max-w-container px-6 lg:px-10">
         <h2 className="inline-block border-b-[1.5px] border-[color-mix(in_srgb,var(--brand-red)_55%,white)] pb-2 text-brand-navy">
           <span className="font-body text-3xl leading-none font-bold tracking-tight uppercase sm:text-[2.75rem]">

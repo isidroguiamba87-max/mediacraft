@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ChevronRight } from "lucide-react";
 import { TeamDeck } from "./TeamDeck";
 
@@ -13,9 +13,10 @@ const body = "mt-3 max-w-5xl font-body text-base leading-snug text-white sm:text
  */
 export function Team() {
   const t = useTranslations("team");
+  const isEn = useLocale() === "en";
 
   return (
-    <section className="bg-white">
+    <section translate={isEn ? "no" : undefined} className="bg-white">
       <div className="mx-auto flex max-w-container flex-col gap-5 px-6 py-6 sm:gap-6 sm:py-8 lg:px-10">
         <div className={navyCard}>
           <h2 className="inline-block border-b border-white/80 pr-6 pb-2 text-white">

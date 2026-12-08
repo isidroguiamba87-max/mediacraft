@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Mail, MapPin, Heart } from "lucide-react";
 import { LinkedinIcon, InstagramIcon, FacebookIcon } from "@/components/ui/SocialIcons";
 import { Link } from "@/config/i18n";
@@ -12,6 +12,7 @@ const FLAGSHIP_EVENT_SLUG = "forum-diplomacia-turismo-investimento-2026";
 
 export function Footer() {
   const t = useTranslations("footer");
+  const isEn = useLocale() === "en";
   const tNav = useTranslations("nav");
   const { openPulse } = usePulse();
   const year = new Date().getFullYear();
@@ -25,7 +26,7 @@ export function Footer() {
   const col = "footer-col lg:pl-6";
 
   return (
-    <footer className="footer-ground font-body text-white">
+    <footer translate={isEn ? "no" : undefined} className="footer-ground font-body text-white">
       <div className="mx-auto max-w-[120rem] px-6 pt-10 pb-8 sm:px-10 lg:px-[5.3%] lg:pt-12 lg:pb-8">
         <div className="grid grid-cols-2 gap-x-8 gap-y-8 lg:grid-cols-[minmax(0,1.55fr)_auto_auto_minmax(0,1.3fr)_auto] lg:gap-x-6">
           <div className="col-span-2 lg:col-span-1">

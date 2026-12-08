@@ -116,3 +116,69 @@ export const pillarDetails: PillarDetail[] = [
     ],
   },
 ];
+
+/**
+ * Client's own English copy for the same three popups (2026-12-08), same
+ * order as `pillarDetails`. Shown verbatim on /en — the popup is marked
+ * translate="no" there so the page-wide machine translation leaves it alone.
+ */
+export const pillarDetailsEn: PillarDetail[] = [
+  {
+    title: "Strategic communications and influence",
+    intro: [
+      "Announcing an investment, leading an institution through change or responding to a sensitive issue calls for a clear position and a sound understanding of how people are likely to respond. Media Craft Mozambique helps businesses, public institutions and development organisations decide where they stand, explain their decisions and engage the people those decisions affect.",
+      "Our advice draws on knowledge of Mozambique’s business, institutional and social context. We consider how a decision may be received, who needs a voice in the discussion and which relationships a client needs to build or strengthen to take its priorities forward.",
+    ],
+    outro: [],
+    sections: [
+      {
+        title: "Positioning",
+        text: "What does an organisation want to be known for, and how can its leaders make that position credible? We help clients articulate their position and develop a clear account of the decisions and priorities behind it. This includes preparing spokespeople to explain decisions, answer difficult questions and address issues that could affect reputation or public confidence.",
+      },
+      {
+        title: "Institutional relations and stakeholder engagement",
+        text: "A public official, an industry association and a community affected by a project may each bring different priorities to the same discussion. We identify whose involvement matters, understand their interests and help clients plan how to engage them. Where progress depends on several parties, we structure discussions so that businesses, public institutions, development partners and communities can identify common ground.",
+      },
+      {
+        title: "Media relations, content and campaigns",
+        text: "What people need to understand, and how they can take part, guides the choice of channel and format. We develop media relations strategies, produce editorial and audiovisual content, and design and deliver campaigns that inform the public and encourage participation.",
+      },
+      {
+        title: "Programme delivery and follow-up",
+        text: "We coordinate communications programmes from strategy through to delivery. Depending on the brief, that may involve running a public campaign, consulting partners or convening decision-makers. We track how audiences respond and adjust the work as circumstances change.",
+      },
+    ],
+  },
+  {
+    title: "Reputation takes shape before the first meeting",
+    intro: [
+      "By the time a prospective partner sits down with you, they may already have a view of your organisation and its leaders. A search result, an interview with your managing director or a conversation with a former client can influence what they expect of you and how much confidence they bring to the discussion.",
+      "At Media Craft Mozambique, our reputation work starts with two questions. How do the people who matter to your organisation see you today? What do you want them to know and trust you for? A company may have a high public profile while its strongest expertise remains largely unknown. A leader may want to shape debate on an issue but have had few opportunities to put their experience on the record.",
+      "We help companies, institutions and leaders understand where those gaps lie. We look at media coverage and digital presence, listen to stakeholders and examine what the organisation’s own decisions and relationships say about it. That assessment informs how we advise clients on positioning, corporate and institutional communications, media relations and engagement with key stakeholders.",
+      "Sometimes the priority is to give a leader a stronger voice on an issue they know well. At other times, it is to explain a difficult decision directly to the people it affects. In both cases, the aim is a reputation that reflects what the organisation wants to be known for and what people can recognise in its conduct.",
+    ],
+    outro: [],
+  },
+  {
+    title: "Corporate and institutional events",
+    intro: [
+      "Hosting an event is a public expression of what matters to an organisation. The subject it puts on the agenda, the people it invites and the room it gives them to contribute all influence how others see its role in the sector.",
+      "Media Craft Mozambique designs and produces conferences, industry forums, executive roundtables, institutional meetings and brand experiences. Each starts with a conversation about what the client wants to achieve and whose participation will make a difference.",
+    ],
+    outro: [],
+    sections: [
+      {
+        title: "Strategic convening and institutional influence",
+        text: "Some issues need a public forum where business leaders, public institutions and industry partners can examine a shared priority. Others call for a smaller table, where a proposal can be tested in confidence or two parties can explore a partnership. Our knowledge of Mozambique’s business and institutional landscape helps us advise on the format, shape the agenda with the client and secure the participation of people who can move the discussion forward.",
+      },
+      {
+        title: "Participant experience and event production",
+        text: "The invitation should make clear why someone has been asked to attend and what they can contribute. That same care runs through the welcome, protocol, stage design and audiovisual production. A delegate following a live demonstration needs a clear view of the detail. A chair leading a sensitive discussion needs time for an exchange. Those practical considerations guide how we design the space and run the programme.",
+      },
+      {
+        title: "Communications and follow-up",
+        text: "The purpose of the event guides the speaker briefings, the stories we develop and the media coverage we coordinate. Where the brief extends beyond the event, we prepare concise summaries for decision-makers, record commitments and identify who needs to reconnect and why. This gives the host a clear basis for its next conversation with participants and partners.",
+      },
+    ],
+  },
+];
