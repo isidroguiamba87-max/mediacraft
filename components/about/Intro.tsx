@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 /**
  * "Sobre nós" opening (client design 2026-12-03): navy heading with the red
@@ -11,12 +11,13 @@ import { useTranslations } from "next-intl";
  */
 export function Intro() {
   const t = useTranslations("about");
+  const isEn = useLocale() === "en";
   const tNav = useTranslations("nav");
   const paragraphs = t.raw("introParagraphs") as string[];
   const approach = t.raw("approach") as { title: string; text: string }[];
 
   return (
-    <section className="bg-white">
+    <section translate={isEn ? "no" : undefined} className="bg-white">
       <div className="mx-auto max-w-container px-6 pt-6 pb-6 sm:pt-8 sm:pb-8 lg:px-10">
         <h2 className="inline-block border-b-[1.5px] border-brand-red pb-2 font-body text-3xl leading-none font-bold tracking-tight text-brand-navy uppercase sm:text-4xl">
           {tNav("about")}

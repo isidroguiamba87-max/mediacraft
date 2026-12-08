@@ -17,11 +17,15 @@ export function PillarDetailModal({
   photo,
   closeLabel,
   onClose,
+  verbatim = false,
 }: {
   detail: PillarDetail;
   photo?: string;
   closeLabel: string;
   onClose: () => void;
+  /** Text is already in the page's language (client copy): keep the
+   * page-wide machine translation off it. */
+  verbatim?: boolean;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
   // Latest onClose without re-running the open/close effect (which would
@@ -59,6 +63,7 @@ export function PillarDetailModal({
     >
       <div
         role="dialog"
+        translate={verbatim ? "no" : undefined}
         aria-modal="true"
         aria-labelledby="pillar-detail-title"
         onClick={(e) => e.stopPropagation()}

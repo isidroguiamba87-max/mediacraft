@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Target } from "lucide-react";
 
 const VALUE_KEYS = ["boldness", "inclusion", "curiosity", "empathy"] as const;
@@ -44,9 +44,10 @@ function CardHeading({ icon: Icon, children }: { icon: Icon; children: React.Rea
  */
 export function MissionVision() {
   const t = useTranslations("about");
+  const isEn = useLocale() === "en";
 
   return (
-    <section className="pt-8 pb-8 sm:pt-10 sm:pb-10">
+    <section translate={isEn ? "no" : undefined} className="pt-8 pb-8 sm:pt-10 sm:pb-10">
       <div className="mx-auto flex max-w-container flex-col gap-6 px-6 sm:px-10 lg:px-16 xl:px-24">
         {(["mission", "vision"] as const).map((id) => (
           <article key={id} className={cardClass}>

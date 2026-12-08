@@ -5,7 +5,7 @@ import Image from "next/image";
 
 import { useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { services } from "@/content/services";
 import type { Service } from "@/types";
 import { cn } from "@/lib/utils";
@@ -50,6 +50,7 @@ const ringDist = (i: number, active: number) => {
  */
 export function ServicesOrbit() {
   const t = useTranslations("services");
+  const isEn = useLocale() === "en";
   const reduce = useReducedMotion();
 
   const sectionRef = useRef<HTMLElement>(null);
@@ -145,6 +146,7 @@ export function ServicesOrbit() {
   return (
     <section
       ref={sectionRef}
+      translate={isEn ? "no" : undefined}
       className="orbit-section what-ground relative overflow-hidden"
       aria-roledescription="carousel"
       aria-label={t("carousel")}

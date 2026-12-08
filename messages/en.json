@@ -49,14 +49,14 @@
   "showcase": {
     "metaTitle": "Visual demo",
     "pillars": [
-      "Strategic communication and influence",
+      "Communications",
       "Reputation",
-      "Corporate events and platforms of influence"
+      "Corporate Events"
     ],
     "pillarDescriptions": [
-      "Media Craft Mozambique is a leading Mozambican company in strategic communication, reputation management and corporate events. We help brands, institutions and organisations navigate challenges, drive growth and strengthen strategic connections.",
-      "Media Craft Mozambique is a leading Mozambican company in strategic communication, reputation management and corporate events. We help brands, institutions and organisations navigate challenges, drive growth and strengthen strategic connections.",
-      "We conceive and deliver conferences, forums and events that bring institutions, companies and decision-makers together. From defining the concept to production and following up on results, we combine content, communication and execution to create spaces for dialogue, relationships and business development."
+      "We support companies and institutions in shaping their messages and communicating with the audiences they need to reach. We integrate strategy, public relations, media relations and content production to bring clarity to their positioning and continuity to their institutional presence.",
+      "We help companies, institutions and leaders build, manage and protect their reputations. We start by understanding how they are seen today and how they want to be seen by the people who matter to their work. This insight guides how we position each client, shape their communications and engage with the media and other key audiences to build trust, strengthen credibility and navigate sensitive issues.",
+      "We conceive and deliver conferences, forums and events that bring institutions, companies and decision-makers together. From concept development to production and the follow-up of outcomes, we align content, communication and delivery to create spaces for dialogue, relationship-building and business development."
     ],
     "trust": "+70 partners · +5000 attendees · +15 countries",
     "numbersEyebrow": "Media Craft Mozambique in numbers",
@@ -83,9 +83,9 @@
     "primaryCta": "View featured event",
     "secondaryCta": "Explore events",
     "explore": {
-      "events": "Explore events",
-      "communication": "Explore communication",
-      "reputation": "Explore reputation"
+      "events": "Explore projects",
+      "communication": "Explore projects",
+      "reputation": "Explore projects"
     },
     "cardTitle": "+15 years",
     "cardSubtitle": "building trust between brands and audiences",
@@ -121,9 +121,9 @@
     "close": "Close",
     "learnMore": "Learn more",
     "banner": {
-      "title": "Strategic communication. Reputation. Corporate events.",
-      "text": "We combine advice, creativity and delivery capacity to help companies and institutions communicate, engage their audiences and bring initiatives to life in Mozambique.",
-      "cta": "Meet Media Craft Mozambique"
+      "title": "Strategic Communications. Reputation. Corporate Events.",
+      "text": "We combine advisory expertise, creativity and delivery capability to help companies and institutions communicate, engage their audiences and bring initiatives to fruition in Mozambique.",
+      "cta": "Discover Media Craft"
     },
     "previous": "Previous theme",
     "next": "Next theme"
@@ -151,28 +151,28 @@
   },
   "services": {
     "swipeMore": "Swipe for more",
-    "eyebrow": "What do we do?",
+    "eyebrow": "What we do",
     "title": "Strategy, delivery, impact.",
     "items": {
       "communication": {
-        "title": "Strategic communication and influence",
-        "description": "Institutional positioning, corporate and public-sector communication, brand and reputation management, stakeholder relations and strategic narrative building."
+        "title": "Strategic and Institutional Communications",
+        "description": "How an organisation is understood affects its ability to lead on an issue, earn trust and build partnerships. We help clients assess how they are perceived, define what they want to be known for and develop messages grounded in their work. That understanding informs our advice on communications strategy, media relations, brand and reputation, with close attention to the client’s priorities and the institutional environment in Mozambique."
       },
       "programs": {
-        "title": "Projects & Programmes Implementation",
-        "description": "Design, coordination and delivery of institutional, development and multisectoral programmes, from planning to execution."
+        "title": "Project and Programme Delivery",
+        "description": "Delivering a project in Mozambique requires a clear understanding of who makes decisions, who will carry out the work and what partners have agreed to deliver. We coordinate projects and programmes for businesses, public institutions and development organisations. Our role is to agree responsibilities, organise teams and resources, and track progress against commitments from the planning stage through to delivery on the ground."
       },
       "content": {
-        "title": "Content, Media & Production",
-        "description": "Editorial design, television formats, audiovisual production, strategic content and executive production."
+        "title": "Content, Media and Production",
+        "description": "Our editorial work begins with two questions. What is the story, and who needs to hear it? The answers guide how we research, script, produce and distribute television programmes, films and institutional content. Whether filming on location or developing a studio interview, we draw on the knowledge and experience of the people closest to the subject."
       },
       "events": {
-        "title": "Corporate events and platforms of influence",
-        "description": "Design and delivery of executive conferences, business forums, institutional events, exhibitions and high-level dialogue and relationship platforms."
+        "title": "Corporate and Institutional Events",
+        "description": "The purpose of a gathering shapes its format. An executive roundtable gives decision-makers room to discuss a specific proposal. A business forum or exhibition can open an industry conversation to a wider audience. Across these formats, including conferences and institutional meetings, we shape the programme, bring the relevant people together and manage communications and production. Where the brief calls for follow-up, we document commitments and identify who can take them forward."
       },
       "campaigns": {
-        "title": "Campaigns & Public Engagement",
-        "description": "Public information campaigns, community involvement, mobilisation and territorial activation initiatives at national and local level."
+        "title": "Campaigns and Public Engagement",
+        "description": "An effective campaign gives people a reason to pay attention and a clear way to take part. We design campaigns that inform the public, raise awareness or mobilise support for an initiative. Our choice of channels, content and activities is grounded in how people get their information and whom they trust. That may mean pairing a media campaign with face-to-face outreach in the communities it aims to reach."
       }
     },
     "next": "Next",
@@ -204,26 +204,26 @@
     "signatureRole": "Founders of Media Craft Mozambique",
     "mission": {
       "title": "Mission",
-      "text": "To help companies and institutions communicate clearly, build trust and deliver initiatives, through strategic advisory, content and coordinated execution."
+      "text": "To help companies and institutions communicate clearly, build trust and bring initiatives to fruition, through strategic advice, content and coordinated delivery."
     },
     "vision": {
       "title": "Vision",
-      "text": "To be a reference in strategic communication and implementation in Mozambique, recognised for our knowledge of the context, the quality of our work and the trust of the relationships we build."
+      "text": "To be a benchmark for strategic communications and implementation in Mozambique, recognised for our understanding of the context, the quality of our work and the trust of the relationships we build."
     },
     "values": {
       "title": "Our values",
       "items": {
         "boldness": {
           "title": "Boldness",
-          "description": "We propose creative approaches and take on challenges with preparation and responsibility."
+          "description": "We put forward creative approaches and take on challenges with preparation and responsibility."
         },
         "inclusion": {
           "title": "Inclusion",
-          "description": "We consider different perspectives and encourage the participation of the relevant audiences."
+          "description": "We consider different perspectives and encourage the participation of relevant audiences."
         },
         "curiosity": {
           "title": "Curiosity",
-          "description": "We seek to understand the issues, the contexts and the people before shaping a response."
+          "description": "We seek to understand the issues, contexts and people before defining a response."
         },
         "empathy": {
           "title": "Empathy",
@@ -245,28 +245,26 @@
         }
       ],
       "paragraphs": [
-        "It all began with two women, Linda from Niassa and Vanessa from Zambézia, united by a shared passion: communication. Coming from different backgrounds, they followed different paths, facing the challenges and demands of the corporate world and shaping themselves through experience that only practice allows — until the day they understood that their country's story needed to be told by voices that belonged to it.",
-        "That realisation led them to leave the security of traditional jobs behind to build something bigger than themselves. That is how Criattus Mozambique was born, and later, driven by the same values and an even broader vision of the transformative power of communication, they brought Media Craft Mozambique to life.",
-        "But they did not just found companies. They built bridges between past and future, between tradition and innovation, between who we are and who we can become. They saw communication as an act of identity and resistance, and reputation-building as a way of giving back to society — with values, purpose and legacy.",
-        "In a landscape where, for so long, narratives were imported and disconnected from local reality, Linda and Vanessa chose to put down roots. They brought an unshakeable commitment to diversity to the centre of Mozambican communication, creating spaces where different voices, ideas and perspectives meet and grow stronger — inspiring creativity, innovation and real impact.",
-        "At Media Craft Mozambique, communication goes beyond service: it is a mission. It is a way of honouring stories, amplifying voices that deserve to be heard, turning dialogue into movements and events into meaningful milestones. Because communicating is not just informing — it is building memory, affirming identity and opening paths to a future where the African narrative, told by those who live it, occupies the place it has always belonged.",
-        "Linda and Vanessa took the first step. Today, Media Craft Mozambique continues to amplify that voice through strategic communication, public relations, reputation management, branding, corporate event curation and creative content production — turning ideas into authentic narratives that connect brands, companies and institutions with their audiences. We build strategies that consolidate presence, stories that inspire and experiences that leave a mark."
+        "Originally from the provinces of Niassa and Zambézia respectively, Linda Fernando and Vanessa Cadir found a common purpose in communications. Their professional paths, built in different settings and shaped by the demands of the corporate world, enabled them to develop their own perspective on the role of communication in society and on the importance of valuing narratives that emerge from local realities.",
+        "The decision to become entrepreneurs grew out of that vision and the desire to build a venture with its own identity. Before Media Craft Mozambique, the founders were involved in creating Criattus Mozambique, an experience that marked an important stage in their entrepreneurial journey. Later, driven by a broader vision of what communication could achieve, they moved on to a venture with new areas of activity and greater capacity to make an impact.",
+        "Valuing Mozambican and African stories, representation and a diversity of perspectives are part of this vision. In a context where many narratives are shaped by external references, Media Craft seeks to contribute to communication that is closer to local realities, creating opportunities for different voices, ideas and experiences to find space and expression.",
+        "Today, its work spans strategic communications, public relations, reputation management, branding, the curation and production of corporate events, and creative content production. Through these areas, the company develops strategies and experiences that help brands, companies and institutions consolidate their positioning, strengthen relationships with their audiences and communicate with greater consistency and authenticity."
       ],
       "readMore": "Read more",
       "readLess": "Read less",
       "summary": [
-        "Media Craft Mozambique grew out of the experience of Linda Fernando and Vanessa Cadir in communication, media, institutional relations and project management.",
-        "With different backgrounds and a shared vision, the founders brought their skills together to build a company able to combine strategic thinking, content production and on-the-ground delivery.",
-        "That path took shape through work with public institutions, companies, international organisations and sector platforms. Today, Media Craft Mozambique applies that experience to corporate and institutional communication, reputation management and initiatives that bring different stakeholders together around common goals."
+        "Media Craft Mozambique was born from the experience of Linda Fernando and Vanessa Cadir in communications, media, institutional relations and project management.",
+        "With distinct backgrounds and a shared vision, the founders brought their skills together to build a company capable of combining strategic thinking, content production and on-the-ground delivery.",
+        "That journey was consolidated through work with public institutions, companies, international organisations and sector platforms. Today, Media Craft applies this experience to corporate and institutional communications, reputation management and the creation of initiatives that bring different stakeholders together around shared goals."
       ],
       "knowMore": "Learn more",
       "showLess": "Show less"
     },
-    "introTitle": "Knowledge of Mozambique. International vision. Capacity to deliver.",
+    "introTitle": "Knowledge of Mozambique. International perspective. Delivery capability.",
     "introParagraphs": [
-      "Media Craft Mozambique is a Mozambican strategic communication and implementation company. We work with companies, public institutions, development organisations and sector bodies on building reputation, engaging their audiences and bringing initiatives to life.",
-      "We bring together expertise in strategic advisory, public relations, content, audiovisual production, conferences, campaigns and project management. This combination allows us to support each mandate from setting the objectives through to delivery and the evaluation of the work done.",
-      "Our knowledge of the Mozambican context and our experience working with national and international stakeholders help us understand priorities, identify the right participants and develop approaches suited to each challenge."
+      "Media Craft Mozambique is a Mozambican strategic communications and implementation firm. We work with companies, public institutions, development organisations and sector bodies to build reputation, engage their audiences and bring initiatives to fruition.",
+      "We bring together expertise in strategic advisory, public relations, content, audiovisual production, conferences, campaigns and project management. This combination enables us to support each mandate from the definition of objectives through to delivery and the evaluation of the work carried out.",
+      "Our knowledge of the Mozambican context and our experience of working with national and international stakeholders help us grasp priorities, identify the right participants and develop approaches suited to each challenge."
     ],
     "approach": [
       {
@@ -275,15 +273,15 @@
       },
       {
         "title": "We connect strategy and implementation",
-        "text": "We follow the work from defining the approach through to delivery, keeping messages, responsibilities and actions aligned."
+        "text": "We support the work from defining the approach through to delivery, keeping messages, responsibilities and actions aligned."
       },
       {
         "title": "We bring together the right expertise",
-        "text": "We coordinate teams, specialists, institutions and partners according to the demands of each project."
+        "text": "We mobilise teams, specialists, institutions and partners according to the demands of each project."
       },
       {
         "title": "We work with rigour",
-        "text": "We set responsibilities, track deadlines and review content and deliverables, with care for quality and for the trust placed in us."
+        "text": "We define responsibilities, track deadlines and review content and deliverables, with close attention to quality and to the trust placed in us."
       }
     ]
   },
@@ -330,12 +328,12 @@
     "readMore": "Read bio",
     "sectionTitle": "Team and relationships",
     "introTitle": "Our team",
-    "introText": "We bring together professionals in communication, institutional relations, journalism, production, design and project management. We work in an integrated way, combining strategic direction, creative capacity and hands-on operational follow-through.",
+    "introText": "We bring together professionals in communications, institutional relations, journalism, production, design and project management. We work in an integrated way, combining strategic direction, creative capability and operational follow-through.",
     "partnersTitle": "Who we work with",
-    "partnersText": "Companies, public institutions, international organisations and sector bodies with whom we develop communication, reputation, content and dialogue-platform projects.",
+    "partnersText": "Companies, public institutions, international organisations and sector bodies with which we develop communications, reputation, content and dialogue platform projects.",
     "ctaTitle": "Let's talk about your next project.",
-    "ctaText": "Share your objectives with us. Our team is ready to understand the challenge and develop an approach that connects strategy, communication and execution.",
-    "ctaButton": "Get in touch"
+    "ctaText": "Share your objectives with us. Our team is ready to understand your challenge and develop an approach that connects strategy, communications and delivery.",
+    "ctaButton": "Contact us"
   },
   "events": {
     "title": "All events",
@@ -569,7 +567,7 @@
     "pageTitle": "Contact"
   },
   "footer": {
-    "tagline": "Strategic communication and corporate events. Content that turns presence into influence.",
+    "tagline": "Communications, reputation and implementation. Mozambican roots, continental vision and international reach.",
     "nav": "Navigation",
     "platform": "Platform",
     "microsite": "Event micro-site",

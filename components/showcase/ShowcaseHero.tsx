@@ -3,12 +3,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { HOME_EVENTS_MODE } from "@/components/onepage/HomeEventsGrid";
 import { motion, useReducedMotion } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { usePageLoadSeed, pickStablePhoto } from "@/hooks/usePageLoadSeed";
 import { cn } from "@/lib/utils";
-import { pillarDetails } from "@/content/pillarDetails";
+import { pillarDetails, pillarDetailsEn } from "@/content/pillarDetails";
 import { PillarDetailModal } from "./PillarDetailModal";
 
 // One-page brief (2026-11-11): ~6 s per panel, loop, Eventos → Comunicação
@@ -86,6 +86,10 @@ const PILLAR_PHOTOS: (string[] | undefined)[] = [
 export function ShowcaseHero() {
   const t = useTranslations("showcase");
   const tHero = useTranslations("hero");
+  const isEn = useLocale() === "en";
+  // English popups use the client's own copy (2026-12-08); FR still gets the
+  // Portuguese text through the page-wide machine translation.
+  const details = isEn ? pillarDetailsEn : pillarDetails;
   const pillars = useMemo(() => {
     const raw = t.raw("pillars") as string[];
     return ORDER.map((i) => raw[i]).filter((w): w is string => !!w);
@@ -189,7 +193,7 @@ export function ShowcaseHero() {
         )}
       >
       <div className="min-h-0 overflow-hidden">
-      <div className="mb-5 rounded-[1.5rem] bg-[#1f2340] px-6 py-6 text-center text-white sm:mb-7 sm:rounded-[2rem] sm:px-12 sm:py-7">
+      <div translate={isEn ? "no" : undefined} className="mb-5 rounded-[1.5rem] bg-[#1f2340] px-6 py-6 text-center text-white sm:mb-7 sm:rounded-[2rem] sm:px-12 sm:py-7">
         <p className="font-body text-sm font-bold tracking-wide uppercase sm:text-lg">{tHero("banner.title")}</p>
         <p className="mx-auto mt-2 max-w-4xl font-body text-sm leading-snug font-light text-white/90 sm:text-lg">
           {tHero("banner.text")}
@@ -249,7 +253,7 @@ export function ShowcaseHero() {
         <div className="absolute inset-0 bg-brand-navy/70" />
       </div>
 
-      <div className="relative flex w-full max-w-[1500px] flex-col items-center">
+      <div translate={isEn ? "no" : undefined} className="relative flex w-full max-w-[1500px] flex-col items-center">
         {/* Plain bold word, cross-fading between pillars — replaces the
          * sand-particle canvas (SandHeadline) for this redesign
          * (2026-11-11: "tem uma coisa as letras... mostra exatamente como
@@ -342,9 +346,10 @@ export function ShowcaseHero() {
           </button>
         ))}
 
-      {detailFor !== null && pillarDetails[ORDER[detailFor]] && (
+      {detailFor !== null && details[ORDER[detailFor]] && (
         <PillarDetailModal
-          detail={pillarDetails[ORDER[detailFor]]}
+          detail={details[ORDER[detailFor]]}
+          verbatim={isEn}
           photo={photos[detailFor]?.[0]}
           closeLabel={tHero("close")}
           onClose={closeDetail}
