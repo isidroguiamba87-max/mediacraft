@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowLeftRight } from "lucide-react";
 import { EventTile } from "@/components/events/EventTile";
@@ -25,10 +25,29 @@ const CATEGORIES = [
 /** Every event whatever its category, filtered by category pill and year
  * (client design 2026-12-03). Title, underline and filter take the colour of
  * the chosen category. `items` come already in "Recentes" order. */
-export function AllEvents({ items, years }: { items: AllEventsItem[]; years: number[] }) {
+export function AllEvents({
+  items,
+  years,
+  title,
+}: {
+  items: AllEventsItem[];
+  years: number[];
+  /** Heading while "Todos" is picked (defaults to "Todos os eventos"). */
+  title?: string;
+}) {
   const t = useTranslations("events");
   const [category, setCategory] = useState<EventCategory | "">("");
   const [year, setYear] = useState("");
+
+  // The hero's "Explorar …" button lands here as /eventos?categoria=<id>,
+  // opening on that category. Read after mount so the server HTML stays the
+  // same for every visitor.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("categoria");
+    const match = CATEGORIES.find((c) => c.id === wanted);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-off sync from the URL
+    if (match) setCategory(match.id);
+  }, []);
 
   const current = CATEGORIES.find((c) => c.id === category);
 
@@ -53,7 +72,7 @@ export function AllEvents({ items, years }: { items: AllEventsItem[]; years: num
         <h2 className={cn("inline-block border-b-2 pb-1 text-brand-navy", current?.line ?? "border-brand-red")}>
           <span className="block font-body text-2xl leading-none font-bold tracking-tight uppercase sm:text-4xl">
             {!current
-              ? t("title")
+              ? (title ?? t("title"))
               : current.key === "reputation"
                 ? t("categories.reputation")
                 : t(`groupTitles.${current.key}`)}

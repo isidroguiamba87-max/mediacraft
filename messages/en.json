@@ -372,7 +372,9 @@
       "events": "Events",
       "reputation": "Reputation",
       "communication": "Communication"
-    }
+    },
+    "upcomingTitle": "Upcoming events",
+    "pastTitle": "Past events"
   },
   "eventTabs": {
     "details": "Details",
@@ -452,7 +454,8 @@
     "viewPrograms": "View programmes",
     "viewGallery": "View gallery",
     "knowMore": "Learn more",
-    "closeDetails": "Close"
+    "closeDetails": "Close",
+    "downloadConceptNote": "Download the concept note"
   },
   "panel": {
     "back": "Back to panels",
@@ -520,7 +523,9 @@
     "confirmedBodyCount": "{count, plural, one {# ticket confirmed. You'll get the PDF by email.} other {# tickets confirmed. You'll get the PDFs by email.}}",
     "qrAlt": "Ticket {count} QR code",
     "qrLabel": "Ticket {count}",
-    "qrHint": "Save a screenshot or show this QR code at the door."
+    "qrHint": "Save a screenshot or show this QR code at the door.",
+    "download": "Download ticket",
+    "downloadAll": "Download all tickets"
   },
   "contact": {
     "eyebrow": "Get in touch",

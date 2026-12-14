@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/config/i18n";
 import { buildMetadata } from "@/lib/seo";
-import { ServiceSlides } from "@/components/services/ServiceSlides";
+import { ServicesOrbit } from "@/components/showcase/ServicesOrbit";
+import { ServicePillars } from "@/components/services/ServicePillars";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -22,5 +23,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function ServicesPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <ServiceSlides />;
+  // Client 2026-12-14: opens with the same "O que fazemos" banner as the
+  // home page, then the three full service texts one under the other.
+  return (
+    <>
+      <ServicesOrbit />
+      <ServicePillars />
+    </>
+  );
 }

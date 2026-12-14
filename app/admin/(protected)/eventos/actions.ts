@@ -76,6 +76,15 @@ export async function saveEventOverrideAction(
         ? null
         : undefined;
 
+  // Concept note PDF: same rules as the programme PDF.
+  const noteTemp = formData.get("conceptNote");
+  const conceptNoteUrl =
+    typeof noteTemp === "string" && noteTemp.length > 0
+      ? await finalizePdfUpload(await createClient(), noteTemp)
+      : formData.get("removeConceptNote") === "on"
+        ? null
+        : undefined;
+
   const categoryRaw = formData.get("category");
   const category: EventCategory =
     categoryRaw === "comunicacao" || categoryRaw === "reputacao" ? categoryRaw : "evento";
@@ -87,6 +96,12 @@ export async function saveEventOverrideAction(
     // Database without the Eventos/Comunicação columns yet — say exactly
     // what's missing instead of a bare 500.
     const msg = typeof err === "object" && err && "message" in err ? String(err.message) : "";
+    if (/'concept_note_url' column/.test(msg)) {
+      return {
+        error:
+          "Falta correr a migração supabase/migrations/2026-12-14_event_concept_note.sql no Supabase (SQL Editor) para poder carregar o Concept note.",
+      };
+    }
     if (/'(category|channels)' column/.test(msg)) {
       return {
         error:
@@ -115,6 +130,7 @@ export async function saveEventOverrideAction(
     ...(tagline !== existingTagline ? { tagline } : {}),
     ...(liveChanged ? { liveInfo } : {}),
     ...(programPdfUrl !== undefined ? { programPdfUrl } : {}),
+    ...(conceptNoteUrl !== undefined ? { conceptNoteUrl } : {}),
     ...(category !== existingCategory ? { category } : {}),
     ...(channels !== existingChannels ? { channels } : {}),
   });

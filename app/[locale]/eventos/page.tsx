@@ -7,6 +7,7 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { AllEvents } from "@/components/events/AllEvents";
 import { EventsBanner } from "@/components/events/EventsBanner";
+import { EventTile } from "@/components/events/EventTile";
 import { getEventPlacements } from "@/lib/bff";
 import { earliestScheduleDate } from "@/lib/utils";
 import type { PulseEvent } from "@/lib/pulse/types";
@@ -53,8 +54,30 @@ interface EventsPageProps {
   params: Promise<{ locale: string }>;
 }
 
-/** "Ver todos os eventos" (client design 2026-12-03): every event of the
- * company, whatever its category (set in the admin's "Visual do Evento"). */
+/** Whether the event has a date still to come (today counts). */
+function isUpcoming(e: PulseEvent) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return e.scheduleDates.some((d) => new Date(d.date).getTime() >= today.getTime());
+}
+
+/** Small section heading with the red underline used across the site. */
+function SectionTitle({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="inline-block border-b-2 border-brand-red pb-1 text-brand-navy">
+      <span className="block font-body text-2xl leading-none font-bold tracking-tight uppercase sm:text-4xl">
+        {children}
+      </span>
+    </h2>
+  );
+}
+
+/**
+ * Eventos, its own page (client 2026-12-14 — the home page no longer lists
+ * events or the gallery): banner + a word on Media Craft's event work, the
+ * events with an edition still to come, then the past events (with the
+ * category/year filters, as before). Photos have their own page, /galeria.
+ */
 export default async function EventsPage({ params }: EventsPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -73,11 +96,21 @@ export default async function EventsPage({ params }: EventsPageProps) {
     };
   });
 
+  // Coming up: corporate events (the "evento" category) with a date ahead,
+  // soonest first. Everything else is a past event.
+  const upcoming = items
+    .filter((i) => i.category === "evento" && isUpcoming(i.event))
+    .sort((a, b) => startTime(a.event).getTime() - startTime(b.event).getTime());
+  const upcomingIds = new Set(upcoming.map((i) => i.event.id));
+  const past = items.filter((i) => !upcomingIds.has(i.event.id));
+  const tShow = await getTranslations("showcase");
+  const intro = (tShow.raw("pillarDescriptions") as string[])[2] ?? "";
+
   // Filter options: the last four years, plus any other year an event
   // actually falls in — newest first.
   const thisYear = new Date().getFullYear();
   const years = [
-    ...new Set([thisYear, thisYear - 1, thisYear - 2, thisYear - 3, ...items.map((i) => i.year)]),
+    ...new Set([thisYear, thisYear - 1, thisYear - 2, thisYear - 3, ...past.map((i) => i.year)]),
   ].sort((a, b) => b - a);
 
   return (
@@ -90,7 +123,28 @@ export default async function EventsPage({ params }: EventsPageProps) {
             {t("offline")}
           </p>
         )}
-        <AllEvents items={items} years={years} />
+        {intro && (
+          <p className="mt-6 max-w-4xl font-body text-sm leading-relaxed text-brand-navy/90 sm:mt-8 sm:text-base">
+            {intro}
+          </p>
+        )}
+
+        {upcoming.length > 0 && (
+          <section id="proximos" className="mt-10 scroll-mt-24 sm:mt-14">
+            <SectionTitle>{t("upcomingTitle")}</SectionTitle>
+            <ul className="mt-6 grid grid-cols-1 gap-6 sm:mt-8 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
+              {upcoming.map(({ event }) => (
+                <li key={event.id}>
+                  <EventTile event={event} tone="red" />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section id="passados" className="mt-6 scroll-mt-24 sm:mt-8">
+          <AllEvents items={past} years={years} title={t("pastTitle")} />
+        </section>
       </div>
     </div>
   );

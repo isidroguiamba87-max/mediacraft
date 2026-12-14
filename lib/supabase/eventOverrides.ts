@@ -17,6 +17,8 @@ export interface AdminEventOverride {
   /** The programme PDF (public Storage URL) and when it was last replaced. */
   programPdfUrl: string | null;
   programPdfUpdatedAt: string | null;
+  /** Concept note PDF (public Storage URL). */
+  conceptNoteUrl: string | null;
   qaEnabled: boolean;
   /** Which home-page section lists it: "Eventos" (default), "Reputação" or
    * "Comunicação". */
@@ -46,6 +48,8 @@ interface EventOverrideRow {
   /** Absent until supabase/migrations/2026-11-19_event_program_pdf.sql runs. */
   program_pdf_url?: string | null;
   program_pdf_updated_at?: string | null;
+  /** Absent until supabase/migrations/2026-12-14_event_concept_note.sql runs. */
+  concept_note_url?: string | null;
   qa_enabled: boolean | null;
   /** Absent until supabase/migrations/2026-11-19_event_category.sql runs. */
   category?: string | null;
@@ -64,6 +68,7 @@ function mapRow(row: EventOverrideRow): AdminEventOverride {
     liveInfo: cleanLiveInfo(row.live_info),
     programPdfUrl: row.program_pdf_url ?? null,
     programPdfUpdatedAt: row.program_pdf_updated_at ?? null,
+    conceptNoteUrl: row.concept_note_url ?? null,
     qaEnabled: row.qa_enabled ?? false,
     category: normalizeCategory(row.category),
     channels: row.channels ?? null,
@@ -108,6 +113,8 @@ export interface EventOverrideInput {
   liveInfo?: EventLiveInfo | null;
   /** undefined = leave as is; null = remove. Setting it stamps the date. */
   programPdfUrl?: string | null;
+  /** undefined = leave as is; null = remove. */
+  conceptNoteUrl?: string | null;
   /** undefined = leave as is (keeps saving working before the category
    * migration has run). */
   category?: EventCategory;
@@ -140,6 +147,7 @@ export async function saveEventOverride(
               program_pdf_updated_at: input.programPdfUrl ? new Date().toISOString() : null,
             }
           : {}),
+        ...(input.conceptNoteUrl !== undefined ? { concept_note_url: input.conceptNoteUrl } : {}),
         ...(input.category !== undefined ? { category: input.category } : {}),
         ...(input.channels !== undefined ? { channels: input.channels } : {}),
         updated_at: new Date().toISOString(),

@@ -27,6 +27,7 @@ export interface EventOverride {
   liveInfo: EventLiveInfo | null;
   programPdfUrl: string | null;
   programPdfUpdatedAt: string | null;
+  conceptNoteUrl: string | null;
   qaEnabled: boolean;
   category: EventCategory;
   channels: string | null;
@@ -90,6 +91,7 @@ export async function getEventOverride(eventId: string): Promise<EventOverride |
       liveInfo: cleanLiveInfo(data.live_info),
       programPdfUrl: data.program_pdf_url ?? null,
       programPdfUpdatedAt: data.program_pdf_updated_at ?? null,
+      conceptNoteUrl: data.concept_note_url ?? null,
       qaEnabled: data.qa_enabled ?? false,
       category: normalizeCategory(data.category),
       channels: data.channels ?? null,

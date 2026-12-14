@@ -374,7 +374,9 @@
       "events": "Événements",
       "reputation": "Réputation",
       "communication": "Communication"
-    }
+    },
+    "upcomingTitle": "Événements à venir",
+    "pastTitle": "Événements passés"
   },
   "eventTabs": {
     "details": "Détails",
@@ -454,7 +456,8 @@
     "viewPrograms": "Voir les programmes",
     "viewGallery": "Voir la galerie",
     "knowMore": "En savoir plus",
-    "closeDetails": "Fermer"
+    "closeDetails": "Fermer",
+    "downloadConceptNote": "Télécharger la note conceptuelle"
   },
   "panel": {
     "back": "Retour aux panneaux",
@@ -522,7 +525,9 @@
     "confirmedBodyCount": "{count, plural, one {# billet confirmé. Vous recevrez le PDF par email.} other {# billets confirmés. Vous recevrez les PDF par email.}}",
     "qrAlt": "Code QR du billet {count}",
     "qrLabel": "Billet {count}",
-    "qrHint": "Enregistrez une capture d'écran ou présentez ce code QR à l'entrée."
+    "qrHint": "Enregistrez une capture d'écran ou présentez ce code QR à l'entrée.",
+    "download": "Télécharger le billet",
+    "downloadAll": "Télécharger tous les billets"
   },
   "contact": {
     "eyebrow": "Contactez-nous",

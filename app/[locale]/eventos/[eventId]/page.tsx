@@ -286,6 +286,7 @@ export default async function EventPage({
         return (
           <Tickets
             eventId={event.id}
+            eventTitle={event.title}
             tickets={event.tickets}
             scheduleDates={event.scheduleDates}
             form={event.form}
@@ -336,6 +337,7 @@ export default async function EventPage({
         initialKey={initialKey}
         logoUrl={override?.logoUrl ?? null}
         tagline={override?.tagline ?? null}
+        conceptNoteUrl={override?.conceptNoteUrl ?? null}
         reputation={
           isReputation
             ? {

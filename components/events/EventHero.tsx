@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { CalendarDays, ChevronRight, Image as ImageIcon, MapPin, Ticket } from "lucide-react";
+import { CalendarDays, ChevronRight, Download, Image as ImageIcon, MapPin, Ticket } from "lucide-react";
 import { Link } from "@/config/i18n";
 import { LangSwitcher } from "@/components/layout/LangSwitcher";
 import { formatDateRange, scheduleDateRange } from "@/lib/utils";
@@ -142,6 +142,7 @@ export interface CommunicationHero {
 export function EventHero({
   event,
   tagline,
+  conceptNoteUrl = null,
   onProgramClick,
   onTicketsClick,
   onGalleryClick = null,
@@ -151,6 +152,8 @@ export function EventHero({
 }: {
   event: PulseEventDetail;
   tagline: string | null;
+  /** Concept note PDF from the admin — "Baixar o Concept note" button. */
+  conceptNoteUrl?: string | null;
   /** Comunicação variant (client mock 2026-11-19): dates | channels, the
    * name, the description and "Saiba mais" — no tickets/programme/live. */
   communication?: CommunicationHero | null;
@@ -283,6 +286,20 @@ export function EventHero({
               {t("viewProgram")}
               <ChevronRight aria-hidden className="h-5 w-5" strokeWidth={3} />
             </button>
+          )}
+          {/* Order set by the client (2026-12-14): bilhete → programa →
+              concept note → galeria. */}
+          {conceptNoteUrl && (
+            <a
+              href={conceptNoteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              download
+              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-2.5 font-body text-sm font-bold tracking-wide text-brand-navy uppercase shadow-sm transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-base"
+            >
+              <Download aria-hidden className="h-5 w-5" strokeWidth={2.2} />
+              {t("downloadConceptNote")}
+            </a>
           )}
           {onGalleryClick && (
             <button

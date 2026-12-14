@@ -41,6 +41,7 @@ export function EventShell({
   initialKey,
   logoUrl = null,
   tagline = null,
+  conceptNoteUrl = null,
   communication = null,
   reputation = null,
 }: {
@@ -50,6 +51,8 @@ export function EventShell({
   /** The event's own logo / theme line, from the admin's "Visual do Evento". */
   logoUrl?: string | null;
   tagline?: string | null;
+  /** Concept note PDF ("Visual do Evento") — adds "Baixar o Concept note". */
+  conceptNoteUrl?: string | null;
   /** Set when the admin marked this event as Comunicação — its first
    * screen then shows dates | channels, the description and "Saiba mais". */
   communication?: CommunicationHero | null;
@@ -95,7 +98,7 @@ export function EventShell({
       {/* Floating "Voltar" (2026-11-17): always on screen, takes the visitor
           out of the event back to the events list on the home page. */}
       <Link
-        href="/#eventos"
+        href="/eventos"
         className={cn(
           "fixed top-[5.75rem] left-7 z-40 inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 font-body text-sm font-bold ring-1 backdrop-blur-md transition-all duration-300 hover:bg-white hover:text-brand-red hover:opacity-100 hover:shadow-[0_8px_24px_rgba(0,27,50,0.25)] focus-visible:bg-white focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red sm:left-11 lg:left-[3.75rem]",
           pastCover
@@ -130,6 +133,7 @@ export function EventShell({
         <EventHero
           event={event}
           tagline={tagline}
+          conceptNoteUrl={conceptNoteUrl}
           communication={communication}
           onMoreClick={() => {
             if (choiceRef.current) {
