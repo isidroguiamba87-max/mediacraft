@@ -38,13 +38,13 @@ export function EventsBanner() {
       />
       <span aria-hidden className="absolute inset-0 -z-10 bg-[#17223a]/80" />
 
-      <h1 className="text-white">
-        <span className="font-body text-lg font-bold tracking-[0.2em] uppercase sm:text-2xl">{tNav("events")}</span>
-      </h1>
+      {/* the visible "EVENTOS" label was removed (client 2026-12-14); the
+          page keeps its h1 for screen readers and search engines */}
+      <h1 className="sr-only">{tNav("events")}</h1>
       <SandHeadline
         words={words}
         index={index}
-        className="mx-auto mt-2 h-36 w-full max-w-[1200px] font-body font-bold sm:h-40 lg:h-48"
+        className="mx-auto h-36 w-full max-w-[1200px] font-body font-bold sm:h-40 lg:h-48"
       />
       <p className="mx-auto mt-2 max-w-2xl font-body text-sm leading-snug sm:text-lg">{t("bannerText")}</p>
     </div>

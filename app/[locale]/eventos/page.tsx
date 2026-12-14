@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { AllEvents } from "@/components/events/AllEvents";
 import { EventsBanner } from "@/components/events/EventsBanner";
 import { EventTile } from "@/components/events/EventTile";
+import { EventsIntro } from "@/components/events/EventsIntro";
 import { getEventPlacements } from "@/lib/bff";
 import { earliestScheduleDate } from "@/lib/utils";
 import type { PulseEvent } from "@/lib/pulse/types";
@@ -103,8 +104,6 @@ export default async function EventsPage({ params }: EventsPageProps) {
     .sort((a, b) => startTime(a.event).getTime() - startTime(b.event).getTime());
   const upcomingIds = new Set(upcoming.map((i) => i.event.id));
   const past = items.filter((i) => !upcomingIds.has(i.event.id));
-  const tShow = await getTranslations("showcase");
-  const intro = (tShow.raw("pillarDescriptions") as string[])[2] ?? "";
 
   // Filter options: the last four years, plus any other year an event
   // actually falls in — newest first.
@@ -123,11 +122,7 @@ export default async function EventsPage({ params }: EventsPageProps) {
             {t("offline")}
           </p>
         )}
-        {intro && (
-          <p className="mt-6 max-w-4xl font-body text-sm leading-relaxed text-brand-navy/90 sm:mt-8 sm:text-base">
-            {intro}
-          </p>
-        )}
+        <EventsIntro />
 
         {upcoming.length > 0 && (
           <section id="proximos" className="mt-10 scroll-mt-24 sm:mt-14">
