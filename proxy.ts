@@ -68,7 +68,9 @@ function buildCsp(nonce: string): string {
     `base-uri 'self'`,
     `form-action 'self'`,
     `frame-ancestors 'none'`,
-    `upgrade-insecure-requests`,
+    // Browsers ignore this one in a Report-Only policy (and say so in the
+    // console on every page) — only send it once the CSP is enforced.
+    ...((CSP_HEADER_NAME as string) === "Content-Security-Policy" ? [`upgrade-insecure-requests`] : []),
   ];
   return directives.join("; ");
 }
