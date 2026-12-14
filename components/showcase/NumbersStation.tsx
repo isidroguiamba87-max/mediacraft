@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { ChevronRight, Handshake, Globe2, Radio, Users, type LucideIcon } from "lucide-react";
 import { AnimatedCounter } from "./AnimatedCounter";
+import { Link } from "@/config/i18n";
 
 const KEYS = ["partners", "countries", "channels", "participants"] as const;
 
@@ -36,13 +37,13 @@ export function NumbersStation() {
           <h2 className="font-body text-2xl leading-[1.1] font-bold tracking-tight uppercase sm:text-4xl lg:text-5xl">
             {tShow("numbersTitle").replace(/\.$/, "")}
           </h2>
-          <a
-            href="#eventos"
+          <Link
+            href="/eventos"
             className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand-red px-5 py-2.5 font-body text-sm font-bold tracking-wide text-white uppercase transition-colors hover:bg-brand-red/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
           >
             {tShow("numbersViewAll")}
             <ChevronRight aria-hidden className="h-5 w-5" strokeWidth={3} />
-          </a>
+          </Link>
         </div>
 
         <div className="mt-6 rounded-[2rem] bg-brand-navy px-6 py-8 text-white sm:mt-8 sm:rounded-[2.5rem] sm:px-10 sm:py-14">

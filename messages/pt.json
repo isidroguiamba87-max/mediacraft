@@ -372,7 +372,9 @@
       "events": "Eventos",
       "reputation": "Reputação",
       "communication": "Comunicação"
-    }
+    },
+    "upcomingTitle": "Próximos eventos",
+    "pastTitle": "Eventos passados"
   },
   "eventTabs": {
     "details": "Detalhes",
@@ -452,7 +454,8 @@
     "viewPrograms": "Ver programas",
     "viewGallery": "Ver galeria",
     "knowMore": "Saber mais",
-    "closeDetails": "Fechar"
+    "closeDetails": "Fechar",
+    "downloadConceptNote": "Baixar o Concept note"
   },
   "panel": {
     "back": "Voltar aos painéis",
@@ -520,7 +523,9 @@
     "confirmedBodyCount": "{count, plural, one {# bilhete confirmado. Vai receber o PDF por email.} other {# bilhetes confirmados. Vai receber os PDFs por email.}}",
     "qrAlt": "Código QR do bilhete {count}",
     "qrLabel": "Bilhete {count}",
-    "qrHint": "Guarda uma captura de ecrã ou mostra este código QR à entrada."
+    "qrHint": "Guarda uma captura de ecrã ou mostra este código QR à entrada.",
+    "download": "Baixar bilhete",
+    "downloadAll": "Baixar todos os bilhetes"
   },
   "contact": {
     "eyebrow": "Fala connosco",

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import QRCode from "qrcode";
-import { Minus, Plus } from "lucide-react";
+import { Download, Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { SafeHtml } from "@/components/ui/SafeHtml";
 import { cn, formatDate, formatPrice, isValidMobileMoneyNumber } from "@/lib/utils";
@@ -63,11 +63,14 @@ const MULTI_TYPES = new Set(["multi_select", "checkbox"]);
  */
 export function Tickets({
   eventId,
+  eventTitle,
   tickets,
   scheduleDates,
   form,
 }: {
   eventId: string;
+  /** Printed on the downloadable ticket image. */
+  eventTitle: string;
   tickets: PulseEventTicket[];
   scheduleDates: PulseScheduleDate[];
   form: PulseEventForm[];
@@ -285,6 +288,27 @@ export function Tickets({
   }
 
   if (step === "done") {
+    const download = async (i: number) => {
+      const blob = await ticketImage({
+        qrUrl: qrUrls[i],
+        code: enrollments[i],
+        eventTitle,
+        label: t("qrLabel", { count: i + 1 }),
+      });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `bilhete-${i + 1}-${enrollments[i]}.png`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+    const downloadAll = async () => {
+      for (let i = 0; i < qrUrls.length; i++) {
+        await download(i);
+        // a short gap so the browser doesn't drop back-to-back downloads
+        await new Promise((r) => setTimeout(r, 400));
+      }
+    };
+
     return (
       <div className="mx-auto max-w-md rounded-brand border border-line bg-paper-2 p-8 text-center">
         <p className="font-display text-lg text-brand-navy">{t("confirmedTitle")}</p>
@@ -303,8 +327,26 @@ export function Tickets({
                 {enrollments.length > 1 && (
                   <p className="mt-2 font-mono text-xs text-slate">{t("qrLabel", { count: i + 1 })}</p>
                 )}
+                <button
+                  type="button"
+                  onClick={() => void download(i)}
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-brand-red px-4 py-2 font-body text-sm font-bold text-white transition-colors hover:bg-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
+                >
+                  <Download aria-hidden className="h-4 w-4" strokeWidth={2.5} />
+                  {t("download")}
+                </button>
               </div>
             ))}
+            {qrUrls.length > 1 && (
+              <button
+                type="button"
+                onClick={() => void downloadAll()}
+                className="inline-flex items-center gap-1.5 rounded-full border-2 border-brand-navy px-5 py-2 font-body text-sm font-bold text-brand-navy transition-colors hover:bg-brand-navy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
+              >
+                <Download aria-hidden className="h-4 w-4" strokeWidth={2.5} />
+                {t("downloadAll")}
+              </button>
+            )}
             <p className="text-xs text-slate">{t("qrHint")}</p>
           </div>
         )}
@@ -685,5 +727,76 @@ function FormField({
         />
       )}
     </div>
+  );
+}
+
+/**
+ * The confirmed ticket as a PNG the visitor can keep (client 2026-12-14):
+ * event name, ticket number, the QR and its code. Pulse also emails (and
+ * sends by WhatsApp) its own PDF; this is the copy straight from the page.
+ */
+async function ticketImage({
+  qrUrl,
+  code,
+  eventTitle,
+  label,
+}: {
+  qrUrl: string;
+  code: string;
+  eventTitle: string;
+  label: string;
+}): Promise<Blob> {
+  const W = 600;
+  const H = 820;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d")!;
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#001b32"; // brand navy
+  ctx.fillRect(0, 0, W, 190);
+  ctx.fillStyle = "#bf262e"; // brand red
+  ctx.fillRect(0, 190, W, 8);
+
+  // event name, wrapped to at most three lines
+  ctx.fillStyle = "#ffffff";
+  ctx.textAlign = "center";
+  ctx.font = "bold 30px Arial, sans-serif";
+  const words = eventTitle.toUpperCase().split(/\s+/);
+  const lines: string[] = [];
+  let line = "";
+  for (const w of words) {
+    const next = line ? `${line} ${w}` : w;
+    if (ctx.measureText(next).width > W - 80 && line) {
+      lines.push(line);
+      line = w;
+    } else line = next;
+  }
+  if (line) lines.push(line);
+  const shown = lines.slice(0, 3);
+  if (lines.length > 3) shown[2] = `${shown[2]}…`;
+  const top = 95 - ((shown.length - 1) * 38) / 2;
+  shown.forEach((l, i) => ctx.fillText(l, W / 2, top + i * 38 + 10));
+
+  ctx.fillStyle = "#001b32";
+  ctx.font = "bold 34px Arial, sans-serif";
+  ctx.fillText(label.toUpperCase(), W / 2, 262);
+
+  const qr = new Image();
+  qr.src = qrUrl;
+  await qr.decode();
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(qr, (W - 400) / 2, 300, 400, 400);
+
+  ctx.fillStyle = "#4a5568";
+  ctx.font = "22px monospace";
+  ctx.fillText(code, W / 2, 745);
+  ctx.font = "18px Arial, sans-serif";
+  ctx.fillText("Media Craft Mozambique", W / 2, 790);
+
+  return new Promise((resolve, reject) =>
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("toBlob failed"))), "image/png"),
   );
 }

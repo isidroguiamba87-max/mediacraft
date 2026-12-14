@@ -17,11 +17,7 @@ export function BackHomeButton() {
   const href =
     pathname === "/servicos"
       ? "/#o-que-fazemos"
-      : pathname === "/eventos"
-        ? "/#eventos"
-        : pathname.startsWith("/galeria")
-          ? "/#galeria"
-          : "/";
+      : "/";
 
   return (
     <Link

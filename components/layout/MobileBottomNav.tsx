@@ -1,6 +1,6 @@
 "use client";
 
-import { Briefcase, CalendarDays, Home, Images, Users, Mail, type LucideIcon } from "lucide-react";
+import { Briefcase, CalendarDays, Home, Images, Mail, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/config/i18n";
 import { mainNav } from "@/config/site.config";
@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 
 const NAV_ICONS: Record<(typeof mainNav)[number]["key"], LucideIcon> = {
   home: Home,
-  about: Users,
   services: Briefcase,
   events: CalendarDays,
   gallery: Images,

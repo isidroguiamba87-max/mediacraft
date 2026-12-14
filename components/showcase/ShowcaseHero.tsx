@@ -1,24 +1,32 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { HOME_EVENTS_MODE } from "@/components/onepage/HomeEventsGrid";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { usePageLoadSeed, pickStablePhoto } from "@/hooks/usePageLoadSeed";
 import { cn } from "@/lib/utils";
+import { Link } from "@/config/i18n";
 import { pillarDetails, pillarDetailsEn } from "@/content/pillarDetails";
 import { PillarDetailModal } from "./PillarDetailModal";
 
-// One-page brief (2026-11-11): ~6 s per panel, loop, Eventos → Comunicação
+// ~4.5 s per panel and quicker fades (client 2026-12-14: "continua lenta" —
+// was 6 s; the paragraph still needs time to be read), loop,
+// Eventos → Comunicação
 // → Reputação (the intro video only plays once, before the first loop).
-const WORD_MS = 6000;
+const WORD_MS = 4500;
 /** Display order, as indexes into the i18n `showcase.pillars` arrays
  * (stored Comunicação, Reputação, Eventos). */
 const ORDER = [2, 0, 1] as const;
 /** `showcase.pillars` order (raw index) → the home events grid mode. */
 const PILLAR_MODE = ["communication", "reputation", "events"] as const;
+/** Where "Explorar …" goes: the Eventos page, on that pillar's category. */
+const EXPLORE_HREF: Record<(typeof PILLAR_MODE)[number], string> = {
+  events: "/eventos",
+  communication: "/eventos?categoria=comunicacao#passados",
+  reputation: "/eventos?categoria=reputacao#passados",
+};
 // 2026-11-17: client's new "Media Craft - Abertura.mp4" (desktop); mobile unchanged.
 const INTRO_VIDEO_SRC = "/video/hero-intro-2026.mp4";
 // Shot specifically for a tall/portrait screen (confirmed: vertical
@@ -244,7 +252,7 @@ export function ShowcaseHero() {
               // puts calmer content (floor, crowd) behind the text instead.
               style={{ objectPosition: "50% 68%" }}
               className={cn(
-                "object-cover transition-opacity duration-[1200ms] ease-out",
+                "object-cover transition-opacity duration-[700ms] ease-out",
                 active === i ? "opacity-100" : "opacity-0",
               )}
             />
@@ -270,7 +278,7 @@ export function ShowcaseHero() {
                 // Fluid size; the long pillar titles (client 2026-12-03) wrap
                 // evenly inside the fixed-height box, so the swap never moves
                 // what is below.
-                "absolute px-2 font-body text-[clamp(1.375rem,3.5vw,3.5rem)] leading-tight font-bold tracking-wide text-balance text-white uppercase transition-opacity duration-[800ms] ease-out",
+                "absolute px-2 font-body text-[clamp(1.375rem,3.5vw,3.5rem)] leading-tight font-bold tracking-wide text-balance text-white uppercase transition-opacity duration-[500ms] ease-out",
                 active === i ? "opacity-100" : "opacity-0",
               )}
             >
@@ -310,18 +318,13 @@ export function ShowcaseHero() {
             </button>
           </motion.span>
           <motion.span whileTap={{ scale: 0.95 }} className="inline-flex">
-            <a
-              href="#eventos"
-              onClick={() =>
-                // the events grid opens on the same area as the pillar on screen
-                window.dispatchEvent(
-                  new CustomEvent(HOME_EVENTS_MODE, { detail: PILLAR_MODE[ORDER[active] ?? 2] }),
-                )
-              }
+            <Link
+              // /eventos opens on the same area as the pillar on screen
+              href={EXPLORE_HREF[PILLAR_MODE[ORDER[active] ?? 2]]}
               className="inline-flex items-center rounded-full bg-white px-6 py-2 font-body text-sm font-bold tracking-wide text-brand-navy uppercase transition-colors hover:bg-white/90 sm:px-8 sm:py-2.5 sm:text-base"
             >
               {tHero(`explore.${PILLAR_MODE[ORDER[active] ?? 2]}`)}
-            </a>
+            </Link>
           </motion.span>
         </div>
       </div>

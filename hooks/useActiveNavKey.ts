@@ -15,6 +15,7 @@ export function useActiveNavKey(): (typeof mainNav)[number]["key"] | null {
   if (section) return sectionNav[section];
   if (pathname === "/") return "home";
   if (pathname === "/servicos") return "services";
-  if (pathname === "/eventos") return "events";
+  if (pathname.startsWith("/eventos")) return "events";
+  if (pathname.startsWith("/galeria")) return "gallery";
   return null;
 }

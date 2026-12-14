@@ -32,14 +32,13 @@ export const siteConfig = {
 
 /** Main navigation, in order. `key` maps to messages/*.json -> nav.<key>. */
 export const mainNav = [
-  // One-page site (2026-11-11): anchors on the home page, except Serviços,
-  // which has its own page (client design 2026-12-02).
+  // Client 2026-12-14: Início · Serviços · Eventos · Galeria · Contactos.
+  // Serviços, Eventos and Galeria are their own pages; Contactos is on the home.
   // `section` = the element id the scroll-spy watches / the link targets.
   { key: "home", href: "/", section: "inicio" },
   { key: "services", href: "/servicos", section: "o-que-fazemos" },
-  { key: "events", href: "/#eventos", section: "eventos" },
-  { key: "gallery", href: "/#galeria", section: "galeria" },
-  { key: "about", href: "/#sobre-nos", section: "sobre-nos" },
+  { key: "events", href: "/eventos", section: "eventos" },
+  { key: "gallery", href: "/galeria", section: "galeria" },
   { key: "contact", href: "/#contacto", section: "contacto" },
 ] as const;
 
@@ -49,10 +48,9 @@ export const sectionNav: Record<string, (typeof mainNav)[number]["key"]> = {
   inicio: "home",
   impacto: "home",
   "o-que-fazemos": "services",
-  eventos: "events",
-  galeria: "gallery",
-  "sobre-nos": "about",
-  equipa: "about",
+  "sobre-nos": "home",
+  historia: "home",
+  equipa: "home",
   contacto: "contact",
 };
 
@@ -60,7 +58,7 @@ export const sectionNav: Record<string, (typeof mainNav)[number]["key"]> = {
  * Sobre Nós · Contacto), also anchors on the one page. */
 export const footerNav = [
   { key: "home", href: "/" },
-  { key: "events", href: "/#eventos" },
+  { key: "events", href: "/eventos" },
   { key: "about", href: "/#sobre-nos" },
   { key: "contact", href: "/#contacto" },
 ] as const;

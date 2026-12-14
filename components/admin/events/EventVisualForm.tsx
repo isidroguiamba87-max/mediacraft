@@ -66,6 +66,7 @@ export function EventVisualForm({
     : `${overlayHex}${alpha}`;
   const [removeLogo, setRemoveLogo] = useState(false);
   const [removePdf, setRemovePdf] = useState(false);
+  const [removeNote, setRemoveNote] = useState(false);
   const [category, setCategory] = useState(override?.category ?? "evento");
   const [pending, startTransition] = useTransition();
 
@@ -108,6 +109,9 @@ export function EventVisualForm({
           const pdf = formData.get("programPdf");
           if (pdf instanceof File && pdf.size > 0) assertValidPdfUpload(pdf);
           await replaceFileField(formData, "programPdf");
+          const note = formData.get("conceptNote");
+          if (note instanceof File && note.size > 0) assertValidPdfUpload(note);
+          await replaceFileField(formData, "conceptNote");
           const result = await boundAction(formData);
           if (result?.error) {
             toast.error(result.error, { duration: 10000 });
@@ -272,6 +276,31 @@ export function EventVisualForm({
             {override?.programPdfUrl ? "Carregar PDF actualizado" : "Carregar PDF do programa"} (até 25MB)
           </label>
           <input id="programPdf" name="programPdf" type="file" accept="application/pdf,.pdf" className={inputClass} />
+        </div>
+      </div>
+
+      <div className="rounded-brand border border-line bg-paper p-5">
+        <h2 className="font-display text-lg text-brand-navy">Concept note em PDF</h2>
+        <p className="mt-1 text-sm text-slate">
+          Com um PDF carregado, o topo do evento mostra o botão &ldquo;Baixar o Concept note&rdquo;, entre &ldquo;Ver
+          programa&rdquo; e &ldquo;Ver galeria&rdquo;.
+        </p>
+        {override?.conceptNoteUrl && !removeNote && (
+          <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
+            <a href={override.conceptNoteUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-red hover:underline">
+              Ver Concept note actual
+            </a>
+            <label className="flex items-center gap-2 text-xs text-slate">
+              <input type="checkbox" name="removeConceptNote" onChange={(e) => setRemoveNote(e.target.checked)} />
+              Remover PDF
+            </label>
+          </div>
+        )}
+        <div className="mt-4">
+          <label className={labelClass} htmlFor="conceptNote">
+            {override?.conceptNoteUrl ? "Carregar Concept note actualizado" : "Carregar Concept note"} (até 25MB)
+          </label>
+          <input id="conceptNote" name="conceptNote" type="file" accept="application/pdf,.pdf" className={inputClass} />
         </div>
       </div>
 

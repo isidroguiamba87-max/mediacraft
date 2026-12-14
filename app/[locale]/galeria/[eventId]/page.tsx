@@ -60,7 +60,7 @@ export default async function AlbumPage({ params }: AlbumPageProps) {
     <div className="font-body">
       <JsonLd
         data={breadcrumbSchema(locale as Locale, [
-          { name: t("title"), path: "/#galeria" },
+          { name: t("title"), path: "/galeria" },
           { name: event?.title ?? t("title"), path: `/galeria/${eventId}` },
         ])}
       />
@@ -69,7 +69,7 @@ export default async function AlbumPage({ params }: AlbumPageProps) {
       <div className="pointer-events-none fixed inset-x-0 top-[calc(5rem+1.5rem)] z-30">
         <div className="mx-auto max-w-container px-6 lg:px-10">
           <Link
-            href="/#galeria"
+            href="/galeria"
             className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-bold text-brand-navy shadow-[0_4px_14px_rgba(0,27,50,0.35)] ring-1 ring-brand-navy/15 transition-colors hover:bg-brand-red hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
           >
             <ArrowLeft aria-hidden size={15} strokeWidth={2.6} />
