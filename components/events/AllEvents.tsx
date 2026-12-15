@@ -22,21 +22,30 @@ const CATEGORIES = [
   { id: "reputacao", key: "reputation", tone: "navy", dot: "bg-brand-navy", line: "border-brand-navy", fill: "border-brand-navy bg-brand-navy", outline: "border-brand-navy text-brand-navy" },
 ] as const;
 
-/** Every event whatever its category, filtered by category pill and year
- * (client design 2026-12-03). Title, underline and filter take the colour of
- * the chosen category. `items` come already in "Recentes" order. */
+/** The filter's options. Comunicação and Reputação share one (client
+ * 2026-12-15); each card still carries its own category's badge. */
+const FILTERS = [
+  { ...CATEGORIES[0], id: "eventos", categories: ["evento"] },
+  { ...CATEGORIES[1], id: "comunicacao-reputacao", categories: ["comunicacao", "reputacao"] },
+] as const;
+type FilterId = (typeof FILTERS)[number]["id"];
+
+/** The whole list on /eventos. One category filter (client design 2026-12-03)
+ * rules both groups, upcoming and past: the category comes from the admin's
+ * "Visual do Evento", the group only from the event's date (client
+ * 2026-12-15). Title, underline and filter take the chosen category's colour.
+ * Both lists arrive already sorted; the year filter is for past events. */
 export function AllEvents({
-  items,
+  upcoming,
+  past,
   years,
-  title,
 }: {
-  items: AllEventsItem[];
+  upcoming: AllEventsItem[];
+  past: AllEventsItem[];
   years: number[];
-  /** Heading while "Todos" is picked (defaults to "Todos os eventos"). */
-  title?: string;
 }) {
   const t = useTranslations("events");
-  const [category, setCategory] = useState<EventCategory | "">("");
+  const [filter, setFilter] = useState<FilterId | "">("");
   const [year, setYear] = useState("");
 
   // The hero's "Explorar …" button lands here as /eventos?categoria=<id>,
@@ -44,19 +53,39 @@ export function AllEvents({
   // same for every visitor.
   useEffect(() => {
     const wanted = new URLSearchParams(window.location.search).get("categoria");
-    const match = CATEGORIES.find((c) => c.id === wanted);
+    const match = FILTERS.find((f) => f.categories.some((c) => c === wanted));
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-off sync from the URL
-    if (match) setCategory(match.id);
+    if (match) setFilter(match.id);
   }, []);
 
-  const current = CATEGORIES.find((c) => c.id === category);
+  const current = FILTERS.find((f) => f.id === filter);
 
   // what the phone's switch button goes to: Todos → each category → Todos
-  const next = CATEGORIES[current ? CATEGORIES.indexOf(current) + 1 : 0] as (typeof CATEGORIES)[number] | undefined;
+  const next = FILTERS[current ? FILTERS.indexOf(current) + 1 : 0] as (typeof FILTERS)[number] | undefined;
 
-  const shown = items.filter(
-    (i) => (!category || i.category === category) && (!year || String(i.year) === year),
+  const inCategory = (i: AllEventsItem) => !current || current.categories.some((c) => c === i.category);
+  const shownUpcoming = upcoming.filter(inCategory);
+  const categoryPast = past.filter(inCategory);
+  const shownPast = categoryPast.filter((i) => !year || String(i.year) === year);
+
+  const grid = (list: AllEventsItem[]) => (
+    <ul className="mt-5 grid grid-cols-1 gap-6 sm:mt-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
+      {list.map(({ event, channels, category: id }) => {
+        const c = CATEGORIES.find((x) => x.id === id) ?? CATEGORIES[0];
+        return (
+          <li key={event.id}>
+            <EventTile
+              event={event}
+              caption={c.key === "communication" ? channels : undefined}
+              tone={c.tone}
+              badge={t(`categories.${c.key}`)}
+            />
+          </li>
+        );
+      })}
+    </ul>
   );
+  const groupTitle = "font-body text-xl leading-tight font-bold tracking-tight text-brand-navy uppercase sm:text-2xl";
 
   const pill = (active: boolean, fill: string) =>
     cn(
@@ -72,10 +101,10 @@ export function AllEvents({
         <h2 className={cn("inline-block border-b-2 pb-1 text-brand-navy", current?.line ?? "border-brand-red")}>
           <span className="block font-body text-2xl leading-none font-bold tracking-tight uppercase sm:text-4xl">
             {!current
-              ? (title ?? t("title"))
-              : current.key === "reputation"
-                ? t("categories.reputation")
-                : t(`groupTitles.${current.key}`)}
+              ? t("title")
+              : current.id === "eventos"
+                ? t("groupTitles.events")
+                : t("filters.communicationReputation")}
           </span>
         </h2>
         <div className="flex max-w-full items-center gap-2 sm:gap-3">
@@ -84,7 +113,7 @@ export function AllEvents({
           <button
             type="button"
             onClick={() => {
-              setCategory(next?.id ?? "");
+              setFilter(next?.id ?? "");
               setYear("");
             }}
             className={cn(
@@ -93,69 +122,73 @@ export function AllEvents({
             )}
           >
             <ArrowLeftRight aria-hidden className="h-4 w-4" strokeWidth={2.5} />
-            {next ? t(`groupShort.${next.key}`) : t("filters.all")}
+            {!next
+              ? t("filters.all")
+              : next.id === "eventos"
+                ? t("groupShort.events")
+                : t("filters.communicationReputation")}
           </button>
-          <PillDropdown
-            ariaLabel={t("filters.label")}
-            size="md"
-            value={year}
-            onChange={setYear}
-            tone={current?.tone ?? "red"}
-            options={[
-              { value: "", label: t("filters.recent") },
-              ...years.map((y) => ({ value: String(y), label: String(y) })),
-            ]}
-          />
         </div>
       </div>
 
       <div role="group" aria-label={t("filters.category")} className="mt-5 hidden flex-wrap gap-3 sm:flex">
         <button
           type="button"
-          aria-pressed={!category}
+          aria-pressed={!filter}
           onClick={() => {
-            setCategory("");
+            setFilter("");
             setYear("");
           }}
-          className={pill(!category, CATEGORIES[0].fill)}
+          className={pill(!filter, CATEGORIES[0].fill)}
         >
           {t("filters.all")}
         </button>
-        {CATEGORIES.map((c) => (
+        {FILTERS.map((c) => (
           <button
             key={c.id}
             type="button"
-            aria-pressed={category === c.id}
+            aria-pressed={filter === c.id}
             onClick={() => {
-              setCategory(c.id);
+              setFilter(c.id);
               setYear("");
             }}
-            className={pill(category === c.id, c.fill)}
+            className={pill(filter === c.id, c.fill)}
           >
-            <span aria-hidden className={cn("h-2.5 w-2.5 rounded-full", category === c.id ? "bg-white" : c.dot)} />
-            {t(`categories.${c.key}`)}
+            <span aria-hidden className={cn("h-2.5 w-2.5 rounded-full", filter === c.id ? "bg-white" : c.dot)} />
+            {c.id === "eventos" ? t("categories.events") : t("filters.communicationReputation")}
           </button>
         ))}
       </div>
 
       <div aria-live="polite">
-        {shown.length > 0 ? (
-          <ul className="mt-6 grid grid-cols-1 gap-6 sm:mt-8 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
-            {shown.map(({ event, channels, category: id }) => {
-              const c = CATEGORIES.find((x) => x.id === id) ?? CATEGORIES[0];
-              return (
-                <li key={event.id}>
-                  <EventTile
-                    event={event}
-                    caption={c.key === "communication" ? channels : undefined}
-                    tone={c.tone}
-                    badge={t(`categories.${c.key}`)}
-                  />
-                </li>
-              );
-            })}
-          </ul>
-        ) : (
+        {shownUpcoming.length > 0 && (
+          <section className="mt-8 sm:mt-10">
+            <h3 className={groupTitle}>{t("upcomingTitle")}</h3>
+            {grid(shownUpcoming)}
+          </section>
+        )}
+
+        {categoryPast.length > 0 && (
+          <section className="mt-10 sm:mt-14">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h3 className={groupTitle}>{t("pastTitle")}</h3>
+              <PillDropdown
+                ariaLabel={t("filters.label")}
+                size="md"
+                value={year}
+                onChange={setYear}
+                tone={current?.tone ?? "red"}
+                options={[
+                  { value: "", label: t("filters.recent") },
+                  ...years.map((y) => ({ value: String(y), label: String(y) })),
+                ]}
+              />
+            </div>
+            {shownPast.length > 0 ? grid(shownPast) : <p className="mt-6 text-sm text-slate">{t("empty")}</p>}
+          </section>
+        )}
+
+        {shownUpcoming.length === 0 && categoryPast.length === 0 && (
           <p className="mt-8 text-sm text-slate">{t("empty")}</p>
         )}
       </div>

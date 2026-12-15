@@ -7,7 +7,6 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { AllEvents } from "@/components/events/AllEvents";
 import { EventsBanner } from "@/components/events/EventsBanner";
-import { EventTile } from "@/components/events/EventTile";
 import { EventsIntro } from "@/components/events/EventsIntro";
 import { getEventPlacements } from "@/lib/bff";
 import { earliestScheduleDate } from "@/lib/utils";
@@ -62,22 +61,10 @@ function isUpcoming(e: PulseEvent) {
   return e.scheduleDates.some((d) => new Date(d.date).getTime() >= today.getTime());
 }
 
-/** Small section heading with the red underline used across the site. */
-function SectionTitle({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 className="inline-block border-b-2 border-brand-red pb-1 text-brand-navy">
-      <span className="block font-body text-2xl leading-none font-bold tracking-tight uppercase sm:text-4xl">
-        {children}
-      </span>
-    </h2>
-  );
-}
-
 /**
  * Eventos, its own page (client 2026-12-14 — the home page no longer lists
- * events or the gallery): banner + a word on Media Craft's event work, the
- * events with an edition still to come, then the past events (with the
- * category/year filters, as before). Photos have their own page, /galeria.
+ * events or the gallery): banner + a word on Media Craft's event work, then
+ * every event under one category filter, split into upcoming and past. Photos have their own page, /galeria.
  */
 export default async function EventsPage({ params }: EventsPageProps) {
   const { locale } = await params;
@@ -97,10 +84,10 @@ export default async function EventsPage({ params }: EventsPageProps) {
     };
   });
 
-  // Coming up: corporate events (the "evento" category) with a date ahead,
-  // soonest first. Everything else is a past event.
+  // Only the date decides upcoming vs past; the category set in the admin
+  // is just what the filter works on. Upcoming go soonest first.
   const upcoming = items
-    .filter((i) => i.category === "evento" && isUpcoming(i.event))
+    .filter((i) => isUpcoming(i.event))
     .sort((a, b) => startTime(a.event).getTime() - startTime(b.event).getTime());
   const upcomingIds = new Set(upcoming.map((i) => i.event.id));
   const past = items.filter((i) => !upcomingIds.has(i.event.id));
@@ -124,21 +111,8 @@ export default async function EventsPage({ params }: EventsPageProps) {
         )}
         <EventsIntro />
 
-        {upcoming.length > 0 && (
-          <section id="proximos" className="mt-10 scroll-mt-24 sm:mt-14">
-            <SectionTitle>{t("upcomingTitle")}</SectionTitle>
-            <ul className="mt-6 grid grid-cols-1 gap-6 sm:mt-8 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
-              {upcoming.map(({ event }) => (
-                <li key={event.id}>
-                  <EventTile event={event} tone="red" />
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        <section id="passados" className="mt-6 scroll-mt-24 sm:mt-8">
-          <AllEvents items={past} years={years} title={t("pastTitle")} />
+        <section id="lista" className="scroll-mt-24">
+          <AllEvents upcoming={upcoming} past={past} years={years} />
         </section>
       </div>
     </div>

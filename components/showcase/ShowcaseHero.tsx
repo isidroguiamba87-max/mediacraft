@@ -24,8 +24,8 @@ const PILLAR_MODE = ["communication", "reputation", "events"] as const;
 /** Where "Explorar …" goes: the Eventos page, on that pillar's category. */
 const EXPLORE_HREF: Record<(typeof PILLAR_MODE)[number], string> = {
   events: "/eventos",
-  communication: "/eventos?categoria=comunicacao#passados",
-  reputation: "/eventos?categoria=reputacao#passados",
+  communication: "/eventos?categoria=comunicacao#lista",
+  reputation: "/eventos?categoria=reputacao#lista",
 };
 // 2026-11-17: client's new "Media Craft - Abertura.mp4" (desktop); mobile unchanged.
 const INTRO_VIDEO_SRC = "/video/hero-intro-2026.mp4";
