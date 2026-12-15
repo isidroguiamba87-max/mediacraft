@@ -346,7 +346,8 @@
       "periodUpcoming": "Próximos",
       "periodPast": "Já realizados",
       "recent": "Recentes",
-      "label": "Filtrar eventos por ano"
+      "label": "Filtrar eventos por ano",
+      "communicationReputation": "Comunicação e Reputação"
     },
     "empty": "Nenhum evento encontrado para os filtros seleccionados.",
     "card": {

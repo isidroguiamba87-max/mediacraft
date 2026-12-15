@@ -348,7 +348,8 @@
       "periodUpcoming": "À venir",
       "periodPast": "Passés",
       "recent": "Récents",
-      "label": "Filtrer les événements par année"
+      "label": "Filtrer les événements par année",
+      "communicationReputation": "Communication et Réputation"
     },
     "empty": "Aucun événement trouvé pour les filtres sélectionnés.",
     "card": {
