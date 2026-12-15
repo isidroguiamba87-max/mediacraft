@@ -71,8 +71,9 @@ export function SandHeadline({
     const MAX = mobile ? 7000 : 13000;
     const SPRING = 0.085; // snappier settle → crisper letters
     const FRICTION = 0.82;
-    const R = (mobile ? 82 : 150) * DPR; // repel radius
-    const FORCE = 20 * DPR; // repel strength
+    // small on purpose: the hole under the cursor must not eat whole letters (client 2026-12-15)
+    const R = (mobile ? 28 : 40) * DPR; // repel radius
+    const FORCE = 6 * DPR; // repel strength
     const SWIRL = 0.5;
 
     let W = 0;
