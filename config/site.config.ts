@@ -12,7 +12,7 @@ export const siteConfig = {
     address: "Av. da Marginal, Maputo, Moçambique",
     /** Office details shown on /contacto (client design 2026-11-11). */
     office: "Rua dos Pescadores nº 21, Triunfo, Maputo - Moçambique",
-    phones: ["+258 84 000 431", "87 000 234"],
+    phones: ["+258 84 272 9633", "+258 87 755 7104"],
     /** Google Maps search for the /contacto map embed. Google can't geocode
      * the exact street address, so this is the neighbourhood for now —
      * replace with "lat,lng" (e.g. "-25.9300,32.6200") once the client sends
