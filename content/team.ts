@@ -59,12 +59,6 @@ export const team: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/rolandoneves/",
   },
   {
-    id: "francisco-maculuve",
-    name: "Francisco Maculuve",
-    photo: "/images/team/francisco-maculuve-2026.webp",
-    linkedin: "https://www.linkedin.com/company/mediacraftmz",
-  },
-  {
     id: "clesio-singano",
     name: "Clésio Singano",
     photo: "/images/team/clesio-singano-2026.webp",

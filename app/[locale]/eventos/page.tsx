@@ -54,8 +54,15 @@ interface EventsPageProps {
   params: Promise<{ locale: string }>;
 }
 
+/** Events shown as past before their last day is over, at the client's
+ * request. Once the date passes the entry no longer does anything. */
+const ALREADY_PAST = new Set([
+  "cmxp3bvpq00p7r01n60od3ld1", // I Conferência Nacional sobre Transformação Digital, 15–16 Dec 2026
+]);
+
 /** Whether the event has a date still to come (today counts). */
 function isUpcoming(e: PulseEvent) {
+  if (ALREADY_PAST.has(e.id)) return false;
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   return e.scheduleDates.some((d) => new Date(d.date).getTime() >= today.getTime());
