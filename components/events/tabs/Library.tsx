@@ -6,6 +6,7 @@ import { FileText, Download, Eye, KeyRound, Lock } from "lucide-react";
 import { getEventMaterials } from "@/lib/pulse/endpoints";
 import { Button } from "@/components/ui/Button";
 import type { PulseMaterial } from "@/lib/pulse/types";
+import type { ExtraDocument } from "@/lib/events/extraDocuments";
 
 /** "1784820636536-LOURENCO.pptx" → "LOURENCO" (upload stamp and extension off). */
 const cleanFileName = (name: string) =>
@@ -116,18 +117,20 @@ function FileRow({ name, detail, view, download, office }: DisplayItem) {
  * `E-109 QR_CODE_NEEDED`) — a normal state, not a failure; never shown as
  * fake materials, since those would look real and lead nowhere.
  *
- * Admin-uploaded documents (a second, separate source alongside these
- * Pulse materials) were retired 2026-10-10 — "todos os documentos virão
- * da plataforma Pulse" — so this is Pulse materials only now.
+ * Documents the admin uploads in "Visual do Evento" (client 2026-12-22)
+ * are public: they are listed first and stay visible even while Pulse's
+ * own materials wait for a ticket code.
  */
 export function Library({
   eventId,
   initialMaterials,
   initialLocked,
+  extraDocuments = [],
 }: {
   eventId: string;
   initialMaterials: PulseMaterial[];
   initialLocked: boolean;
+  extraDocuments?: ExtraDocument[];
 }) {
   const t = useTranslations("eventTabs");
   const [materials, setMaterials] = useState(initialMaterials);
@@ -153,7 +156,15 @@ export function Library({
     }
   }
 
-  const items = toDisplayItems(materials, eventId, unlockedWith);
+  const extras: DisplayItem[] = extraDocuments.map((d) => ({
+    id: d.url,
+    name: d.title,
+    detail: "PDF",
+    download: d.url,
+    view: d.url,
+    office: false,
+  }));
+  const items = [...extras, ...toDisplayItems(materials, eventId, unlockedWith)];
 
   return (
     <div>
@@ -185,7 +196,7 @@ export function Library({
 
       {error && <p className="mb-4 text-xs text-brand-red">{error}</p>}
 
-      {locked ? (
+      {locked && extras.length === 0 ? (
         <div className="flex flex-col items-center gap-3 rounded-brand border border-dashed border-line py-16 text-center">
           <Lock size={22} className="text-slate" />
           <p className="text-sm text-slate">{t("libraryLocked")}</p>

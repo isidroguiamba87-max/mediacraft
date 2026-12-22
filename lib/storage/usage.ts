@@ -77,7 +77,15 @@ export async function siteUsage(eventTitle: (id: string) => string): Promise<Pro
       if (p) owner.set(p, row.event_id);
     }
     for (const row of overrides.data ?? []) {
-      for (const url of [row.cover_image_url, row.logo_url, row.program_pdf_url, row.concept_note_url]) {
+      for (const url of [
+        row.cover_image_url,
+        row.logo_url,
+        row.program_pdf_url,
+        row.concept_note_url,
+        row.concept_note_url_en,
+        row.concept_note_url_fr,
+        ...(Array.isArray(row.extra_documents) ? row.extra_documents.map((d: { url?: string }) => d?.url) : []),
+      ]) {
         const p = pathOf(url, "media");
         if (p) owner.set(p, row.event_id);
       }

@@ -22,6 +22,13 @@ const DEFAULT_ACCENT = "#bf262e";
 const DEFAULT_OVERLAY = "#001b32";
 const DEFAULT_OVERLAY_PCT = 60;
 
+/** One upload slot per language; the Portuguese one is the original column. */
+const CONCEPT_NOTES = [
+  { key: "conceptNoteUrl", field: "conceptNote", removeField: "removeConceptNote", label: "Português" },
+  { key: "conceptNoteUrlEn", field: "conceptNoteEn", removeField: "removeConceptNoteEn", label: "English (inglês)" },
+  { key: "conceptNoteUrlFr", field: "conceptNoteFr", removeField: "removeConceptNoteFr", label: "Français (francês)" },
+] as const;
+
 const toHexAlpha = (pct: number) =>
   Math.round((Math.min(100, Math.max(0, pct)) / 100) * 255)
     .toString(16)
@@ -66,7 +73,7 @@ export function EventVisualForm({
     : `${overlayHex}${alpha}`;
   const [removeLogo, setRemoveLogo] = useState(false);
   const [removePdf, setRemovePdf] = useState(false);
-  const [removeNote, setRemoveNote] = useState(false);
+  const [removeNotes, setRemoveNotes] = useState<Record<string, boolean>>({});
   const [category, setCategory] = useState(override?.category ?? "evento");
   const [pending, startTransition] = useTransition();
 
@@ -79,6 +86,7 @@ export function EventVisualForm({
     override?.liveInfo ?? null,
     override?.category ?? "evento",
     override?.channels ?? null,
+    override?.extraDocuments ?? [],
   );
   const effectiveCover = override?.coverImageUrl ?? pulseCoverUrl;
 
@@ -109,9 +117,15 @@ export function EventVisualForm({
           const pdf = formData.get("programPdf");
           if (pdf instanceof File && pdf.size > 0) assertValidPdfUpload(pdf);
           await replaceFileField(formData, "programPdf");
-          const note = formData.get("conceptNote");
-          if (note instanceof File && note.size > 0) assertValidPdfUpload(note);
-          await replaceFileField(formData, "conceptNote");
+          for (const field of ["conceptNote", "conceptNoteEn", "conceptNoteFr", "extraDocument"]) {
+            const pdfFile = formData.get(field);
+            if (pdfFile instanceof File && pdfFile.size > 0) {
+              assertValidPdfUpload(pdfFile);
+              // the file's own name, as the title when none is typed
+              if (field === "extraDocument") formData.set("extraDocumentName", pdfFile.name);
+            }
+            await replaceFileField(formData, field);
+          }
           const result = await boundAction(formData);
           if (result?.error) {
             toast.error(result.error, { duration: 10000 });
@@ -282,25 +296,74 @@ export function EventVisualForm({
       <div className="rounded-brand border border-line bg-paper p-5">
         <h2 className="font-display text-lg text-brand-navy">Concept note em PDF</h2>
         <p className="mt-1 text-sm text-slate">
-          Com um PDF carregado, o topo do evento mostra o botão &ldquo;Baixar o Concept note&rdquo;, entre &ldquo;Ver
-          programa&rdquo; e &ldquo;Ver galeria&rdquo;.
+          Carregue as versões que tiver. O botão &ldquo;Baixar o Concept note&rdquo; oferece a versão da língua em que
+          o visitante está a ver o site; se essa não existir, oferece outra que exista.
         </p>
-        {override?.conceptNoteUrl && !removeNote && (
-          <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
-            <a href={override.conceptNoteUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-red hover:underline">
-              Ver Concept note actual
-            </a>
-            <label className="flex items-center gap-2 text-xs text-slate">
-              <input type="checkbox" name="removeConceptNote" onChange={(e) => setRemoveNote(e.target.checked)} />
-              Remover PDF
-            </label>
-          </div>
+        <div className="mt-4 flex flex-col gap-5">
+          {CONCEPT_NOTES.map((note) => {
+            const current = override?.[note.key] ?? null;
+            return (
+              <div key={note.field}>
+                <p className="text-sm font-medium text-ink">{note.label}</p>
+                {current && !removeNotes[note.field] && (
+                  <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
+                    <a href={current} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-red hover:underline">
+                      Ver o actual
+                    </a>
+                    <label className="flex items-center gap-2 text-xs text-slate">
+                      <input
+                        type="checkbox"
+                        name={note.removeField}
+                        onChange={(e) => setRemoveNotes((r) => ({ ...r, [note.field]: e.target.checked }))}
+                      />
+                      Remover
+                    </label>
+                  </div>
+                )}
+                <label className={`${labelClass} mt-2`} htmlFor={note.field}>
+                  {current ? "Carregar versão actualizada" : "Carregar PDF"} (até 25MB)
+                </label>
+                <input id={note.field} name={note.field} type="file" accept="application/pdf,.pdf" className={inputClass} />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="rounded-brand border border-line bg-paper p-5">
+        <h2 className="font-display text-lg text-brand-navy">Documentos extra</h2>
+        <p className="mt-1 text-sm text-slate">
+          Aparecem na Galeria do evento, em &ldquo;Documentos&rdquo;, junto com os documentos que vêm do Pulse.
+          Carregue um PDF de cada vez e guarde.
+        </p>
+        {(override?.extraDocuments ?? []).length > 0 && (
+          <ul className="mt-4 flex flex-col divide-y divide-line rounded-brand border border-line">
+            {override!.extraDocuments.map((doc) => (
+              <li key={doc.url} className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm">
+                <a href={doc.url} target="_blank" rel="noopener noreferrer" className="flex-1 font-medium text-brand-navy hover:text-brand-red hover:underline">
+                  {doc.title}
+                </a>
+                <label className="flex items-center gap-2 text-xs text-slate">
+                  <input type="checkbox" name="removeDocument" value={doc.url} />
+                  Remover
+                </label>
+              </li>
+            ))}
+          </ul>
         )}
-        <div className="mt-4">
-          <label className={labelClass} htmlFor="conceptNote">
-            {override?.conceptNoteUrl ? "Carregar Concept note actualizado" : "Carregar Concept note"} (até 25MB)
-          </label>
-          <input id="conceptNote" name="conceptNote" type="file" accept="application/pdf,.pdf" className={inputClass} />
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div>
+            <label className={labelClass} htmlFor="extraDocumentTitle">
+              Título do documento
+            </label>
+            <input id="extraDocumentTitle" name="extraDocumentTitle" placeholder="Ex.: Relatório final" className={inputClass} />
+          </div>
+          <div>
+            <label className={labelClass} htmlFor="extraDocument">
+              PDF (até 25MB)
+            </label>
+            <input id="extraDocument" name="extraDocument" type="file" accept="application/pdf,.pdf" className={inputClass} />
+          </div>
         </div>
       </div>
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { conceptNoteFor } from "@/lib/events/extraDocuments";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getEvent, getEventMaterials } from "@/lib/pulse/endpoints";
 import {
@@ -119,9 +120,11 @@ export default async function EventPage({
     override?.programPdfUrl
       ? []
       : (["program"] as const)),
+    // The gallery only once there are photos or documents to show (client
+    // 2026-12-22) — Pulse asking for a ticket code alone doesn't count.
     ...(galleryItems.length > 0 ||
     materials.materials.length > 0 ||
-    materials.locked
+    (override?.extraDocuments.length ?? 0) > 0
       ? []
       : (["gallery"] as const)),
     ...((event.partnershipSections ?? []).some(
@@ -337,7 +340,15 @@ export default async function EventPage({
         initialKey={initialKey}
         logoUrl={override?.logoUrl ?? null}
         tagline={override?.tagline ?? null}
-        conceptNoteUrl={override?.conceptNoteUrl ?? null}
+        conceptNoteUrl={
+          override
+            ? conceptNoteFor(locale, {
+                pt: override.conceptNoteUrl,
+                en: override.conceptNoteUrlEn,
+                fr: override.conceptNoteUrlFr,
+              })
+            : null
+        }
         reputation={
           isReputation
             ? {

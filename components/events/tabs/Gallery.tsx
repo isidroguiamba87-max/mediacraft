@@ -1,4 +1,4 @@
-import { getEventGallery } from "@/lib/bff";
+import { getEventGallery, getEventOverride } from "@/lib/bff";
 import { getEvent, getEventMaterials } from "@/lib/pulse/endpoints";
 import { eventMomentOrder } from "@/lib/pulse/moments";
 import { getMorePhotosUrl } from "@/lib/gallery/moreLinks";
@@ -12,15 +12,17 @@ import { Library } from "./Library";
  *
  * "Documentos" (2026-10-09) is a third category alongside Fotos/Vídeos,
  * part of the Gallery's own top switcher — shows Library, i.e. Pulse's
- * ticket-gated materials (2026-10-10: admin-uploaded documents retired,
- * "todos os documentos virão da plataforma Pulse"). */
+ * ticket-gated materials, plus the documents the admin uploads in
+ * "Visual do Evento" (back on 2026-12-22, next to Pulse's). */
 export async function Gallery({ eventId }: { eventId: string }) {
-  const [items, { materials, locked }, { event }, moreUrl] = await Promise.all([
+  const [items, { materials, locked }, { event }, moreUrl, override] = await Promise.all([
     getEventGallery(eventId),
     getEventMaterials(eventId),
     getEvent(eventId),
     getMorePhotosUrl(eventId),
+    getEventOverride(eventId),
   ]);
+  const extraDocuments = override?.extraDocuments ?? [];
   const sectionOrder = eventMomentOrder(event?.sections ?? []);
 
   const grid = (
@@ -30,8 +32,13 @@ export async function Gallery({ eventId }: { eventId: string }) {
       layout="marquee"
       documentsSlot={
         // no documents at all → no "Documentos" button
-        materials.length > 0 || locked ? (
-          <Library eventId={eventId} initialMaterials={materials} initialLocked={locked} />
+        materials.length > 0 || locked || extraDocuments.length > 0 ? (
+          <Library
+            eventId={eventId}
+            initialMaterials={materials}
+            initialLocked={locked}
+            extraDocuments={extraDocuments}
+          />
         ) : undefined
       }
     />

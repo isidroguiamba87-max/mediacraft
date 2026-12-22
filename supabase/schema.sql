@@ -135,6 +135,9 @@ create table event_overrides (
   program_pdf_url text,
   program_pdf_updated_at timestamptz,
   concept_note_url text,
+  concept_note_url_en text,
+  concept_note_url_fr text,
+  extra_documents jsonb not null default '[]'::jsonb,
   qa_enabled boolean not null default false,
   updated_at timestamptz not null default now()
 );

@@ -2,14 +2,14 @@
  * "Backend for frontend" for features Pulse doesn't provide: event
  * Gallery and Ratings — all (2026-10-05) read from the admin panel's
  * own Supabase tables (see lib/supabase/*.ts for the admin-side CRUD).
- * Documents used to be one of these too, but moved to Pulse-only
- * (2026-10-10: "todos os documentos virão da plataforma Pulse") — see
- * lib/pulse/endpoints.ts's getEventMaterials instead.
+ * Documents come from Pulse (lib/pulse/endpoints.ts getEventMaterials)
+ * plus the extra ones the admin uploads (event_overrides.extra_documents).
  *
  * Exposed over HTTP for client polling via app/api/bff/** route handlers
  * (see components/events/tabs/QA.tsx for the client that polls it).
  */
 import { createClient } from "@/lib/supabase/server";
+import { parseExtraDocuments, type ExtraDocument } from "@/lib/events/extraDocuments";
 import { getExternalAlbum } from "@/lib/gallery/external";
 import { listGalleryLinks } from "@/lib/gallery/links";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
@@ -28,6 +28,9 @@ export interface EventOverride {
   programPdfUrl: string | null;
   programPdfUpdatedAt: string | null;
   conceptNoteUrl: string | null;
+  conceptNoteUrlEn: string | null;
+  conceptNoteUrlFr: string | null;
+  extraDocuments: ExtraDocument[];
   qaEnabled: boolean;
   category: EventCategory;
   channels: string | null;
@@ -92,6 +95,9 @@ export async function getEventOverride(eventId: string): Promise<EventOverride |
       programPdfUrl: data.program_pdf_url ?? null,
       programPdfUpdatedAt: data.program_pdf_updated_at ?? null,
       conceptNoteUrl: data.concept_note_url ?? null,
+      conceptNoteUrlEn: data.concept_note_url_en ?? null,
+      conceptNoteUrlFr: data.concept_note_url_fr ?? null,
+      extraDocuments: parseExtraDocuments(data.extra_documents),
       qaEnabled: data.qa_enabled ?? false,
       category: normalizeCategory(data.category),
       channels: data.channels ?? null,
