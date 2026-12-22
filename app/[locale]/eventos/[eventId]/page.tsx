@@ -298,12 +298,18 @@ export default async function EventPage({
     }
   }
 
+  // With documents but no photos the gallery is just "Documentos" (client
+  // 2026-12-22); once photos exist it is the Galeria, documents inside it.
+  const documentsOnly = galleryItems.length === 0 && visibleKeys.includes("gallery");
+
   const sections: EventSectionDef[] = visibleKeys.map((key) => ({
     key,
     node: sectionNode(event, key),
     // Speakers are organised by panel, so that section is headed "Painéis".
     title:
-      key === "speakers"
+      key === "gallery" && documentsOnly
+        ? tTabs("documentsTitle")
+        : key === "speakers"
         ? tSpeakers("panelsTitle")
         : key === "organizer"
           ? tTabs("partnersSupport")
@@ -337,6 +343,7 @@ export default async function EventPage({
       <EventShell
         event={displayEvent}
         sections={sections}
+        documentsOnly={documentsOnly}
         initialKey={initialKey}
         logoUrl={override?.logoUrl ?? null}
         tagline={override?.tagline ?? null}

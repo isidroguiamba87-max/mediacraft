@@ -42,6 +42,7 @@ export function EventShell({
   logoUrl = null,
   tagline = null,
   conceptNoteUrl = null,
+  documentsOnly = false,
   communication = null,
   reputation = null,
 }: {
@@ -53,6 +54,8 @@ export function EventShell({
   tagline?: string | null;
   /** Concept note PDF ("Visual do Evento") — adds "Baixar o Concept note". */
   conceptNoteUrl?: string | null;
+  /** The gallery has documents but no photos: its buttons say "Ver documentos". */
+  documentsOnly?: boolean;
   /** Set when the admin marked this event as Comunicação — its first
    * screen then shows dates | channels, the description and "Saiba mais". */
   communication?: CommunicationHero | null;
@@ -64,6 +67,7 @@ export function EventShell({
   const choiceRef = useRef<HTMLDivElement>(null);
   const t = useTranslations("eventTabs");
   const has = (key: EventTabKey) => sections.some((s) => s.key === key);
+  const galleryLabel = t(documentsOnly ? "viewDocuments" : "viewGallery");
 
   const scrollToSection = useCallback((key: EventTabKey) => {
     document
@@ -128,6 +132,7 @@ export function EventShell({
             reputation.detailsHtml ? () => setDetailsOpen(true) : null
           }
           onGalleryClick={jump("gallery")}
+          galleryLabel={galleryLabel}
         />
       ) : (
         <EventHero
@@ -148,6 +153,7 @@ export function EventShell({
           onProgramClick={jump("program")}
           onTicketsClick={jump("tickets")}
           onGalleryClick={jump("gallery")}
+          galleryLabel={galleryLabel}
           onSessionClick={
             has("program")
               ? (key) => {
@@ -168,6 +174,7 @@ export function EventShell({
             channels={communication.channels}
             onProgramsClick={jump("program")}
             onGalleryClick={jump("gallery")}
+            galleryLabel={galleryLabel}
           />
         </div>
       )}
@@ -186,7 +193,11 @@ export function EventShell({
           id={`seccao-${s.key}`}
           className="flex scroll-mt-2 flex-col px-4 pt-2 pb-5 sm:px-6 sm:pt-3 sm:pb-7 lg:px-10 lg:pb-8"
         >
+          {/* Already in the visitor's language (messages/*.json): kept away from
+              Google's page translation, which mangled "Partenaires et Soutiens"
+              into "soutiens-gorge" on /fr (2026-12-22). */}
           <h2
+            translate="no"
             className={cn(
               "self-start border-b-[1.5px] border-brand-red pb-2 font-body text-2xl leading-none font-bold tracking-tight text-brand-navy sm:text-4xl lg:text-5xl",
               // Section names render in caps (GALERIA); a custom heading

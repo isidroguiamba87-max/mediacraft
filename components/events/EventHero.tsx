@@ -146,6 +146,7 @@ export function EventHero({
   onProgramClick,
   onTicketsClick,
   onGalleryClick = null,
+  galleryLabel,
   onSessionClick = null,
   communication = null,
   onMoreClick,
@@ -166,6 +167,8 @@ export function EventHero({
   onTicketsClick: (() => void) | null;
   /** null when the event has no gallery section. */
   onGalleryClick?: (() => void) | null;
+  /** "Ver galeria", or "Ver documentos" when there are no photos. */
+  galleryLabel?: string;
 }) {
   const locale = useLocale();
   const t = useTranslations("eventTabs");
@@ -308,7 +311,7 @@ export function EventHero({
               className="inline-flex items-center gap-2 rounded-full border-2 border-white px-6 py-2 font-body text-sm font-bold tracking-wide text-white uppercase transition-colors hover:bg-white hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-base"
             >
               <ImageIcon aria-hidden className="h-5 w-5" strokeWidth={2.2} />
-              {t("viewGallery")}
+              {galleryLabel ?? t("viewGallery")}
             </button>
           )}
           </div>
@@ -352,11 +355,13 @@ export function CommunicationChoice({
   channels,
   onProgramsClick,
   onGalleryClick,
+  galleryLabel,
 }: {
   event: PulseEventDetail;
   channels: string | null;
   onProgramsClick: (() => void) | null;
   onGalleryClick: (() => void) | null;
+  galleryLabel?: string;
 }) {
   const t = useTranslations("eventTabs");
   const choice =
@@ -388,7 +393,7 @@ export function CommunicationChoice({
               )}
               {onGalleryClick && (
                 <button type="button" onClick={onGalleryClick} className={choice}>
-                  {t("viewGallery")}
+                  {galleryLabel ?? t("viewGallery")}
                   <ChevronRight aria-hidden className="h-8 w-8 transition-transform group-hover:translate-x-1 sm:h-11 sm:w-11" strokeWidth={2.6} />
                 </button>
               )}

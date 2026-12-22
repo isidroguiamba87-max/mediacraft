@@ -296,8 +296,8 @@ export function EventVisualForm({
       <div className="rounded-brand border border-line bg-paper p-5">
         <h2 className="font-display text-lg text-brand-navy">Concept note em PDF</h2>
         <p className="mt-1 text-sm text-slate">
-          Carregue as versões que tiver. O botão &ldquo;Baixar o Concept note&rdquo; oferece a versão da língua em que
-          o visitante está a ver o site; se essa não existir, oferece outra que exista.
+          Carregue as versões que tiver. Em cada língua do site, o botão &ldquo;Baixar o Concept note&rdquo; só aparece
+          se houver a versão dessa língua (português, inglês ou francês) e dá sempre essa versão.
         </p>
         <div className="mt-4 flex flex-col gap-5">
           {CONCEPT_NOTES.map((note) => {

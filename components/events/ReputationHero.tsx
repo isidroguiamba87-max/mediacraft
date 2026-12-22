@@ -19,12 +19,14 @@ export function ReputationHero({
   paragraphs,
   onMoreClick,
   onGalleryClick,
+  galleryLabel,
 }: {
   event: PulseEventDetail;
   logoUrl: string | null;
   paragraphs: string[];
   onMoreClick: (() => void) | null;
   onGalleryClick: (() => void) | null;
+  galleryLabel?: string;
 }) {
   const t = useTranslations("eventTabs");
   const ink = { color: "var(--accent-ink, #ffffff)" } as const;
@@ -83,7 +85,7 @@ export function ReputationHero({
                 )}
                 {onGalleryClick && (
                   <button type="button" onClick={onGalleryClick} className={pill} style={ink}>
-                    {t("viewGallery")}
+                    {galleryLabel ?? t("viewGallery")}
                     <ChevronRight aria-hidden className="h-5 w-5 transition-transform group-hover:translate-x-0.5" strokeWidth={3} />
                   </button>
                 )}
