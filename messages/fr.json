@@ -455,7 +455,9 @@
     "viewGallery": "Voir la galerie",
     "knowMore": "En savoir plus",
     "closeDetails": "Fermer",
-    "downloadConceptNote": "Télécharger la note conceptuelle"
+    "downloadConceptNote": "Télécharger la note conceptuelle",
+    "documentsTitle": "Documents",
+    "viewDocuments": "Voir les documents"
   },
   "panel": {
     "back": "Retour aux panneaux",

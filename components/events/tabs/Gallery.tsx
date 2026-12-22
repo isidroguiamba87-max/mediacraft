@@ -25,6 +25,13 @@ export async function Gallery({ eventId }: { eventId: string }) {
   const extraDocuments = override?.extraDocuments ?? [];
   const sectionOrder = eventMomentOrder(event?.sections ?? []);
 
+  // No photos yet: the section is "Documentos" — just the list.
+  if (items.length === 0 && (materials.length > 0 || locked || extraDocuments.length > 0)) {
+    return (
+      <Library eventId={eventId} initialMaterials={materials} initialLocked={locked} extraDocuments={extraDocuments} />
+    );
+  }
+
   const grid = (
     <GalleryGrid
       items={items}

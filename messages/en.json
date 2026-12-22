@@ -453,7 +453,9 @@
     "viewGallery": "View gallery",
     "knowMore": "Learn more",
     "closeDetails": "Close",
-    "downloadConceptNote": "Download the concept note"
+    "downloadConceptNote": "Download the concept note",
+    "documentsTitle": "Documents",
+    "viewDocuments": "View documents"
   },
   "panel": {
     "back": "Back to panels",

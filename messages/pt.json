@@ -453,7 +453,9 @@
     "viewGallery": "Ver galeria",
     "knowMore": "Saber mais",
     "closeDetails": "Fechar",
-    "downloadConceptNote": "Baixar o Concept note"
+    "downloadConceptNote": "Baixar o Concept note",
+    "documentsTitle": "Documentos",
+    "viewDocuments": "Ver documentos"
   },
   "panel": {
     "back": "Voltar aos painéis",
