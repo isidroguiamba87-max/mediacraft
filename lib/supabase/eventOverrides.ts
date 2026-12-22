@@ -2,6 +2,7 @@ import { createClient } from "./server";
 import { finalizeImageUpload } from "./mediaUpload";
 import { logAdminAction } from "./auditLog";
 import { cleanLiveInfo, type EventLiveInfo } from "@/lib/events/liveInfo";
+import { parseExtraDocuments, type ExtraDocument } from "@/lib/events/extraDocuments";
 
 export interface AdminEventOverride {
   eventId: string;
@@ -17,8 +18,12 @@ export interface AdminEventOverride {
   /** The programme PDF (public Storage URL) and when it was last replaced. */
   programPdfUrl: string | null;
   programPdfUpdatedAt: string | null;
-  /** Concept note PDF (public Storage URL). */
+  /** Concept note PDFs (public Storage URLs): Portuguese, English, French. */
   conceptNoteUrl: string | null;
+  conceptNoteUrlEn: string | null;
+  conceptNoteUrlFr: string | null;
+  /** Documents uploaded here, listed with Pulse's materials. */
+  extraDocuments: ExtraDocument[];
   qaEnabled: boolean;
   /** Which home-page section lists it: "Eventos" (default), "Reputação" or
    * "Comunicação". */
@@ -50,6 +55,10 @@ interface EventOverrideRow {
   program_pdf_updated_at?: string | null;
   /** Absent until supabase/migrations/2026-12-14_event_concept_note.sql runs. */
   concept_note_url?: string | null;
+  /** Absent until supabase/migrations/2026-12-22_event_documents.sql runs. */
+  concept_note_url_en?: string | null;
+  concept_note_url_fr?: string | null;
+  extra_documents?: unknown;
   qa_enabled: boolean | null;
   /** Absent until supabase/migrations/2026-11-19_event_category.sql runs. */
   category?: string | null;
@@ -69,6 +78,9 @@ function mapRow(row: EventOverrideRow): AdminEventOverride {
     programPdfUrl: row.program_pdf_url ?? null,
     programPdfUpdatedAt: row.program_pdf_updated_at ?? null,
     conceptNoteUrl: row.concept_note_url ?? null,
+    conceptNoteUrlEn: row.concept_note_url_en ?? null,
+    conceptNoteUrlFr: row.concept_note_url_fr ?? null,
+    extraDocuments: parseExtraDocuments(row.extra_documents),
     qaEnabled: row.qa_enabled ?? false,
     category: normalizeCategory(row.category),
     channels: row.channels ?? null,
@@ -115,6 +127,10 @@ export interface EventOverrideInput {
   programPdfUrl?: string | null;
   /** undefined = leave as is; null = remove. */
   conceptNoteUrl?: string | null;
+  conceptNoteUrlEn?: string | null;
+  conceptNoteUrlFr?: string | null;
+  /** undefined = leave as is; otherwise the whole new list. */
+  extraDocuments?: ExtraDocument[];
   /** undefined = leave as is (keeps saving working before the category
    * migration has run). */
   category?: EventCategory;
@@ -148,6 +164,9 @@ export async function saveEventOverride(
             }
           : {}),
         ...(input.conceptNoteUrl !== undefined ? { concept_note_url: input.conceptNoteUrl } : {}),
+        ...(input.conceptNoteUrlEn !== undefined ? { concept_note_url_en: input.conceptNoteUrlEn } : {}),
+        ...(input.conceptNoteUrlFr !== undefined ? { concept_note_url_fr: input.conceptNoteUrlFr } : {}),
+        ...(input.extraDocuments !== undefined ? { extra_documents: input.extraDocuments } : {}),
         ...(input.category !== undefined ? { category: input.category } : {}),
         ...(input.channels !== undefined ? { channels: input.channels } : {}),
         updated_at: new Date().toISOString(),

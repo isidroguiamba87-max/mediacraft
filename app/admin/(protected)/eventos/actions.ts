@@ -10,6 +10,7 @@ import {
   clearEventOverride,
   uploadEventCover,
 } from "@/lib/supabase/eventOverrides";
+import type { ExtraDocument } from "@/lib/events/extraDocuments";
 
 function revalidateEvent(eventId: string) {
   revalidatePath("/admin/eventos");
@@ -26,6 +27,7 @@ export async function saveEventOverrideAction(
   existingLiveInfo: EventLiveInfo | null,
   existingCategory: EventCategory,
   existingChannels: string | null,
+  existingExtraDocuments: ExtraDocument[],
   formData: FormData,
 ) {
   // Already uploaded straight to Storage client-side — see
@@ -76,14 +78,33 @@ export async function saveEventOverrideAction(
         ? null
         : undefined;
 
-  // Concept note PDF: same rules as the programme PDF.
-  const noteTemp = formData.get("conceptNote");
-  const conceptNoteUrl =
-    typeof noteTemp === "string" && noteTemp.length > 0
-      ? await finalizePdfUpload(await createClient(), noteTemp)
-      : formData.get("removeConceptNote") === "on"
+  // Concept note PDFs, one per language (pt = the original column): same
+  // rules as the programme PDF.
+  async function conceptNote(field: string, removeField: string) {
+    const temp = formData.get(field);
+    return typeof temp === "string" && temp.length > 0
+      ? await finalizePdfUpload(await createClient(), temp)
+      : formData.get(removeField) === "on"
         ? null
         : undefined;
+  }
+  const conceptNoteUrl = await conceptNote("conceptNote", "removeConceptNote");
+  const conceptNoteUrlEn = await conceptNote("conceptNoteEn", "removeConceptNoteEn");
+  const conceptNoteUrlFr = await conceptNote("conceptNoteFr", "removeConceptNoteFr");
+
+  // Extra documents: tick to remove; one new PDF (with its title) per save.
+  const removeDocs = new Set(formData.getAll("removeDocument").map(String));
+  const docTemp = formData.get("extraDocument");
+  const docTitle = String(formData.get("extraDocumentTitle") ?? "").trim();
+  const docName = String(formData.get("extraDocumentName") ?? "").replace(/\.pdf$/i, "").trim();
+  const newDoc: ExtraDocument | null =
+    typeof docTemp === "string" && docTemp.length > 0
+      ? { title: docTitle || docName || "Documento", url: await finalizePdfUpload(await createClient(), docTemp) }
+      : null;
+  const extraDocuments =
+    removeDocs.size > 0 || newDoc
+      ? [...existingExtraDocuments.filter((d) => !removeDocs.has(d.url)), ...(newDoc ? [newDoc] : [])]
+      : undefined;
 
   const categoryRaw = formData.get("category");
   const category: EventCategory =
@@ -96,6 +117,12 @@ export async function saveEventOverrideAction(
     // Database without the Eventos/Comunicação columns yet — say exactly
     // what's missing instead of a bare 500.
     const msg = typeof err === "object" && err && "message" in err ? String(err.message) : "";
+    if (/'(concept_note_url_en|concept_note_url_fr|extra_documents)' column/.test(msg)) {
+      return {
+        error:
+          "Falta correr a migração supabase/migrations/2026-12-22_event_documents.sql no Supabase (SQL Editor) para poder carregar o Concept note em inglês/francês e os documentos extra.",
+      };
+    }
     if (/'concept_note_url' column/.test(msg)) {
       return {
         error:
@@ -131,6 +158,9 @@ export async function saveEventOverrideAction(
     ...(liveChanged ? { liveInfo } : {}),
     ...(programPdfUrl !== undefined ? { programPdfUrl } : {}),
     ...(conceptNoteUrl !== undefined ? { conceptNoteUrl } : {}),
+    ...(conceptNoteUrlEn !== undefined ? { conceptNoteUrlEn } : {}),
+    ...(conceptNoteUrlFr !== undefined ? { conceptNoteUrlFr } : {}),
+    ...(extraDocuments !== undefined ? { extraDocuments } : {}),
     ...(category !== existingCategory ? { category } : {}),
     ...(channels !== existingChannels ? { channels } : {}),
   });
